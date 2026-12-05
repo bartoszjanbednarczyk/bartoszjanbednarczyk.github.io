@@ -560,5 +560,9 @@
   UI.res = Object.freeze({
     init, load, render, undo, redo, onKey, onDockClick, deselect, onStorageEvent, openLink, shareHash, exportSource,
     hasWork: () => !!work,
+    share: Object.freeze({
+      title: 'Kopiuj link do bieżącego zbioru klauzul', copied: 'Skopiowano link do bieżącego zbioru klauzul',
+      tooBig: 'Dowód jest za duży na link — użyj eksportu',
+    }),
   });
 })(globalThis.ND ||= {});

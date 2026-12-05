@@ -308,7 +308,7 @@
   }
 
   function render() {
-    if (S.system() === 'res') return;     // dział rezolucji rysuje ui/res.js
+    if (!S.isND()) return;     // pozostałe działy rysują własne widoki (ui/res.js, ui/typ.js, ui/uni.js)
     if (builtFor !== S.logic()) { buildRuleTable(); buildExamples(); builtFor = S.logic(); }
     const focus = focusTarget(document.activeElement);
     const selection = st.sel.join(','), selectionChanged = selection !== lastSelection;

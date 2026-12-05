@@ -46,35 +46,48 @@
     applyZoom();
   }
 
-  /* ---------- działy: rachunek zdań, rachunek kwantyfikatorów, rezolucja ---------- */
+  /* ---------- działy: rachunek zdań, rachunek kwantyfikatorów, rezolucja, typowanie, unifikacja ---------- */
 
   const SYSTEM_TEXT = {
     prop: ['Dedukcja naturalna', 'rachunek zdań · dowody z oknami, jak w rozdz. 2.9 skryptu'],
     fo: ['Dedukcja naturalna', 'rachunek kwantyfikatorów · dowody z oknami, jak w rozdz. 3.3 skryptu'],
     res: ['Rezolucja', 'rachunek zdań · rezolucyjne dowody sprzeczności, jak w rozdz. 2.7 skryptu'],
+    typ: ['Typowanie', 'funkcje · typy wyrażeń, jak w zadaniach z kolokwium nr 3 i egzaminów'],
+    uni: ['Unifikacja', 'algebra termów · najogólniejszy unifikator, jak w rozdz. 12.2 skryptu'],
   };
-
-  const isRes = () => S.system() === 'res';
+  /** Panele działów (oba rachunki dedukcji naturalnej mają wspólny). */
+  const PANELS = Object.freeze({ prop: 'ndApp', fo: 'ndApp', res: 'resApp', typ: 'typApp', uni: 'uniApp' });
+  /**
+   * Działy z własnym widokiem (ui/res.js, ui/typ.js, ui/uni.js) — każdy ma init, load, render, undo, redo, onKey,
+   * onDockClick, deselect, onStorageEvent, openLink, shareHash, hasWork i teksty linku share: { title, copied, tooBig };
+   * opcjonalnie exportSource (dział z eksportem, ui/exporter.js) i rapidDock (pasek przyjmuje szybkie kliknięcia).
+   */
+  const VIEWS = Object.freeze({ res: UI.res, typ: UI.typ, uni: UI.uni });
+  const view = (sys = S.system()) => VIEWS[sys] || null;
+  /** Teksty linku w dedukcji naturalnej. */
+  const ND_SHARE = Object.freeze({
+    title: 'Kopiuj link do bieżącego dowodu', copied: 'Skopiowano link do bieżącego dowodu', tooBig: 'Dowód jest za duży na link — użyj eksportu',
+  });
 
   /** Wygląd zgodny z bieżącym działem: zakładki, tytuł, widoczne części, pomoc. */
   function applySystem() {
-    const sys = S.system(), nd = sys !== 'res';
+    const sys = S.system(), nd = S.isND(), v = view();
     markChoice('sysTabs', 'sys', sys, 'aria-selected');
     document.documentElement.dataset.system = sys;
     document.title = SYSTEM_TEXT[sys][0];
     $('appTitle').textContent = SYSTEM_TEXT[sys][0];
     $('appSub').textContent = SYSTEM_TEXT[sys][1];
-    $('ndApp').hidden = !nd;
-    $('resApp').hidden = nd;
+    new Set(Object.values(PANELS)).forEach(id => { $(id).hidden = id !== PANELS[sys]; });
     $('modeSeg').hidden = !nd;
+    $('exportOpen').hidden = !(nd || (v && v.exportSource));
     $('dock').hidden = true;
     document.querySelectorAll('#helpModal [data-for]').forEach(el => {
       const who = el.dataset.for.split(' ');
       el.hidden = !(who.includes(sys) || (nd && who.includes('nd')));
     });
-    $('share').title = sys === 'res' ? 'Kopiuj link do bieżącego zbioru klauzul' : 'Kopiuj link do bieżącego dowodu';
+    $('share').title = (v ? v.share : ND_SHARE).title;
     if (UI.tutorial.isActive() && sys !== 'prop') UI.tutorial.stop();
-    if (!nd) UI.res.render();
+    if (v) v.render();
     syncBars();
   }
 
@@ -157,7 +170,7 @@
    * Link z dowodem: po wczytaniu znika z adresu — chyba że przeglądarka nie zapisała pracy działu
    * z linku, bo wtedy tylko link pozwoli ją odtworzyć po odświeżeniu. Nieczytelny link znika zawsze.
    */
-  const settleLinkHash = (ok, embedded, sys) => { if (!ok || S.persistent(sys === 'res' ? 'res' : 'nd')) forgetLinkHash(embedded); };
+  const settleLinkHash = (ok, embedded, sys) => { if (!ok || S.persistent(VIEWS[sys] ? sys : 'nd')) forgetLinkHash(embedded); };
 
   /**
    * Link otwarty, gdy aplikacja już działa (zmiana adresu w tej samej karcie). Otwarte okna
@@ -169,8 +182,9 @@
       if (!link) return;
       while (Modal.top()) Modal.close(Modal.top());
       if (UI.present.isOpen()) UI.present.close();
-      if (link.system === 'res') S.setSystem('res');
-      const result = link.system === 'res' ? UI.res.openLink(location.hash) : S.openLink(location.hash);
+      const v = view(link.system);
+      if (v) S.setSystem(link.system);
+      const result = v ? v.openLink(location.hash) : S.openLink(location.hash);
       toast(result.message, { important: !result.ok });
       settleLinkHash(result.ok, embedded, link.system);
     });
@@ -178,13 +192,13 @@
 
   function initShare(embedded) {
     $('share').addEventListener('click', () => {
-      const res = isRes();
-      if (res ? !UI.res.hasWork() : !st.frags.length) { toast('Nie ma jeszcze czego udostępnić'); return; }
-      const hash = res ? UI.res.shareHash() : S.shareHash();
-      if (!hash) { toast('Dowód jest za duży na link — użyj eksportu'); return; }
+      const v = view(), texts = v ? v.share : ND_SHARE;
+      if (v ? !v.hasWork() : !st.frags.length) { toast('Nie ma jeszcze czego udostępnić'); return; }
+      const hash = v ? v.shareHash() : S.shareHash();
+      if (!hash) { toast(texts.tooBig); return; }
       let base = location.href;
       if (embedded) { try { base = window.top.location.href; } catch (e) { /* zostaje adres ramki */ } }
-      copyText(base.split('#')[0] + hash, res ? 'Skopiowano link do bieżącego zbioru klauzul' : 'Skopiowano link do bieżącego dowodu');
+      copyText(base.split('#')[0] + hash, texts.copied);
     });
   }
 
@@ -192,11 +206,13 @@
 
   function initDock() {
     $('dock').addEventListener('click', e => {
-      if (e.detail > 1) return;   // pasek przerysowuje się pod kursorem — drugie kliknięcie trafiłoby w inny przycisk
-      if (isRes()) UI.res.onDockClick(e);
+      const v = view();
+      // pasek przerysowuje się pod kursorem — drugie kliknięcie trafiłoby w inny przycisk (paleta symboli się nie przerysowuje)
+      if (e.detail > 1 && !(v && v.rapidDock)) return;
+      if (v) v.onDockClick(e);
       else UI.workspace.onDockClick(e);
     });
-    $('dockClose').addEventListener('click', () => (isRes() ? UI.res.deselect() : S.select([])));
+    $('dockClose').addEventListener('click', () => { const v = view(); if (v) v.deselect(); else S.select([]); });
   }
 
   /* ---------- klawiatura ---------- */
@@ -221,9 +237,9 @@
     if (Modal.anyOpen()) { if (e.key === 'Escape') Modal.close(Modal.top()); return; }
     if (e.key === 'Escape' && UI.tutorial.isActive() && e.target.closest && e.target.closest('#tutorial')) { UI.tutorial.stop(); return; }
     if (e.target.closest && e.target.closest(TEXT_ENTRY)) return;
-    const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
-    if (mod && k === 'z' && !e.shiftKey) { e.preventDefault(); (isRes() ? UI.res.undo : S.undo)(); return; }
-    if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); (isRes() ? UI.res.redo : S.redo)(); return; }
+    const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), v = view();
+    if (mod && k === 'z' && !e.shiftKey) { e.preventDefault(); (v ? v.undo : S.undo)(); return; }
+    if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) { e.preventDefault(); (v ? v.redo : S.redo)(); return; }
     if (mod || e.altKey) return;
     // przytrzymany klawisz nie może „wyklikać” całego dowodu podpowiedziami ani go rozebrać
     if (e.repeat && (k === 'h' || k === 'p' || e.key === 'Delete' || e.key === 'Backspace')) return;
@@ -231,7 +247,7 @@
       const menu = document.querySelector('details.menu[open]');
       if (menu) { menu.open = false; return; }
     }
-    if (isRes()) { UI.res.onKey(e); return; }
+    if (v) { v.onKey(e); return; }
     // Delete: cofnij krok; Shift+Delete: cofnij całe poddrzewo (gdy nad formułą jest tylko jeden krok — to samo)
     if (e.key === 'Delete' || e.key === 'Backspace') {
       if (UI.actions.runOp(e.shiftKey ? 'clear' : 'step') || (e.shiftKey && UI.actions.runOp('step'))) e.preventDefault();
@@ -250,8 +266,9 @@
     Modal.init();
     const hadLink = S.isLinkHash(location.hash);
     const source = S.load();
-    UI.res.init();
-    const resLink = UI.res.load();
+    // działy z własnym widokiem; link (#r=…, #t=…, #u=…) wczytuje ten, którego dotyczy
+    Object.values(VIEWS).forEach(v => v.init());
+    const viewLink = Object.entries(VIEWS).map(([sys, v]) => [sys, v.load()]).find(([, l]) => l);
     UI.ask.init();
     UI.workspace.init();
     UI.exporter.init();
@@ -262,12 +279,12 @@
     initOptions();
     const embedded = initEmbed();
     initShare(embedded);
-    if (hadLink) settleLinkHash(source === 'link' || !!(resLink && resLink.ok), embedded, resLink ? 'res' : 'nd');
+    if (hadLink) settleLinkHash(source === 'link' || !!(viewLink && viewLink[1].ok), embedded, viewLink ? viewLink[0] : 'nd');
     initSystems();
     initDock();
     closeMenusOnOutsideClick();
     initLinkNavigation(embedded);
-    window.addEventListener('storage', e => { S.onStorageEvent(e); UI.res.onStorageEvent(e); });
+    window.addEventListener('storage', e => { S.onStorageEvent(e); Object.values(VIEWS).forEach(v => v.onStorageEvent(e)); });
     document.addEventListener('keydown', blockKeyRepeat, true);
     document.addEventListener('keydown', onKey);
     $('helpOpen').addEventListener('click', () => Modal.open('helpModal'));
