@@ -2,9 +2,10 @@
    Stan aplikacji: fragmenty dowodów, zaznaczenie, tryb, ustawienia,
    historia (cofnij/ponów) i zapis. Każda zmiana dowodu przechodzi przez
    commit(), który pilnuje limitów i spójności — to jedyne „drzwi” do stanu.
-   Aplikacja ma trzy działy: dedukcja naturalna dla rachunku zdań ('prop') i dla rachunku
+   Aplikacja ma pięć działów: dedukcja naturalna dla rachunku zdań ('prop') i dla rachunku
    kwantyfikatorów ('fo') — oba w tym stanie, każdy z własnymi dowodami, historią i zapisem —
-   oraz rezolucję ('res', osobny moduł ui/res.js). Bieżący dział: system(); składnia formuł: logic().
+   oraz rezolucję ('res', ui/res.js), typowanie ('typ', ui/typ.js) i unifikację ('uni', ui/uni.js),
+   każdy z własnym widokiem i zapisem. Bieżący dział: system(); składnia formuł: logic().
    ===================================================================== */
 (function (ND) {
   'use strict';
@@ -21,8 +22,8 @@
     prop: Object.freeze({ proof: 'nd-proof', backup: 'nd-proof-backup', mode: 'nd-mode' }),
     fo: Object.freeze({ proof: 'nd-fo-proof', backup: 'nd-fo-proof-backup', mode: 'nd-fo-mode' }),
   });
-  /** Działy i znaczniki ich linków: #d=… — rachunek zdań, #q=… — kwantyfikatory, #r=… — rezolucja. */
-  const LINK_TAGS = Object.freeze({ prop: 'd', fo: 'q', res: 'r' });
+  /** Działy i znaczniki ich linków: #d=… — rachunek zdań, #q=… — kwantyfikatory, #r=… — rezolucja, #t=… — typowanie, #u=… — unifikacja. */
+  const LINK_TAGS = Object.freeze({ prop: 'd', fo: 'q', res: 'r', typ: 't', uni: 'u' });
   const SYSTEMS = Object.freeze(Object.keys(LINK_TAGS));
   let logic = 'prop', system = 'prop';
   const keys = () => LOGICS[logic];
@@ -224,8 +225,8 @@
 
   /* ---------- zapis i powiadamianie ---------- */
 
-  /** Czy ostatni zapis się udał — osobno dla dedukcji naturalnej ('nd') i rezolucji ('res'). */
-  const saved = { nd: true, res: true };
+  /** Czy ostatni zapis się udał — osobno dla dedukcji naturalnej ('nd') i każdego działu z własnym widokiem ('res', 'typ', 'uni'). */
+  const saved = {};
   let warned = false;
 
   /** Zapisuje pracę; zwraca, czy się udało (tryb prywatny, brak miejsca…). */
@@ -234,7 +235,7 @@
     return saved.nd;
   }
 
-  /** Wynik zapisu po zmianie (channel: 'nd' albo 'res') — z jednorazowym ostrzeżeniem, gdy się nie udał. */
+  /** Wynik zapisu po zmianie (channel: 'nd', 'res', 'typ' albo 'uni') — z jednorazowym ostrzeżeniem, gdy się nie udał. */
   function noteSaved(ok, channel = 'nd') {
     saved[channel] = ok;
     if (!ok && !warned) {
@@ -378,10 +379,10 @@
     }
   }
 
-  /** Zmienia dział aplikacji ('prop' | 'fo' | 'res'). */
+  /** Zmienia dział aplikacji ('prop' | 'fo' | 'res' | 'typ' | 'uni'). */
   function setSystem(to) {
     if (!SYSTEMS.includes(to) || to === system) return;
-    if (to !== 'res') switchLogic(to);
+    if (LOGICS[to]) switchLogic(to);
     system = to;
     storage.set(KEYS.system, to);
     state.sel = [];
@@ -393,7 +394,7 @@
 
   /* ---------- linki ---------- */
 
-  /** Fragment adresu z danymi działu `sys` (#d=…, #q=…, #r=…) albo null, gdy dane są za długie na link. */
+  /** Fragment adresu z danymi działu `sys` (#d=…, #q=…, #r=…, #t=…, #u=…) albo null, gdy dane są za długie na link. */
   function linkHash(sys, json) {
     const data = encodeLink(json);
     return data.length > LINK_LIMIT ? null : `#${LINK_TAGS[sys]}=${data}`;
@@ -448,7 +449,7 @@
     return parts.join(' · ');
   }
 
-  /** Czy link dotyczy dowodów dedukcji naturalnej (a nie rezolucji). */
+  /** Czy link dotyczy dowodów dedukcji naturalnej (a nie innego działu). */
   const ndLink = link => !!link && !!LOGICS[link.system];
 
   /** Wczytuje dowód z fragmentu adresu: { ok, message } albo null, gdy adres nie zawiera dowodu (dedukcji). */
@@ -518,7 +519,7 @@
     const savedSystem = storage.get(KEYS.system), savedLogic = storage.get(KEYS.logic);
     const link = parseLink(location.hash);
     system = link ? link.system : SYSTEMS.includes(savedSystem) ? savedSystem : 'prop';
-    logic = system !== 'res' ? system : LOGICS[savedLogic] ? savedLogic : 'prop';
+    logic = LOGICS[system] ? system : LOGICS[savedLogic] ? savedLogic : 'prop';
     state.mode = savedMode(logic);
     const messages = [];
     let source = 'empty';
@@ -547,10 +548,12 @@
   UI.store = Object.freeze({
     state, prefs, setPref, setAutoHyp, setAutoCloseFor, autoCloses, on, emit,
     logic: () => logic, system: () => system, setSystem,
+    /** Czy bieżący dział to dedukcja naturalna (rachunek zdań albo kwantyfikatorów). */
+    isND: () => !!LOGICS[system],
     status, completeNodes, isFresh,
     commit, refresh, select, pick, resolvePick, setMode, factsEnabled, setFacts,
     undo, redo, canUndo: history.canUndo, canRedo: history.canRedo,
-    load, save, noteSaved, persistent: (channel = 'nd') => saved[channel],
+    load, save, noteSaved, persistent: (channel = 'nd') => saved[channel] !== false,
     linkHash, shareHash, parseLink, isLinkHash, openLink, onStorageEvent,
   });
 })(globalThis.ND ||= {});

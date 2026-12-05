@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dedukcja naturalna</title>
-<meta name="description" content="Interaktywna dedukcja naturalna dla rachunku zdań i rachunku kwantyfikatorów (dowody z oknami, podpowiedzi, dowód w języku naturalnym, prezentacja, eksport do PNG/SVG/LaTeX-a) oraz rezolucja dla rachunku zdań.">
+<meta name="description" content="Interaktywna dedukcja naturalna dla rachunku zdań i rachunku kwantyfikatorów (dowody z oknami, podpowiedzi, dowód w języku naturalnym, prezentacja, eksport do PNG/SVG/LaTeX-a), rezolucja dla rachunku zdań, typowanie wyrażeń z funkcjami i unifikacja termów (z drzewami).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261119b">
+<link rel="stylesheet" href="css/app.css?v=20261205b">
 <script>
   /* motyw przed pierwszym malowaniem (bez mignięcia): zapisany wybór, domyślnie białe tło */
   (function () {
@@ -47,6 +47,8 @@
     <button type="button" role="tab" data-sys="prop" aria-controls="ndApp" title="Dedukcja naturalna dla rachunku zdań (rozdz. 2.9)"><span class="hide-sm">Rachunek zdań</span><span class="show-sm">Zdania</span></button>
     <button type="button" role="tab" data-sys="fo" aria-controls="ndApp" title="Dedukcja naturalna dla rachunku kwantyfikatorów (rozdz. 3.3)"><span class="hide-sm">Rachunek kwantyfikatorów</span><span class="show-sm">Kwantyfikatory</span></button>
     <button type="button" role="tab" data-sys="res" aria-controls="resApp" title="Rezolucja dla rachunku zdań (rozdz. 2.7)">Rezolucja</button>
+    <button type="button" role="tab" data-sys="typ" aria-controls="typApp" title="Typy wyrażeń zbudowanych z funkcji (kolokwium nr 3, egzaminy)"><span class="hide-sm">Typowanie</span><span class="show-sm">Typy</span></button>
+    <button type="button" role="tab" data-sys="uni" aria-controls="uniApp" title="Najogólniejszy unifikator termów (rozdz. 12.2), z drzewami termów">Unifikacja</button>
   </nav>
 </header>
 
@@ -126,6 +128,108 @@
   </main>
 </div>
 
+<!-- typowanie (kolokwium nr 3, egzaminy) -->
+<div class="app" id="typApp" role="tabpanel" data-background hidden>
+  <aside class="card" id="typPanel" aria-label="Reguły typowania">
+    <div class="rules-head">
+      <h2>Reguły typowania</h2>
+      <p>Funkcja <span class="math"><i>f</i> : <i>X</i> → <i>Y</i></span> to element zbioru <span class="math"><i>Y</i><sup><i>X</i></sup></span> — wszystkich funkcji z <span class="math"><i>X</i></span> w <span class="math"><i>Y</i></span>.</p>
+    </div>
+    <div class="qrules">
+      <div class="qrule"><div class="rcard static"><div class="inf"><div class="prem"><span class="math"><i>f</i> : <i>X</i> → <i>Y</i></span><span class="math"><i>x</i> ∈ <i>X</i></span></div><div class="bar"></div><div class="concl"><span class="math"><i>f</i>(<i>x</i>) ∈ <i>Y</i></span></div></div></div><p>zastosowanie funkcji — argument musi należeć do dziedziny</p></div>
+      <div class="qrule"><div class="rcard static"><div class="inf"><div class="prem"><span class="math"><i>f</i> : <i>X</i> × <i>Y</i> → <i>Z</i></span><span class="math"><i>x</i> ∈ <i>X</i></span><span class="math"><i>y</i> ∈ <i>Y</i></span></div><div class="bar"></div><div class="concl"><span class="math"><i>f</i>(<i>x</i>, <i>y</i>) ∈ <i>Z</i></span></div></div></div><p>dwa argumenty to para: <span class="math"><i>f</i>(<i>x</i>, <i>y</i>) = <i>f</i>(⟨<i>x</i>, <i>y</i>⟩)</span></p></div>
+      <div class="qrule"><div class="rcard static"><div class="inf"><div class="prem"><span class="math"><i>g</i> : <i>X</i> → <i>Y</i></span><span class="math"><i>f</i> : <i>Y</i> → <i>Z</i></span></div><div class="bar"></div><div class="lbl">(∘)</div><div class="concl"><span class="math"><i>f</i> ∘ <i>g</i> : <i>X</i> → <i>Z</i></span></div></div></div><p>złożenie: najpierw <span class="math"><i>g</i></span>, potem <span class="math"><i>f</i></span> — przeciwdziedzina <span class="math"><i>g</i></span> musi być dziedziną <span class="math"><i>f</i></span> (albo się w niej zawierać, jak <span class="math nobr">{0, 1} ⊆ ℕ</span>)</p></div>
+      <div class="qrule"><div class="rcard static"><div class="inf"><div class="prem"><span class="math"><i>x</i> ∈ <i>X</i></span><span class="math"><i>y</i> ∈ <i>Y</i></span></div><div class="bar"></div><div class="concl"><span class="math">⟨<i>x</i>, <i>y</i>⟩ ∈ <i>X</i> × <i>Y</i></span></div></div></div><p>para</p></div>
+    </div>
+    <div class="qnote">
+      <h2>Zapis odpowiedzi</h2>
+      <ul>
+        <li>Typ funkcyjny zapisz potęgą albo strzałką: <code>(A x C)^B</code> i <code>B -&gt; A x C</code> to ten sam zbiór <span class="math">(<i>A</i> × <i>C</i>)<sup><i>B</i></sup></span>.</li>
+        <li><code>x</code> albo <code>*</code> to <span class="math">×</span>, <code>N</code> to <span class="math">ℕ</span>, <code>P(…)</code> to <span class="math">𝒫(…)</span>. Wykładnik złożony bierz w nawiasy: <code>A^(B x C)</code>.</li>
+        <li>Zbiory <span class="math"><i>A</i>, <i>B</i>, <i>C</i></span> są <b>dowolne</b>, więc np. <span class="math"><i>A</i><sup><i>B</i></sup></span> i <span class="math"><i>B</i><sup><i>A</i></sup></span> to różne typy, tak samo <span class="math"><i>A</i> × <i>B</i></span> i <span class="math"><i>B</i> × <i>A</i></span>.</li>
+        <li>Gdy wyrażenie nie jest poprawne, wpisz <code>NIE</code>.</li>
+      </ul>
+    </div>
+  </aside>
+  <main>
+    <div class="wsbar">
+      <button type="button" class="btn primary" id="typRandom" title="Wylosuj nowe zadanie"><i data-ic="dice"></i><span>Losuj<span class="hide-sm"> zadanie</span></span></button>
+      <select id="typLevel" aria-label="Poziom losowanego zadania" title="Poziom losowanego zadania">
+        <option value="latwe">łatwe</option>
+        <option value="srednie" selected>średnie</option>
+        <option value="trudne">trudne (ze złożeniem)</option>
+      </select>
+      <details class="menu" id="typExMenu">
+        <summary class="btn" title="Zadania z kolokwiów i egzaminów"><i data-ic="book"></i><span class="hide-sm hide-md">Przykłady</span></summary>
+        <div class="menu-list" id="typExList"></div>
+      </details>
+      <button type="button" class="btn" id="typNew" title="Wpisz własne funkcje i wyrażenia"><i data-ic="plus"></i><span class="hide-sm hide-md">Własne</span></button>
+      <span class="status" id="typStatus"></span>
+      <span class="sp"></span>
+      <button type="button" class="btn icon" id="typUndo" title="Cofnij (Ctrl+Z)" aria-label="Cofnij"><i data-ic="undo"></i></button>
+      <button type="button" class="btn icon" id="typRedo" title="Ponów (Ctrl+Y)" aria-label="Ponów"><i data-ic="redo"></i></button>
+      <span class="vsep hide-sm hide-md"></span>
+      <button type="button" class="btn icon hide-sm" data-zoom="-1" title="Pomniejsz" aria-label="Pomniejsz"><i data-ic="zoomout"></i></button>
+      <button type="button" class="btn icon hide-sm" data-zoom="1" title="Powiększ" aria-label="Powiększ"><i data-ic="zoomin"></i></button>
+      <button type="button" class="btn icon danger hide-sm" id="typReset" title="Usuń zadanie" aria-label="Usuń zadanie"><i data-ic="trash"></i></button>
+    </div>
+    <div class="info" id="typInfo"></div>
+    <div class="ws" id="typWs"></div>
+  </main>
+</div>
+
+<!-- unifikacja (rozdz. 12.2) -->
+<div class="app" id="uniApp" role="tabpanel" data-background hidden>
+  <aside class="card" id="uniPanel" aria-label="Algorytm unifikacji">
+    <div class="rules-head">
+      <h2>Algorytm unifikacji</h2>
+      <p>Rysunek 13 skryptu: dopóki zbiór równań <span class="math">𝒮</span> nie jest pusty, wybieramy z niego równanie <span class="math"><i>t</i> <span class="qeq"><span>?</span>=</span> <i>s</i></span> i:</p>
+    </div>
+    <ol class="ualgo">
+      <li><span class="math"><i>f</i>(<i>t</i><sub>1</sub>, …, <i>t<sub>k</sub></i>) <span class="qeq"><span>?</span>=</span> <i>f</i>(<i>s</i><sub>1</sub>, …, <i>s<sub>k</sub></i>)</span>: zastępujemy je równaniami <span class="math"><i>t<sub>i</sub></i> <span class="qeq"><span>?</span>=</span> <i>s<sub>i</sub></i></span>;</li>
+      <li><span class="math"><i>f</i>(…) <span class="qeq"><span>?</span>=</span> <i>g</i>(…)</span>, <span class="math"><i>f</i> ≠ <i>g</i></span>: <b>nie ma unifikatora</b>;</li>
+      <li><span class="math"><i>x</i> <span class="qeq"><span>?</span>=</span> <i>t</i></span>, gdzie <span class="math"><i>x</i></span> występuje w <span class="math"><i>t</i> ≠ <i>x</i></span>: <b>nie ma unifikatora</b>;</li>
+      <li><span class="math"><i>x</i> <span class="qeq"><span>?</span>=</span> <i>t</i></span> (poza tym): podstawiamy <span class="math">[<i>x</i>/<i>t</i>]</span> w pozostałych równaniach, a <span class="math">σ ← [<i>x</i>/<i>t</i>]σ</span>;</li>
+      <li><span class="math"><i>t</i> <span class="qeq"><span>?</span>=</span> <i>x</i></span>, gdzie <span class="math"><i>t</i></span> nie jest zmienną: odwracamy je na <span class="math"><i>x</i> <span class="qeq"><span>?</span>=</span> <i>t</i></span>.</li>
+    </ol>
+    <p class="ualgo-end">Na końcu <span class="math">σ</span> jest najogólniejszym unifikatorem (Def. 185).</p>
+    <div class="qnote">
+      <h2>Zapis odpowiedzi</h2>
+      <ul>
+        <li>Podstawienie jak w skrypcie (Def. 183): <code>[x/a, y/g(a)]</code> — zmienną <span class="math"><i>x</i></span> zastępujemy termem <span class="math"><i>a</i></span>. Nawiasy kwadratowe można pominąć.</li>
+        <li>Podstawienie działa na wszystkie zmienne <b>naraz</b>: <span class="math">[<i>x</i>/<i>y</i>, <i>y</i>/<i>a</i>](<i>x</i>) = <i>y</i></span>, a nie <span class="math"><i>a</i></span>.</li>
+        <li>Każdy najogólniejszy unifikator jest dobry, np. dla <span class="math"><i>x</i> <span class="qeq"><span>?</span>=</span> <i>y</i></span> — <span class="math">[<i>x</i>/<i>y</i>]</span> i <span class="math">[<i>y</i>/<i>x</i>]</span>. Gdy termy nie są unifikowalne, wpisz <code>NIE</code>.</li>
+        <li>Zmienne to <span class="math"><i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i></span> (z indeksem: <code>x1</code> to <span class="math"><i>x</i><sub>1</sub></span>); pozostałe litery to symbole funkcyjne i stałe.</li>
+      </ul>
+    </div>
+  </aside>
+  <main>
+    <div class="wsbar">
+      <button type="button" class="btn primary" id="uniRandom" title="Wylosuj nowe zadanie"><i data-ic="dice"></i><span>Losuj<span class="hide-sm"> zadanie</span></span></button>
+      <select id="uniLevel" aria-label="Poziom losowanego zadania" title="Poziom losowanego zadania">
+        <option value="latwe">łatwe</option>
+        <option value="srednie" selected>średnie</option>
+        <option value="trudne">trudne</option>
+      </select>
+      <details class="menu" id="uniExMenu">
+        <summary class="btn" title="Zadania z egzaminów i ze skryptu"><i data-ic="book"></i><span class="hide-sm hide-md">Przykłady</span></summary>
+        <div class="menu-list" id="uniExList"></div>
+      </details>
+      <button type="button" class="btn" id="uniNew" title="Wpisz własne pary termów"><i data-ic="plus"></i><span class="hide-sm hide-md">Własne</span></button>
+      <span class="status" id="uniStatus"></span>
+      <span class="sp"></span>
+      <button type="button" class="btn icon" id="uniUndo" title="Cofnij (Ctrl+Z)" aria-label="Cofnij"><i data-ic="undo"></i></button>
+      <button type="button" class="btn icon" id="uniRedo" title="Ponów (Ctrl+Y)" aria-label="Ponów"><i data-ic="redo"></i></button>
+      <span class="vsep hide-sm hide-md"></span>
+      <button type="button" class="btn icon hide-sm" data-zoom="-1" title="Pomniejsz" aria-label="Pomniejsz"><i data-ic="zoomout"></i></button>
+      <button type="button" class="btn icon hide-sm" data-zoom="1" title="Powiększ" aria-label="Powiększ"><i data-ic="zoomin"></i></button>
+      <button type="button" class="btn icon danger hide-sm" id="uniReset" title="Usuń zadanie" aria-label="Usuń zadanie"><i data-ic="trash"></i></button>
+    </div>
+    <div class="info" id="uniInfo"></div>
+    <div class="ws" id="uniWs"></div>
+  </main>
+</div>
+
 <!-- pasek akcji dla zaznaczenia -->
 <div class="dock" id="dock" data-background hidden>
   <div class="dock-top">
@@ -164,6 +268,37 @@
     <div class="mfoot">
       <button type="button" class="btn" data-close>Anuluj</button>
       <button type="button" class="btn primary" id="resAskOk">Zatwierdź</button>
+    </div>
+  </div>
+</div>
+
+<!-- własne zadanie z typowania -->
+<div class="modal-bg" id="typAskModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="typAskTitle">
+    <div class="mhead"><h3 id="typAskTitle">Własne zadanie z typowania</h3><button type="button" class="btn icon" data-close aria-label="Zamknij"><i data-ic="x"></i></button></div>
+    <div class="desc">Funkcje i elementy — po jednym w wierszu: <code>f : (A x B)^C -&gt; (A x C)^B</code>, <code>a ∈ A</code> (albo <code>a : A</code>). Typy jak w odpowiedziach: <code>^</code> albo <code>-&gt;</code>, <code>x</code> to ×, <code>N</code> to ℕ, <code>P(…)</code> to 𝒫.</div>
+    <label class="qlab" for="typAskDecls">Funkcje i elementy</label>
+    <textarea class="fin qta" id="typAskDecls" rows="4" spellcheck="false" aria-label="Funkcje i elementy"></textarea>
+    <label class="qlab" for="typAskItems">Wyrażenia (po jednym w wierszu)</label>
+    <textarea class="fin qta" id="typAskItems" rows="4" spellcheck="false" aria-label="Wyrażenia" placeholder="(f(g))(b)&#10;h(g(c))&#10;(h(a, b) ∘ g)(c)"></textarea>
+    <div class="prev" id="typAskPreview" aria-live="polite"></div>
+    <div class="mfoot">
+      <button type="button" class="btn" data-close>Anuluj</button>
+      <button type="button" class="btn primary" id="typAskOk">Zatwierdź</button>
+    </div>
+  </div>
+</div>
+
+<!-- własne zadanie z unifikacji -->
+<div class="modal-bg" id="uniAskModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="uniAskTitle">
+    <div class="mhead"><h3 id="uniAskTitle">Własne pary termów</h3><button type="button" class="btn icon" data-close aria-label="Zamknij"><i data-ic="x"></i></button></div>
+    <div class="desc">Jedna para w wierszu: <code>f(x, g(y)) =? f(a, z)</code> (albo z <code>≟</code> lub <code>=</code>); zbiór równań w klamrach: <code>{f(x) =? f(y), g(y) =? g(a)}</code>. Zmienne to <i>u</i>–<i>z</i>, pozostałe litery to symbole funkcyjne i stałe.</div>
+    <textarea class="fin qta" id="uniAskInput" rows="5" spellcheck="false" aria-label="Pary termów" placeholder="f(x, g(y), a) =? f(z, z, z)&#10;f(g(x, y), z) =? f(u, a)"></textarea>
+    <div class="prev" id="uniAskPreview" aria-live="polite"></div>
+    <div class="mfoot">
+      <button type="button" class="btn" data-close>Anuluj</button>
+      <button type="button" class="btn primary" id="uniAskOk">Zatwierdź</button>
     </div>
   </div>
 </div>
@@ -249,6 +384,24 @@
       <li>Zaznaczoną rezolwentę usuniesz klawiszem <span class="kbd">Delete</span> (razem z rezolwentami, które z niej powstały); <span class="kbd">Ctrl+Z</span> cofa ostatnią zmianę.</li>
       <li>Podpowiedzi (<span class="kbd">H</span>) działają tylko w <b>zbiorach przykładowych</b> na górze menu <b>Przykłady</b> — z kolokwiów i egzaminów, do których opublikowano rozwiązania. Pozostałe zbiory z kolokwiów, egzaminów i ze skryptu rozwiązujesz samodzielnie.</li>
     </ul>
+    <h4 data-for="typ">Typowanie (kolokwium nr 3, egzaminy)</h4>
+    <ul data-for="typ">
+      <li>Zadanie: dane są funkcje (np. <span class="math"><i>f</i> : (<i>A</i> × <i>B</i>)<sup><i>C</i></sup> → (<i>A</i> × <i>C</i>)<sup><i>B</i></sup></span>) i elementy (<span class="math"><i>a</i> ∈ <i>A</i></span>). Obok każdego wyrażenia wpisz jego <b>typ</b> — zbiór, do którego należy jego wartość — albo <code>NIE</code>, jeśli wyrażenie nie jest poprawne, czyli gdy nie dla wszystkich zbiorów <span class="math"><i>A</i>, <i>B</i></span> i <span class="math"><i>C</i></span> każdy argument należy do dziedziny swojej funkcji.</li>
+      <li>Typ wpisuj jak na kartce: <code>(A x C)^B</code> albo <code>B -&gt; A x C</code> (to ten sam zbiór), <code>A^(B x C)</code>; <code>N</code> to ℕ, a <code>P(N)</code> to 𝒫(ℕ). Pod polem widać, jak aplikacja odczytała odpowiedź. Symbole są też na dolnym pasku, gdy kursor jest w polu.</li>
+      <li><span class="kbd">Enter</span> sprawdza odpowiedź i przechodzi do następnego wyrażenia; <b>Sprawdź</b> ocenia wszystkie. Po pierwszym sprawdzeniu przy każdym wyrażeniu jest <b>Rozwiązanie</b> — typ z wyprowadzeniem (drzewo jak w dowodach) i opisem kolejnych kroków.</li>
+      <li><b>Losuj</b> układa nowe zadanie (poziom obok przycisku; „trudne” ma złożenia funkcji), <b>Przykłady</b> to zadania z kolokwiów i egzaminów, a <b>Własne</b> pozwala wpisać swoje funkcje i wyrażenia. W zadaniach z kolokwium nr 2 (2018) buduje się wyrażenie o wartości w ℕ.</li>
+    </ul>
+    <h4 data-for="uni">Unifikacja (rozdz. 12.2)</h4>
+    <ul data-for="uni">
+      <li>Zadanie: obok każdej pary termów <span class="math"><i>t</i> <span class="qeq"><span>?</span>=</span> <i>s</i></span> wpisz najogólniejszy unifikator, np. <code>[x/a, z/g(y)]</code>, albo <code>NIE</code>, jeśli termy nie są unifikowalne. Dobry jest każdy najogólniejszy unifikator (np. dla <span class="math"><i>x</i> <span class="qeq"><span>?</span>=</span> <i>y</i></span> — <span class="math">[<i>x</i>/<i>y</i>]</span> albo <span class="math">[<i>y</i>/<i>x</i>]</span>); unifikator, który podstawia więcej, niż trzeba, nie jest najogólniejszy (Def. 185).</li>
+      <li><b>Drzewa</b> przy parze rysuje oba termy jako drzewa (zmienne w kolorach). Po dobrej odpowiedzi widać termy <span class="math">σ(<i>t</i>) = σ(<i>s</i>)</span> po unifikacji — poddrzewa wstawione za zmienne są otoczone ramką w kolorze zmiennej. Przy złej odpowiedzi rysunek pokazuje, czym różnią się termy po Twoim podstawieniu.</li>
+      <li><b>Rozwiązanie</b> (po pierwszym sprawdzeniu) pokazuje przebieg algorytmu z rysunku 13: zbiór równań, wybrane równanie i podstawienie <span class="math">σ</span> po każdym kroku, a gdy unifikatora nie ma — równanie, na którym algorytm się zatrzymał.</li>
+      <li><b>Losuj</b> układa cztery pary jak na egzaminie, <b>Przykłady</b> to zadania z egzaminów (w latach 2008–2011 także o dowolny unifikator albo inny niż podany) i zadanie 645 ze skryptu, a <b>Własne</b> pozwala wpisać swoje pary termów (także zbiory równań).</li>
+    </ul>
+    <h4 data-for="typ uni">Skróty</h4>
+    <ul data-for="typ uni">
+      <li><span class="kbd">Enter</span> w polu sprawdza odpowiedź · <span class="kbd">Esc</span> zamyka pasek symboli · <span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span> poza polem cofa / ponawia zmianę (osobnym krokiem jest każda zmiana odpowiedzi, sprawdzenie i odsłonięcie rozwiązania), a w polu — pisanie.</li>
+    </ul>
     <h4 data-for="nd">Dwa tryby</h4>
     <ul data-for="nd">
       <li><b>↑ Od celu.</b> Dodaj cel, kliknij go i wybierz regułę. Nad celem pojawią się przesłanki, a dla (⇒i), (¬i) i (∨e) — okna z założeniami. Powtarzaj, aż nie zostanie żaden otwarty cel.</li>
@@ -301,7 +454,7 @@
     </ul>
     <h4>Zapis i udostępnianie</h4>
     <ul>
-      <li>Praca zapisuje się automatycznie w tej przeglądarce. Przycisk z łańcuchem kopiuje link zawierający cały dowód.</li>
+      <li>Praca zapisuje się automatycznie w tej przeglądarce. Przycisk z łańcuchem kopiuje link zawierający cały dowód (w typowaniu i unifikacji — samo zadanie, bez Twoich odpowiedzi).</li>
       <li>Przełącznik <b>Białe / Czarne</b> w nagłówku zmienia tło aplikacji; wybór jest zapamiętywany (domyślnie tło jest białe).</li>
     </ul>
   </div>
@@ -342,28 +495,35 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/formula.js?v=20261119b"></script>
-<script src="js/text.js?v=20261119b"></script>
-<script src="js/proof.js?v=20261119b"></script>
-<script src="js/rules.js?v=20261119b"></script>
-<script src="js/prover.js?v=20261119b"></script>
-<script src="js/prover-fo.js?v=20261119b"></script>
-<script src="js/explain.js?v=20261119b"></script>
-<script src="js/render.js?v=20261119b"></script>
-<script src="js/export.js?v=20261119b"></script>
-<script src="js/resolution.js?v=20261119b"></script>
-<script src="js/examples.js?v=20261119b"></script>
-<script src="js/ui/kit.js?v=20261119b"></script>
-<script src="js/ui/store.js?v=20261119b"></script>
-<script src="js/ui/ask.js?v=20261119b"></script>
-<script src="js/ui/hints.js?v=20261119b"></script>
-<script src="js/ui/actions.js?v=20261119b"></script>
-<script src="js/ui/workspace.js?v=20261119b"></script>
-<script src="js/ui/exporter.js?v=20261119b"></script>
-<script src="js/ui/present.js?v=20261119b"></script>
-<script src="js/ui/tutorial.js?v=20261119b"></script>
-<script src="js/ui/fireworks.js?v=20261119b"></script>
-<script src="js/ui/res.js?v=20261119b"></script>
-<script src="js/ui/main.js?v=20261119b"></script>
+<script src="js/formula.js?v=20261205b"></script>
+<script src="js/text.js?v=20261205b"></script>
+<script src="js/proof.js?v=20261205b"></script>
+<script src="js/rules.js?v=20261205b"></script>
+<script src="js/prover.js?v=20261205b"></script>
+<script src="js/prover-fo.js?v=20261205b"></script>
+<script src="js/explain.js?v=20261205b"></script>
+<script src="js/render.js?v=20261205b"></script>
+<script src="js/export.js?v=20261205b"></script>
+<script src="js/resolution.js?v=20261205b"></script>
+<script src="js/random.js?v=20261205b"></script>
+<script src="js/typing.js?v=20261205b"></script>
+<script src="js/unify.js?v=20261205b"></script>
+<script src="js/examples.js?v=20261205b"></script>
+<script src="js/ui/kit.js?v=20261205b"></script>
+<script src="js/ui/store.js?v=20261205b"></script>
+<script src="js/ui/ask.js?v=20261205b"></script>
+<script src="js/ui/hints.js?v=20261205b"></script>
+<script src="js/ui/actions.js?v=20261205b"></script>
+<script src="js/ui/workspace.js?v=20261205b"></script>
+<script src="js/ui/exporter.js?v=20261205b"></script>
+<script src="js/ui/present.js?v=20261205b"></script>
+<script src="js/ui/tutorial.js?v=20261205b"></script>
+<script src="js/ui/fireworks.js?v=20261205b"></script>
+<script src="js/ui/res.js?v=20261205b"></script>
+<script src="js/ui/quizwork.js?v=20261205b"></script>
+<script src="js/ui/quiz.js?v=20261205b"></script>
+<script src="js/ui/typ.js?v=20261205b"></script>
+<script src="js/ui/uni.js?v=20261205b"></script>
+<script src="js/ui/main.js?v=20261205b"></script>
 </body>
 </html>

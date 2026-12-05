@@ -41,6 +41,9 @@
     first: '<path d="M18 19 10 12l8-7z"/><path d="M6 5v14"/>',
     last: '<path d="m6 5 8 7-8 7z"/><path d="M18 5v14"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/>',
+    tree: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   };
   const icon = name => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
     + `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -53,6 +56,9 @@
     const d = n % 10, dd = n % 100;
     return d >= 2 && d <= 4 && (dd < 10 || dd >= 20) ? few : many;
   }
+
+  /** Wyliczenie po polsku: listPL(['a', 'b', 'c']) → „a, b i c”. */
+  const listPL = xs => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} i ${xs[xs.length - 1]}`);
 
   /* ---------- komunikaty ---------- */
   const TOAST_MS = 2600, IMPORTANT_MS = 6500;
@@ -123,7 +129,7 @@
 
   /* ---------- linki: dane w adresie jako base64url ---------- */
 
-  /** Maks. długość danych w linku (#d=…, #q=…, #r=…). */
+  /** Maks. długość danych w linku (#d=…, #q=…, #r=…, #t=…, #u=…). */
   const LINK_LIMIT = 300000;
 
   function encodeLink(s) {
@@ -227,19 +233,23 @@
 
   /**
    * Przerysowanie bez gubienia fokusu klawiatury: element z fokusem (w jednym z kontenerów o id z `ids`)
-   * odnajdujemy po nowym narysowaniu po atrybutach data-… z listy `keys`; gdy zniknął albo jest ukryty,
-   * fokus trafia na pierwszy widoczny element z selektorów `fallbacks`.
+   * odnajdujemy po nowym narysowaniu po atrybutach data-… z listy `keys` (w polu tekstowym wraca też kursor
+   * i zaznaczenie); gdy zniknął albo jest ukryty, fokus trafia na pierwszy widoczny element z selektorów `fallbacks`.
    */
   function keepFocus(ids, keys, redraw, fallbacks = []) {
     const active = document.activeElement;
     const container = active && ids.map($).find(c => c && c.contains(active));
     const attrs = container ? keys.filter(k => active.dataset[k] !== undefined) : [];
     const selector = attrs.map(k => `[data-${k}="${CSS.escape(active.dataset[k])}"]`).join('');
+    const caret = container && typeof active.selectionStart === 'number' ? [active.selectionStart, active.selectionEnd] : null;
     redraw();
     const now = document.activeElement;
     if (!container || (now !== document.body && isShown(now))) return;
-    const el = [selector && container.querySelector(selector), ...fallbacks.map(s => document.querySelector(s))].find(isShown);
-    if (el) el.focus({ preventScroll: true });
+    const same = selector && container.querySelector(selector);
+    const el = [same, ...fallbacks.map(s => document.querySelector(s))].find(isShown);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (caret && el === same) try { el.setSelectionRange(...caret); } catch (e) { /* pole bez zaznaczenia */ }
   }
 
   /** Wywołuje fn co najwyżej raz na klatkę animacji. */
@@ -321,7 +331,7 @@
   }
 
   UI.kit = Object.freeze({
-    $, icon, hydrateIcons, plural, toast, storage, createHistory, LINK_LIMIT, encodeLink, decodeLink,
+    $, icon, hydrateIcons, plural, listPL, toast, storage, createHistory, LINK_LIMIT, encodeLink, decodeLink,
     theme, reducedMotion, syncBars, scrollToView, markChoice, isShown, keepFocus,
     copyText, copyImage, download, perFrame, overlay, anyOverlay, watchOverlays, closeMenusOnOutsideClick, Modal,
   });

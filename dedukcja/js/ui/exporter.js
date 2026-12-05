@@ -15,7 +15,8 @@
 
   /** Dział rezolucji eksportuje drzewo dowodu sprzeczności (ui/res.js), pozostałe — fragmenty dowodów. */
   const res = () => S.system() === 'res';
-  const root = () => (res() ? (UI.res.exportSource() || {}).root : st.frags[fi]);
+  /** Typowanie i unifikacja nie mają eksportu (przycisk jest ukryty) — wtedy nie ma czego rysować. */
+  const root = () => (res() ? (UI.res.exportSource() || {}).root : S.isND() ? st.frags[fi] : null);
   const background = () => S.prefs.exportBg || theme();
   /** Fonty formuł — te same co w aplikacji (zmienna --math w CSS). */
   const mathFont = () => getComputedStyle(document.documentElement).getPropertyValue('--math').trim() || Export.MATH_FONT;

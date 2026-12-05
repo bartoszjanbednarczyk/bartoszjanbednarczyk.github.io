@@ -1,6 +1,6 @@
 /* =====================================================================
-   Przykłady dla trzech działów: dedukcja naturalna w rachunku zdań i w rachunku kwantyfikatorów
-   oraz zbiory klauzul do rezolucji. Każdy dział ma { GROUPS, LIST, isSample }.
+   Przykłady działów: dedukcja naturalna w rachunku zdań i w rachunku kwantyfikatorów, zbiory klauzul
+   do rezolucji ({ GROUPS, LIST, isSample }) oraz zadania z typowania i unifikacji ({ GROUPS, LIST }).
    Podpowiedzi działają tylko w zadaniach przykładowych (pierwsza grupa każdego działu, isSample):
    to kilka zadań z kolokwiów i egzaminów, do których opublikowano rozwiązania (wybrane_rozwiazania).
    Pozostałe zadania z kolokwiów i egzaminów oraz zadania ze skryptu rozwiązuje się samodzielnie.
@@ -288,6 +288,245 @@
     return resSamples.includes(ND.Res.setKey(clauses));
   };
 
+  /* =====================================================================
+     Typowanie (kolokwium nr 3, egzaminy; budowanie wyrażeń — kolokwium nr 2, 2018).
+     Pozycje oznaczone given to przykłady z treści zadania: od 2017 r. (kolokwia) i od 2018 r.
+     (egzaminy) — prostokąty wypełnione na kartce, wcześniej — przykład z tekstu („Np. wyrażenie
+     f(a) nie jest poprawne…”). Pole official to odpowiedzi z opublikowanych rozwiązań (do testów;
+     aplikacja liczy rozwiązania sama); przy TAK/NIE i wartościach — przełożone na typy, a tam,
+     gdzie rozwiązań nie opublikowano, policzone (zaznaczone komentarzem). W egzaminach 2006–2013
+     i na kolokwiach 2014–2016 wpisywało się tylko TAK/NIE, a w zadaniach z funkcjami zadanymi
+     wzorami (2024–2025) — obliczoną wartość; tu w obu przypadkach wpisuje się typ albo „NIE”.
+     ===================================================================== */
+
+  const ABC = ['a ∈ A', 'b ∈ B', 'c ∈ C'];
+  const F2016 = ['f : (A × B)^C → (A × C)^B', 'g : C → A × B', 'h : A × B → (A × C)^B', ...ABC];
+  const F2018 = ['F : A^C × B^C → (A × B)^C', 'h : A × B → (A × C)^B', 'g_A : C → A', 'g_B : C → B', ...ABC];
+  const F2020 = ['f : C → B^A', 'g : A × B → C', ...ABC];
+
+  const TYP_GROUPS = Object.freeze([
+    { id: 'tkol', title: 'Kolokwia (sprawdzian nr 3)' },
+    { id: 'tegz', title: 'Egzaminy' },
+    { id: 'twzor', title: 'Funkcje zadane wzorami' },
+    { id: 'tbud', title: 'Budowanie wyrażeń (sprawdzian nr 2)' },
+  ]);
+
+  const TYP_LIST = Object.freeze([
+    { group: 'tkol', title: 'Kolokwium 3, 2023 (A)', note: 'zad. 2', decls: ['app : B^A × A → B', 'curry : B^(B^A × A) → (B^A)^(B^A)', 'f : A → B', 'a ∈ A'],
+      items: [{ e: 'f(a)', given: true }, { e: 'app(a)', given: true }, 'curry(app)', '(curry(app))(f(a))', '(curry(app))(f, a)', '((curry(app))(f))(a)'],
+      official: ['B', 'NIE', '(B^A)^(B^A)', 'NIE', 'NIE', 'B'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2023 (C)', note: 'zad. 2', decls: ['flip : A × B → B × A', 'unflip : B × A → A × B', 'curry : (B × A)^(A × B) → ((B × A)^B)^A', 'f : A → B', 'a ∈ A'],
+      items: [{ e: 'f(a)', given: true }, { e: 'flip(a)', given: true }, 'curry(flip)', 'curry ∘ flip', '((curry(flip))(a))(f(a))', 'unflip ∘ ((curry(flip))(a))'],
+      official: ['B', 'NIE', '((B × A)^B)^A', 'NIE', 'B × A', '(A × B)^B'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2022 (A)', note: 'zad. 5', decls: ['f : A → B', 'g : A^B → B^A', 'h : B → A', 'a ∈ A', 'b ∈ B'],
+      items: [{ e: 'f(a)', given: true }, { e: 'f(b)', given: true }, 'h ∘ f', 'g(h) ∘ f', '(g(h))(a)', 'g(h) ∘ h'],
+      official: ['B', 'NIE', 'A^A', 'NIE', 'B', 'B^B'] },
+    // w opublikowanym rozwiązaniu przy (g(f))(b) jest B — pomyłka: g(f) ∈ A^B, więc (g(f))(b) ∈ A
+    { group: 'tkol', title: 'Kolokwium 3, 2022 (D)', note: 'zad. 4', decls: ['f : A → B', 'g : B^A → A^B', 'h : B → A', 'a ∈ A', 'b ∈ B'],
+      items: [{ e: 'f(a)', given: true }, { e: 'f(b)', given: true }, 'f ∘ h', 'g(h) ∘ f', '(g(f))(b)', 'g(h) ∘ h'],
+      official: ['B', 'NIE', 'B^B', 'NIE', 'A', 'NIE'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2020 (A)', note: 'zad. 5', decls: ['f : A → B', 'g : B → C', 'h : B^A → C^B', ...ABC],
+      items: [{ e: 'f(a)', given: true }, { e: 'f(b)', given: true }, 'g ∘ f', 'h ∘ f', 'h(f)', '(h(f))(b)'],
+      official: ['B', 'NIE', 'C^A', 'NIE', 'C^B', 'C'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2020 (D)', note: 'zad. 4', decls: ['f : C → B', 'g : B → A', 'h : B^C → A^B', ...ABC],
+      items: [{ e: 'f(c)', given: true }, { e: 'f(b)', given: true }, 'g ∘ f', 'h ∘ f', 'h(g)', '(h(f))(b)'],
+      official: ['B', 'NIE', 'A^C', 'NIE', 'NIE', 'A'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2018 (A)', note: 'zad. 5 · złożenie zapisane kropką: h · F(g_A, g_B)', decls: F2018,
+      items: [{ e: 'g_A(c)', given: true }, { e: 'g_A(b)', given: true }, 'F(g_A, g_B)', '(h · F(g_A, g_B))(c)', '(h(a, b))(b)', 'h(g_A(c), g_B(c))'],
+      official: ['A', 'NIE', '(A × B)^C', '(A × C)^B', 'A × C', '(A × C)^B'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2018 (D)', note: 'zad. 4 · złożenie zapisane kropką: h(a, b) · g_B', decls: F2018,
+      items: [{ e: 'g_A(c)', given: true }, { e: 'g_A(b)', given: true }, '(F(g_A, g_B))(c)', 'h((F(g_A, g_B))(c))', '(h(a, b))(g_B(c))', 'h(a, b) · g_B'],
+      official: ['A', 'NIE', 'A × B', '(A × C)^B', 'A × C', '(A × C)^C'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2017 (A)', note: 'zad. 2', decls: F2016,
+      items: [{ e: 'h(a, b)', given: true }, { e: 'f(a)', given: true }, 'g(c)', 'h(g(c))', '(h(g(c)))(b)', '(f(g))(h)'],
+      official: ['(A × C)^B', 'NIE', 'A × B', '(A × C)^B', 'A × C', 'NIE'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2017 (D)', note: 'zad. 1', decls: F2016,
+      items: [{ e: 'h(a, b)', given: true }, { e: 'f(a)', given: true }, 'f(g)', 'h(g)', '(h(a, b))(b)', '(f(g))(b)'],
+      official: ['(A × C)^B', 'NIE', '(A × C)^B', 'NIE', 'A × C', 'A × C'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2016 (B)', note: 'zad. 5 · na kolokwium: TAK/NIE', decls: F2016,
+      items: [{ e: 'f(a)', given: true }, '(f(g))(b)', 'h(f(c))', '(h(g(c)))(b)', '(f(g))(a, b)'],
+      official: ['NIE', 'A × C', 'NIE', 'A × C', 'NIE'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2016 (C)', note: 'zad. 3 · na kolokwium: TAK/NIE', decls: ['f : A^(B × C) → (A × B)^C', 'g : B × C → A', 'h : A × B → (A × B)^C', ...ABC],
+      items: [{ e: 'f(a)', given: true }, '(f(g))(c)', 'h(f(g))', 'h(g(b, c), b)', '(h(g(b, c), b))(c)'],
+      official: ['NIE', 'A × B', 'NIE', '(A × B)^C', 'A × B'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2015 (A)', note: 'zad. 3 · na kolokwium: TAK/NIE', decls: ['f : A^C × B^C → (A × B)^C', 'g1 : C → A', 'g2 : C → B', 'h : A × B → C', ...ABC],
+      items: [{ e: 'f(a)', given: true }, '(f(g1, g2))(c)', 'f(g1(c), g2(c))', '⟨h(a), h(b)⟩', 'g1(h(a, b))'],
+      official: ['NIE', 'A × B', 'NIE', 'NIE', 'A'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2015 (B)', note: 'zad. 3 · na kolokwium: TAK/NIE', decls: ['f : A^C × B^C → C^(A × B)', 'g1 : C → A', 'g2 : C → B', 'h : A × B → C', ...ABC],
+      items: [{ e: 'f(a)', given: true }, 'f(h(a, b))', 'h(g1(h(a, b)), g2(h(a, b)))', '(f(g1, g2))(a, b)', '(f(h))(c)'],
+      official: ['NIE', 'NIE', 'C', 'C', 'NIE'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2014 (A)', note: 'zad. 5 · na kolokwium: TAK/NIE · też zadanie 309 ze skryptu', decls: ['f : (A × B)^C → A^(B × C)', 'g : B × C → A', 'h : C → A × B', ...ABC],
+      items: [{ e: 'f(a)', given: true }, 'g(f(h))', '(f(g))(a)', 'f(h(c))', '(f(h))(b, c)'],
+      official: ['NIE', 'NIE', 'NIE', 'NIE', 'A'] },
+    { group: 'tkol', title: 'Kolokwium 3, 2014 (B)', note: 'zad. 5 · na kolokwium: TAK/NIE · też zadanie 310 ze skryptu', decls: ['f : (A × B)^C → C^(A × B)', 'g : A × B → C', 'h : C → A × B', ...ABC],
+      items: [{ e: 'f(a)', given: true }, '(f(h))(a, b)', '(f(c))(a, b)', '(f(h))(h(c))', 'g(f(h))'],
+      official: ['NIE', 'C', 'NIE', 'C', 'NIE'] },
+
+    { group: 'tegz', title: 'Poprawka 2023', note: 'zad. 14', decls: F2020,
+      items: [{ e: 'g(a, b)', given: true }, { e: 'f(b)', given: true }, '(f(c))(a)', 'g(a, (f(c))(a))', 'f(g(a, b))', '((f ∘ g)(a, b))(a)'],
+      official: ['C', 'NIE', 'B', 'C', 'B^A', 'B'] },
+    { group: 'tegz', title: 'Poprawka 2020', note: 'zad. 18', decls: F2020,
+      items: [{ e: 'g(a, b)', given: true }, { e: 'f(b)', given: true }, '(g(a, b))(c)', '(f(c))(a)', '(f ∘ g)(a, b)', '((f ∘ g)(a, b))(b)'],
+      official: ['C', 'NIE', 'NIE', 'B', 'B^A', 'NIE'] },
+    { group: 'tegz', title: 'Egzamin 2019', note: 'zad. 17', decls: ['f : A × B → C', 'g : C → B^A', ...ABC],
+      items: [{ e: 'f(a, b)', given: true }, { e: 'g(b)', given: true }, 'g(f(a, b))(c)', '(g(c))(b)', '(g ∘ f)(a, b)', '((g ∘ f)(a, b))(a)'],
+      official: ['C', 'NIE', 'NIE', 'NIE', 'B^A', 'B'] },
+    { group: 'tegz', title: 'Poprawka 2018', note: 'zad. 12', decls: ['F : A^(B × C) → (A^B)^C', 'f : B × C → A', 'g : C → A^B', 'h : A^B → C', ...ABC],
+      items: [{ e: 'g(c)', given: true }, { e: 'g(b)', given: true }, '(F(f))(c)', 'F(f(b, c))', '((F(f)) ∘ h)(b)', '(F(f)) ∘ g'],
+      official: ['A^B', 'NIE', 'A^B', 'NIE', 'NIE', 'NIE'] },
+    { group: 'tegz', title: 'Egzamin 2018', note: 'zad. 12', decls: F2018,
+      items: [{ e: 'g_A(c)', given: true }, { e: 'g_A(b)', given: true }, 'h(g_A(c), g_B(c))', '(h(g_A(c), g_B(c))) ∘ g_B', '(h(a, g_B(c)))(b)', '(h(a, b) ∘ g_B)(c)'],
+      official: ['A', 'NIE', '(A × C)^B', '(A × C)^C', 'A × C', 'A × C'] },
+    { group: 'tegz', title: 'Egzamin 2017', note: 'zad. 12', decls: ['F : A^B × A^C → A^(B × C)', 'G : A^(B × C) → B^A', 'f1 : B → A', 'f2 : C → A', ...ABC],
+      items: [{ e: 'f1(b)', given: true }, { e: 'F(a)', given: true }, 'F(f1, f2)', '(F(f1, f2))(b, c)', 'G(F(f1, f2)(a))', 'G(F(f1, f2))(a)'],
+      official: ['A', 'NIE', 'A^(B × C)', 'A', 'NIE', 'B'] },
+    { group: 'tegz', title: 'Egzamin 2016', note: 'zad. 12', decls: F2016,
+      items: [{ e: 'h(a, b)', given: true }, { e: 'f(a)', given: true }, '(f(g))(b)', 'h(g(c))', '(h(a, b))(b)', '(f(g))(a, c)'],
+      official: ['(A × C)^B', 'NIE', 'A × C', '(A × C)^B', 'A × C', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'tegz', title: 'Poprawka 2013', note: 'zad. 14 · na egzaminie: TAK/NIE', decls: ['f : A^(B × C) → A^C', 'g : B × C → A', 'h : A → A^C', ...ABC],
+      items: ['(f(g))(c)', 'h((h(a))(c))', 'h((f(g))(b, c))', '(h(g(b, c)))(c)'],
+      official: ['A', 'A^C', 'NIE', 'A'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'tegz', title: 'Egzamin 2013', note: 'zad. 13 · na egzaminie: TAK/NIE', decls: ['f : A^(B × C) → A^B', 'g : B × C → A', 'h : A → B^C', ...ABC],
+      items: ['(f(g))(b, c)', '(h(a))(c)', 'h((f(g))(b))', '(h(g(b, c)))(c)'],
+      official: ['NIE', 'B', 'B^C', 'B'] },
+    { group: 'tegz', title: 'Poprawka 2012', note: 'zad. 15 · na egzaminie: TAK/NIE', decls: ['f : A^B × A^C → A^(B × C)', 'g : C → A^B', 'h : B → A^C', ...ABC],
+      items: ['(f(g, h))(b, c)', '(f(g(a), h(a)))(b, c)', '(f(g(c), h(b)))(b, c)', 'f(g(b), h(c))'],
+      official: ['NIE', 'NIE', 'A', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'tegz', title: 'Egzamin 2012', note: 'zad. 16 · na egzaminie: TAK/NIE', decls: ['f : A^(B × C) → (A × B)^C', 'g : C → A × B', 'h : B × C → A', ...ABC],
+      items: ['(f(h))(c)', '(f(g))(b, c)', 'f(h(b, c), b)', 'g(f(h))'],
+      official: ['A × B', 'NIE', 'NIE', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'tegz', title: 'Egzamin 2006', note: 'zad. 5.1 · na egzaminie: „TAK” obok poprawnych', decls: ['f : (A × B)^C → A^(B × C)', 'g : C → A × B', 'h : B × C → A', ...ABC],
+      items: ['(f(h))(c)', '(f(g))(b, c)', 'f(h(b, c), b)', 'h(f(c), b)'],
+      official: ['NIE', 'A', 'NIE', 'NIE'] },
+
+    { group: 'twzor', title: 'Kolokwium 3, 2025 (A)', note: 'zad. 3 · na kolokwium: obliczona wartość albo „NIE”', decls: ['map : ℕ^ℕ → 𝒫(ℕ)^𝒫(ℕ)', 'inc : ℕ → ℕ'],
+      defs: ['(map(f))(X) = {f(n) | n ∈ X}', 'inc(n) = n + 1'],
+      items: [{ e: 'map(42)', given: true }, { e: 'inc(42)', given: true }, 'map(inc(42))', 'map(inc({42}))', 'map(inc)', '(map(inc))({42})'],
+      official: ['NIE', 'ℕ', 'NIE', 'NIE', '𝒫(ℕ)^𝒫(ℕ)', '𝒫(ℕ)'] },
+    { group: 'twzor', title: 'Kolokwium 3, 2025 (D)', note: 'zad. 4 · na kolokwium: obliczona wartość albo „NIE”', decls: ['filter : {0, 1}^ℕ → 𝒫(ℕ)^𝒫(ℕ)', 'odd : ℕ → {0, 1}'],
+      defs: ['(filter(f))(X) = {n ∈ X | f(n) = 1}', 'odd(n) = 1, gdy n jest nieparzyste, a 0 wpp.'],
+      items: [{ e: 'filter(42)', given: true }, { e: 'odd(42)', given: true }, 'filter(odd(42))', 'filter(odd({42}))', '(filter(odd))({42, 43})', 'filter(odd)'],
+      official: ['NIE', '{0, 1}', 'NIE', 'NIE', '𝒫(ℕ)', '𝒫(ℕ)^𝒫(ℕ)'] },
+    { group: 'twzor', title: 'Poprawka 2025', note: 'zad. 18 · na egzaminie: obliczona wartość albo „NIE”', decls: ['map : ℕ^ℕ → 𝒫(ℕ)^𝒫(ℕ)', 'exp : ℕ → ℕ^ℕ'],
+      defs: ['(map(f))(X) = {f(n) | n ∈ X}', '(exp(n))(m) = n^m'],
+      items: [{ e: 'map(42)', given: true }, { e: '(exp(2))(3)', given: true }, '(map(exp(2)))(3)', '(map(exp(2)))({1, 2, 3})', '(map(exp))(2)', 'exp(5)'],
+      official: ['NIE', 'ℕ', 'NIE', '𝒫(ℕ)', 'NIE', 'ℕ^ℕ'] },
+    { group: 'twzor', title: 'Kolokwium 3, 2024 (A)', note: 'zad. 1 · na kolokwium: liczba, „PARA”, „FUNKCJA” albo „NIE”', decls: ['apply : ℕ^ℕ × ℕ → ℕ', 'curry : ℕ^(ℕ^ℕ × ℕ) → (ℕ^ℕ)^(ℕ^ℕ)', 'inc : ℕ → ℕ'],
+      defs: ['apply(f, n) = f(n)', 'inc(n) = n + 1', '((curry(f))(g))(n) = f(g, n)'],
+      items: [{ e: 'inc', given: true }, { e: 'inc(42)', given: true }, { e: '⟨inc, 42⟩', given: true }, { e: 'apply(42)', given: true },
+        'apply(inc, 42)', 'curry(apply)', '(curry(apply))(inc(42))', '((curry(apply))(inc))(42)'],
+      official: ['ℕ^ℕ', 'ℕ', 'ℕ^ℕ × ℕ', 'NIE', 'ℕ', '(ℕ^ℕ)^(ℕ^ℕ)', 'NIE', 'ℕ'] },
+    { group: 'twzor', title: 'Kolokwium 3, 2024 (D)', note: 'zad. 3 · na kolokwium: liczba, „PARA”, „FUNKCJA” albo „NIE”', decls: ['flip : ℕ × ℕ → ℕ × ℕ', 'first : ℕ × ℕ → ℕ', 'curry : (ℕ × ℕ)^(ℕ × ℕ) → ((ℕ × ℕ)^ℕ)^ℕ'],
+      defs: ['flip(m, n) = ⟨n, m⟩', 'first(m, n) = m', '((curry(f))(m))(n) = f(m, n)'],
+      items: [{ e: 'first', given: true }, { e: 'first(42, 43)', given: true }, { e: '⟨42, 43⟩', given: true }, { e: 'curry(42)', given: true },
+        'first(flip(42, 43))', 'curry(flip)', 'first((curry(flip))(42, 43))', '((curry(flip))(42))(43)'],
+      official: ['ℕ^(ℕ × ℕ)', 'ℕ', 'ℕ × ℕ', 'NIE', 'ℕ', '((ℕ × ℕ)^ℕ)^ℕ', 'NIE', 'ℕ × ℕ'] },
+
+    { group: 'tbud', title: 'Kolokwium 2, 2018 (A)', note: 'zad. 3', decls: ['f : ℕ → ℕ', 'g : ℕ^ℕ × ℕ^ℕ → ℕ', 'h : ℕ × ℕ → ℕ^ℕ'],
+      items: [{ build: true, goal: 'ℕ', use: ['f', 'g', 'h'], sample: 'g(h(g(f, f), g(f, f)), f)' }] },
+    { group: 'tbud', title: 'Kolokwium 2, 2018 (D)', note: 'zad. 2', decls: ['f : ℕ → ℕ', 'g : (ℕ × ℕ)^ℕ → ℕ', 'h : ℕ → ℕ × ℕ'],
+      items: [{ build: true, goal: 'ℕ', use: ['f', 'g', 'h'], sample: 'g(h ∘ f)' }] },
+  ].map(Object.freeze));
+
+  /* =====================================================================
+     Unifikacja (rozdz. 12.2): pary termów z egzaminów (od 2015 r. zwykle cztery w zadaniu, w latach
+     2006–2014 i w poprawce 2025 — dwie, w zadaniach o dowolny unifikator z lat 2008–2011 — jedna; zestaw,
+     który się powtórzył, jest raz — z dopiskiem „też …”) i zadanie 645 ze skryptu. Pole official —
+     odpowiedzi z opublikowanych rozwiązań (do testów; każdy najogólniejszy unifikator jest dobry, np. [x/y]
+     i [y/x]); tam, gdzie rozwiązań nie opublikowano — policzone (zaznaczone komentarzem).
+     ===================================================================== */
+
+  const UNI_GROUPS = Object.freeze([
+    { id: 'uegz', title: 'Egzaminy' },
+    { id: 'upopr', title: 'Egzaminy poprawkowe' },
+    { id: 'uskr', title: 'Ze skryptu (zadanie 645)' },
+    { id: 'uinne', title: 'Dowolny unifikator (egzaminy 2008–2011)' },
+  ]);
+
+  const UNI_LIST = Object.freeze([
+    { group: 'uegz', title: 'Egzamin 2025', note: 'zad. 20 · też poprawka 2017, zad. 20', pairs: ['f(y, g(z), x) =? f(a, x, z)', 'f(x, g(x), a) =? f(x, y, z)', 'f(g(y), a, g(z)) =? f(x, y, g(z))', 'f(x, g(y), x) =? f(a, x, x)'],
+      official: ['NIE', '[y/g(x), z/a]', '[x/g(a), y/a]', 'NIE'] },
+    { group: 'uegz', title: 'Egzamin 2024', note: 'zad. 20 · też egzamin 2015, zad. 19', pairs: ['f(x, g(y), a) =? f(z, g(y), x)', 'f(x, g(x), z) =? f(z, z, z)', 'f(x, g(y), a) =? f(z, z, z)', 'f(x, g(y), z) =? f(z, z, z)'],
+      official: ['[x/a, z/a]', 'NIE', 'NIE', '[x/g(y), z/g(y)]'] },
+    { group: 'uegz', title: 'Egzamin 2023', note: 'zad. 20', pairs: ['f(u, u) =? f(g(y), g(y))', 'h(x, g(y), z) =? h(z, z, z)', 'h(x, g(x), a) =? h(u, u, v)', 'h(g(y), a, z) =? h(x, y, f(y, y))'],
+      official: ['[u/g(y)]', '[x/g(y), z/g(y)]', 'NIE', '[x/g(a), y/a, z/f(a, a)]'] },
+    { group: 'uegz', title: 'Egzamin 2022', note: 'zad. 24 · dwie pary jak w egzaminie 2020', pairs: ['f(x, a) =? f(f(y, a), z)', 'f(g(x, x), x) =? f(y, a)', 'f(z, g(x, x)) =? f(a, a)', 'f(x, g(x, y)) =? f(f(x, x), y)'],
+      official: ['[x/f(y, a), z/a]', '[x/a, y/g(a, a)]', 'NIE', 'NIE'] },
+    { group: 'uegz', title: 'Egzamin 2020', note: 'zad. 20', pairs: ['f(f(x, x), z) =? f(a, a)', 'f(g(x, x), x) =? f(y, a)', 'f(f(x, a), z) =? f(y, a)', 'f(x, g(x, y)) =? f(f(x, x), y)'],
+      official: ['NIE', '[x/a, y/g(a, a)]', '[y/f(x, a), z/a]', 'NIE'] },
+    { group: 'uegz', title: 'Egzamin 2019', note: 'zad. 20', pairs: ['f(g(x, y), z) =? f(u, a)', 'f(g(x, x), x) =? f(y, a)', 'g(x, f(z, u)) =? g(y, a)', 'f(f(x, b), y) =? f(x, f(z, b))'],
+      official: ['[u/g(x, y), z/a]', '[x/a, y/g(a, a)]', 'NIE', 'NIE'] },
+    { group: 'uegz', title: 'Egzamin 2018', note: 'zad. 20', pairs: ['f(u, u) =? f(g(y), g(y))', 'f(u, u) =? f(x, g(y))', 'f(u, u) =? f(a, g(y))', 'f(u, u) =? f(y, g(y))'],
+      official: ['[u/g(y)]', '[u/g(y), x/g(y)]', 'NIE', 'NIE'] },
+    { group: 'uegz', title: 'Egzamin 2017', note: 'zad. 20', pairs: ['f(x, g(y), a) =? f(u, u, v)', 'f(x, g(x), a) =? f(u, u, v)', 'f(x, g(y), a) =? f(u, v, v)', 'f(x, g(y), a) =? f(u, g(u), v)'],
+      official: ['[u/g(y), x/g(y), v/a]', 'NIE', 'NIE', '[x/u, y/u, v/a]'] },
+    { group: 'uegz', title: 'Egzamin 2016', note: 'zad. 20', pairs: ['f(g(x, y), a) =? f(z, z)', 'f(g(x, y), z) =? f(z, z)', 'f(g(x, y), a) =? f(g(z, y), x)', 'f(x, g(y, z)) =? f(z, z)'],
+      official: ['NIE', '[z/g(x, y)]', '[x/a, z/a]', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'uegz', title: 'Egzamin 2014', note: 'zad. 20 · para (b) też w poprawce 2016', pairs: ['f(g(y), x, z) =? f(x, y, z)', 'f(g(y), a, z) =? f(x, y, z)'],
+      official: ['NIE', '[x/g(a), y/a]'] },
+
+    { group: 'upopr', title: 'Poprawka 2025', note: 'zad. 20 · też egzamin 2013, zad. 20', pairs: ['f(f(x, y), z) =? f(z, x)', 'f(f(x, y), y) =? f(z, x)'],
+      official: ['NIE', '[z/f(x, x), y/x]'] },
+    { group: 'upopr', title: 'Poprawka 2024', note: 'zad. 20 · też poprawka 2022, zad. 23', pairs: ['f(x, y) =? f(y, g(x))', 'f(g(x), x) =? f(y, a)', 'f(z, g(x)) =? f(a, a)', 'f(x, a) =? f(f(y, a), z)'],
+      official: ['NIE', '[x/a, y/g(a)]', 'NIE', '[x/f(y, a), z/a]'] },
+    { group: 'upopr', title: 'Poprawka 2023', note: 'zad. 18', pairs: ['f(u, a) =? f(b, v)', 'f(x, g(x)) =? f(z, z)', 'f(u, a) =? f(b, u)', 'f(x, g(y)) =? f(z, z)'],
+      official: ['[u/b, v/a]', 'NIE', 'NIE', '[x/g(y), z/g(y)]'] },
+    { group: 'upopr', title: 'Poprawka 2020', note: 'zad. 20', pairs: ['f(f(x, x), z) =? f(y, b)', 'g(y, f(y, x)) =? g(g(y, a), x)', 'f(g(x, a), y) =? f(y, g(x, b))', 'g(f(f(x, x), x), x) =? g(y, a)'],
+      official: ['[y/f(x, x), z/b]', 'NIE', 'NIE', '[x/a, y/f(f(a, a), a)]'] },
+    { group: 'upopr', title: 'Poprawka 2019', note: 'zad. 20', pairs: ['f(g(x, y), z) =? f(y, a)', 'f(g(x, x), g(y, y)) =? f(y, a)', 'g(z, f(z, u)) =? g(a, x)', 'f(f(a, b), y) =? f(x, f(z, b))'],
+      official: ['NIE', 'NIE', '[x/f(a, u), z/a]', '[x/f(a, b), y/f(z, b)]'] },
+    { group: 'upopr', title: 'Poprawka 2018', note: 'zad. 20', pairs: ['f(u) =? f(g(y, u))', 'f(g(a, y)) =? f(g(y, a))', 'g(a, f(y)) =? g(f(y), a)', 'g(u, u) =? g(y, f(x))'],
+      official: ['NIE', '[y/a]', 'NIE', '[u/f(x), y/f(x)]'] },
+    { group: 'upopr', title: 'Poprawka 2016', note: 'zad. 20', pairs: ['f(g(y), a, z) =? f(x, y, z)', 'f(a, g(y), g(x)) =? f(x, y, z)', 'f(y, z, x) =? f(x, y, z)', 'f(x, g(x), a) =? f(x, y, z)'],
+      official: ['[x/g(a), y/a]', 'NIE', '[x/y, z/y]', '[y/g(x), z/a]'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'upopr', title: 'Poprawka 2015', note: 'zad. 20', pairs: ['f(g(y), a) =? f(z, z)', 'f(g(y), g(x)) =? f(z, z)', 'f(x, g(y)) =? f(z, z)', 'f(x, g(x)) =? f(z, z)'],
+      official: ['NIE', '[z/g(y), x/y]', '[x/g(y), z/g(y)]', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'upopr', title: 'Poprawka 2014', note: 'zad. 20', pairs: ['f(f(y, a), z) =? f(f(x, y), z)', 'f(f(g(y), a), g(z)) =? f(f(x, y), z)'],
+      official: ['[x/a, y/a]', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'upopr', title: 'Poprawka 2013', note: 'zad. 20', pairs: ['f(g(y), y, z) =? f(g(z), x, a)', 'f(g(y), y, z) =? f(z, x, a)'],
+      official: ['[x/a, y/a, z/a]', 'NIE'] },
+    // poprawka 2008: g raz jednoargumentowy, raz dwuargumentowy — dwa osobne zadania (stała liczba argumentów, Def. 181)
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'upopr', title: 'Poprawka 2008 (a)', note: 'zad. 5 (a)', pairs: ['p(x, y) =? p(g(y), f(x))'],
+      official: ['NIE'] },
+    { group: 'upopr', title: 'Poprawka 2008 (b)', note: 'zad. 5 (b)', pairs: ['g(f(g(x, a)), b) =? g(f(y), x)'],
+      official: ['[x/b, y/g(b, a)]'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'upopr', title: 'Poprawka 2007', note: 'zad. 9 · para (a) to zadanie 645.7', pairs: ['p(z, h(w), g(z)) =? p(v, u, v)', 'p(a, h(w), f(g(y))) =? p(z, x, f(w))'],
+      official: ['NIE', '[z/a, x/h(g(y)), w/g(y)]'] },
+
+    { group: 'uskr', title: 'Zadanie 645.1', note: 'Σ = {a, c, d, f, g, h, p}', pairs: ['f(x, f(x, c, g(z)), f(g(g(z)), x, g(c))) =? f(f(u, v, v), y, y)'] },
+    { group: 'uskr', title: 'Zadanie 645.2', note: '', pairs: ['f(f(d, y), f(z, x)) =? f(f(y, z), f(x, c))'] },
+    { group: 'uskr', title: 'Zadanie 645.3', note: '', pairs: ['f(f(x, y), f(z, u)) =? f(f(f(f(u, u), f(u, u)), f(f(x, x), f(x, x))), f(f(f(y, y), f(y, y)), f(f(u, u), f(u, u))))'] },
+    { group: 'uskr', title: 'Zadanie 645.4', note: 'dla n = 4', pairs: ['{f(x1, x1) =? x2, f(x2, x2) =? x3, f(x3, x3) =? x4}'] },
+    { group: 'uskr', title: 'Zadanie 645.5–7', note: 'trzy instancje z symbolem p · 5 i 6 też egzamin 2006, zad. 10; 7 też poprawka 2007, zad. 9 (a)', pairs: ['p(f(y), w, g(z)) =? p(v, u, v)', 'p(a, x, f(g(y))) =? p(z, h(w), f(w))', 'p(z, h(w), g(z)) =? p(v, u, v)'] },
+
+    { group: 'uinne', title: 'Egzamin 2011', note: 'zad. 10 · unifikator inny niż podany', pairs: [{ eq: 'f(h(z), x) =? f(y, g(y))', mode: 'other', given: '[y/h(z), x/g(h(z))]' }],
+      official: ['[y/h(y), x/g(h(y)), z/y]'] },
+    { group: 'uinne', title: 'Poprawka 2011', note: 'zad. 18 · dowolny unifikator', pairs: [{ eq: 'f(y, g(y), z) =? f(g(z), x, a)', mode: 'any' }],
+      official: ['[y/g(a), x/g(g(a)), z/a]'] },
+    // rozwiązanie opublikowano w angielskiej wersji egzaminu (koncowy10-rozw.pdf)
+    { group: 'uinne', title: 'Egzamin 2010', note: 'zad. 9 i 10 · dowolny unifikator', pairs: [{ eq: 'f(h(z), x) =? f(y, g(y))', mode: 'any' }, { eq: 'f(h(x), x) =? f(y, g(y))', mode: 'any' }],
+      official: ['[x/g(h(z)), y/h(z)]', 'NIE'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'uinne', title: 'Egzamin 2009', note: 'zad. 18 i 19 · dowolny unifikator', pairs: [{ eq: 'f(x, g(x)) =? f(f(y, z), z)', mode: 'any' }, { eq: 'f(x, z) =? f(f(y, z), y)', mode: 'any' }],
+      official: ['NIE', '[x/f(y, y), z/y]'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone
+    { group: 'uinne', title: 'Poprawka 2009', note: 'zad. 19 · dowolny unifikator', pairs: [{ eq: 'f(x, z) =? f(f(y, z), g(y))', mode: 'any' }],
+      official: ['[x/f(y, g(y)), z/g(y)]'] },
+    // brak opublikowanych rozwiązań — odpowiedzi policzone; na kartce z nie jest wymienione wśród zmiennych
+    { group: 'uinne', title: 'Egzamin 2008', note: 'zad. 7 (b) · dowolny unifikator', pairs: [{ eq: 'f(a, f(x, g(y))) =? f(z, f(h(w), w))', mode: 'any' }],
+      official: ['[z/a, x/h(g(y)), w/g(y)]'] },
+  ].map(Object.freeze));
+
   const PROP = Object.freeze({ GROUPS, LIST, SAMPLES, isSample });
   const FO = Object.freeze({ GROUPS: FO_GROUPS, LIST: FO_LIST, SAMPLES: FO_SAMPLES, isSample: isFoSample });
   const RES = Object.freeze({ GROUPS: RES_GROUPS, LIST: RES_LIST, isSample: isResSample });
@@ -295,5 +534,8 @@
   /** Przykłady dedukcji naturalnej dla rachunku ('prop' | 'fo'). */
   const forLogic = logic => (logic === 'fo' ? FO : PROP);
 
-  ND.Examples = Object.freeze({ PROP, FO, RES, forLogic });
+  const TYP = Object.freeze({ GROUPS: TYP_GROUPS, LIST: TYP_LIST });
+  const UNI = Object.freeze({ GROUPS: UNI_GROUPS, LIST: UNI_LIST });
+
+  ND.Examples = Object.freeze({ PROP, FO, RES, TYP, UNI, forLogic });
 })(globalThis.ND ||= {});
