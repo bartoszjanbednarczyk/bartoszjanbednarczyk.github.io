@@ -194,7 +194,7 @@
 \newcommand{\bestpaper}{\stepcounter{nAward}\goldtag{Best Student Paper}}
 % \preprint{<title>}{<co-authors>}
 \newcommand{\preprint}[2]{%
-  \Needspace{3\baselineskip}\item[{\cvtag[muted]{submitted}}]{\titlefont\tielast{#1}}\par{\small\color{muted}with~\tienames{#2}}}
+  \Needspace{3\baselineskip}\item[{\cvtag[muted]{submitted}}]{\titlefont\tielast{#1}}\ifblank{#2}{}{\par{\small\color{muted}with~\tienames{#2}}}}
 
 % ------------------------------------------------------------ striped tables ---
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
