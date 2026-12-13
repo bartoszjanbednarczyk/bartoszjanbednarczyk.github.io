@@ -1322,7 +1322,7 @@ ul#navigation li .fa-nd svg { width: 25px; height: 25px; vertical-align: middle;
 	cursor: pointer;
 	transition: color .2s, border-color .2s;
 }
-.sb-theme:hover { color: #fff; border-color: #03cc85; }
+@media (hover: hover) { .sb-theme:hover { color: #fff; border-color: #03cc85; } } /* no sticky hover after a tap */
 .sb-theme:focus-visible { color: #fff; outline: 2px solid #03cc85; outline-offset: 2px; }
 .sb-theme svg { width: 16px; height: 16px; }
 .sb-theme .sb-theme-sun, html[data-theme="dark"] .sb-theme .sb-theme-moon { display: none; }

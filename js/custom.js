@@ -138,15 +138,23 @@
 			});
 		});
 
+		var lastWidth = winWidth();
 		window.addEventListener('resized', function () {
 			setContentPadding();
-			if (winWidth() > 991) {
+			// A change of height only (phone toolbars, the viewport settling after load) must not
+			// reset the menu: that used to leave it open but marked as closed.
+			var w = winWidth();
+			if (w === lastWidth) return;
+			lastWidth = w;
+			if (anim) { anim.stop(); anim = null; }
+			if (w > 991) {
 				main.style.left = '250px';
 				main.style.right = '0px';
 				main.classList.add('sideIn');
 			} else {
 				main.style.left = '0px';
 				main.style.right = '0px';
+				main.style.display = 'block';
 				main.classList.remove('sideIn');
 			}
 			side.style.left = '0px';
@@ -377,6 +385,12 @@
 		});
 		window.addEventListener('storage', function (e) { // the choice made in another tab
 			if (e.key === 'site-theme' || e.key === null) apply(e.newValue === 'dark');
+		});
+		window.addEventListener('pageshow', function (e) { // back/forward cache: the choice may have changed meanwhile
+			if (!e.persisted) return;
+			var dark = false;
+			try { dark = localStorage.getItem('site-theme') === 'dark'; } catch (err) {}
+			apply(dark);
 		});
 		apply(isDark());
 	}
