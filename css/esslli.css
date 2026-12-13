@@ -98,19 +98,19 @@
 }
 
 /* ---------- dark mode (tokens from style.css) ---------- */
-@media screen and (prefers-color-scheme: dark) {
-	.es-ph img { box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7), 0 0 0 6px var(--dk-raised); }
-	.es-facts { background: var(--dk-surface); }
-	.es-programme-sec { background: var(--dk-band); }
-	.es-dot-ian { background: var(--dk-blue); }
-	.es-timeline::before { background: linear-gradient(180deg, var(--am-accent) 0%, var(--dk-blue) 100%); }
-	.es-day-node { background: var(--dk-surface); box-shadow: 0 0 0 6px var(--dk-band), 0 8px 18px -10px var(--dk-shadow); }
-	.es-day:hover .es-day-node { color: var(--dk-on-accent); }
-	.es-day:hover .es-day-node span { color: rgba(3, 41, 27, .85); }
-	.es-lecture { --c: var(--dk-blue); }
-	.es-bart { --c: var(--am-accent); }
-	.es-lecture:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); background: var(--dk-surface); }
-	.es-num { color: var(--dk-on-hue); }
-	.es-pdf { background: var(--dk-surface); border-color: var(--dk-line-2); }
-	.es-pdf .fa { color: var(--dk-red); }
+@media screen {
+	:where(html[data-theme="dark"]) .es-ph img { box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7), 0 0 0 6px var(--dk-raised); }
+	:where(html[data-theme="dark"]) .es-facts { background: var(--dk-surface); }
+	:where(html[data-theme="dark"]) .es-programme-sec { background: var(--dk-band); }
+	:where(html[data-theme="dark"]) .es-dot-ian { background: var(--dk-blue); }
+	:where(html[data-theme="dark"]) .es-timeline::before { background: linear-gradient(180deg, var(--am-accent) 0%, var(--dk-blue) 100%); }
+	:where(html[data-theme="dark"]) .es-day-node { background: var(--dk-surface); box-shadow: 0 0 0 6px var(--dk-band), 0 8px 18px -10px var(--dk-shadow); }
+	:where(html[data-theme="dark"]) .es-day:hover .es-day-node { color: var(--dk-on-accent); }
+	:where(html[data-theme="dark"]) .es-day:hover .es-day-node span { color: rgba(3, 41, 27, .85); }
+	:where(html[data-theme="dark"]) .es-lecture { --c: var(--dk-blue); }
+	:where(html[data-theme="dark"]) .es-bart { --c: var(--am-accent); }
+	:where(html[data-theme="dark"]) .es-lecture:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); background: var(--dk-surface); }
+	:where(html[data-theme="dark"]) .es-num { color: var(--dk-on-hue); }
+	:where(html[data-theme="dark"]) .es-pdf { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	:where(html[data-theme="dark"]) .es-pdf .fa { color: var(--dk-red); }
 }

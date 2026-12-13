@@ -1301,12 +1301,42 @@ ul#navigation li .fa-nd svg { width: 25px; height: 25px; vertical-align: middle;
 }
 @media print { .sb-fold { display: none !important; } }
 
-/* Dark mode: follows the system setting, on screens only (print stays light).
- * Shared --dk-* tokens for the page stylesheets; Bootstrap-origin colours are overridden here too.
+/* Light/dark switch at the top right of the sidebar (added by js/custom.js).
+ * Light is the default; dark mode applies only when html has data-theme="dark" (the visitor's choice).
  **************************************************/
-@media print { :root { color-scheme: light; } }
-@media screen and (prefers-color-scheme: dark) {
-	:root {
+.sb-theme {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid #444;
+	border-radius: 50%;
+	background: transparent;
+	color: #bcbcbc;
+	cursor: pointer;
+	transition: color .2s, border-color .2s;
+}
+.sb-theme:hover { color: #fff; border-color: #03cc85; }
+.sb-theme:focus-visible { color: #fff; outline: 2px solid #03cc85; outline-offset: 2px; }
+.sb-theme svg { width: 16px; height: 16px; }
+.sb-theme .sb-theme-sun, html[data-theme="dark"] .sb-theme .sb-theme-moon { display: none; }
+html[data-theme="dark"] .sb-theme .sb-theme-sun { display: block; }
+@media print { .sb-theme { display: none !important; } }
+
+/* Dark mode: only when the visitor switches it on (html[data-theme="dark"], set by js/custom.js),
+ * on screens only (print stays light). Every rule is wrapped in :where(...) so that its specificity
+ * is the same as without the condition. Shared --dk-* tokens for the page stylesheets;
+ * Bootstrap-origin colours are overridden here too.
+ **************************************************/
+@media screen {
+	:root:where([data-theme="dark"]) {
+		color-scheme: dark;
 		--dk-bg: #141619;
 		--dk-band: #181b1f;
 		--dk-surface: #1c1f23;
@@ -1330,29 +1360,29 @@ ul#navigation li .fa-nd svg { width: 25px; height: 25px; vertical-align: middle;
 		--dk-on-hue: #141619;
 		--dk-shadow: rgba(0, 0, 0, .55);
 	}
-	body { background: var(--dk-bg); color: var(--dk-ink); }
-	a { color: var(--dk-blue); }
-	a:hover, a:focus { color: #a3cdf5; }
-	#main, .page { background: var(--dk-bg); }
-	#sidebar { box-shadow: 1px 0 0 #0b0c0e; }
-	.mobilemenu { box-shadow: 0 0 0 1px var(--dk-line-2); }
+	:where(html[data-theme="dark"]) body { background: var(--dk-bg); color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) a { color: var(--dk-blue); }
+	:where(html[data-theme="dark"]) a:hover, :where(html[data-theme="dark"]) a:focus { color: #a3cdf5; }
+	:where(html[data-theme="dark"]) #main, :where(html[data-theme="dark"]) .page { background: var(--dk-bg); }
+	:where(html[data-theme="dark"]) #sidebar { box-shadow: 1px 0 0 #0b0c0e; }
+	:where(html[data-theme="dark"]) .mobilemenu { box-shadow: 0 0 0 1px var(--dk-line-2); }
 
-	.pageheader { background: #17191d; }
-	.pageheader:after { border-top-color: #17191d; }
-	.headercontent .title, .headercontent .subtitle, .section .title { border-bottom-color: var(--dk-line); }
-	.color-1 { background: #1f2226; }
-	.color-2 { background: var(--dk-bg); }
+	:where(html[data-theme="dark"]) .pageheader { background: #17191d; }
+	:where(html[data-theme="dark"]) .pageheader:after { border-top-color: #17191d; }
+	:where(html[data-theme="dark"]) .headercontent .title, :where(html[data-theme="dark"]) .headercontent .subtitle, :where(html[data-theme="dark"]) .section .title { border-bottom-color: var(--dk-line); }
+	:where(html[data-theme="dark"]) .color-1 { background: #1f2226; }
+	:where(html[data-theme="dark"]) .color-2 { background: var(--dk-bg); }
 
 	/* Bootstrap: buttons and tooltips */
-	.btn-default { color: var(--dk-ink-2); background-color: var(--dk-raised); border-color: var(--dk-line-2); }
-	.btn-default:hover, .btn-default:focus, .btn-default.focus, .btn-default:active, .btn-default.active,
-	.btn-default:active:hover, .btn-default:active:focus, .btn-default:active.focus,
-	.btn-default.active:hover, .btn-default.active:focus, .btn-default.active.focus {
+	:where(html[data-theme="dark"]) .btn-default { color: var(--dk-ink-2); background-color: var(--dk-raised); border-color: var(--dk-line-2); }
+	:where(html[data-theme="dark"]) .btn-default:hover, :where(html[data-theme="dark"]) .btn-default:focus, :where(html[data-theme="dark"]) .btn-default.focus, :where(html[data-theme="dark"]) .btn-default:active, :where(html[data-theme="dark"]) .btn-default.active,
+	:where(html[data-theme="dark"]) .btn-default:active:hover, :where(html[data-theme="dark"]) .btn-default:active:focus, :where(html[data-theme="dark"]) .btn-default:active.focus,
+	:where(html[data-theme="dark"]) .btn-default.active:hover, :where(html[data-theme="dark"]) .btn-default.active:focus, :where(html[data-theme="dark"]) .btn-default.active.focus {
 		color: var(--dk-ink); background-color: #2a2e34; border-color: var(--dk-control);
 	}
-	.tooltip-inner { color: var(--dk-on-hue); background-color: var(--dk-ink); }
-	.tooltip.top .tooltip-arrow, .tooltip.top-left .tooltip-arrow, .tooltip.top-right .tooltip-arrow { border-top-color: var(--dk-ink); }
-	.tooltip.bottom .tooltip-arrow, .tooltip.bottom-left .tooltip-arrow, .tooltip.bottom-right .tooltip-arrow { border-bottom-color: var(--dk-ink); }
-	.tooltip.left .tooltip-arrow { border-left-color: var(--dk-ink); }
-	.tooltip.right .tooltip-arrow { border-right-color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .tooltip-inner { color: var(--dk-on-hue); background-color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .tooltip.top .tooltip-arrow, :where(html[data-theme="dark"]) .tooltip.top-left .tooltip-arrow, :where(html[data-theme="dark"]) .tooltip.top-right .tooltip-arrow { border-top-color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .tooltip.bottom .tooltip-arrow, :where(html[data-theme="dark"]) .tooltip.bottom-left .tooltip-arrow, :where(html[data-theme="dark"]) .tooltip.bottom-right .tooltip-arrow { border-bottom-color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .tooltip.left .tooltip-arrow { border-left-color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .tooltip.right .tooltip-arrow { border-right-color: var(--dk-ink); }
 }

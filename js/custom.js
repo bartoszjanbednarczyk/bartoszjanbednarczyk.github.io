@@ -2,6 +2,17 @@
  * the desktop) and, on the GML Navigator, tooltips and the expandable reference list.
  * Plain JavaScript, no libraries (it used to need jQuery, Bootstrap's JS and MixItUp).
  **************************************************/
+/* Colour theme: light by default; dark only if the visitor chose it (saved in localStorage).
+ * Applied here, before the first paint, so a dark page never flashes white. */
+(function () {
+	var dark = false;
+	try { dark = localStorage.getItem('site-theme') === 'dark'; } catch (e) {}
+	if (!dark) return;
+	document.documentElement.setAttribute('data-theme', 'dark');
+	var metas = document.querySelectorAll('meta[name="theme-color"][data-theme-dark]');
+	for (var i = 0; i < metas.length; i++) metas[i].setAttribute('media', 'all');
+})();
+
 /* Foldable sidebar: restore the saved state before the first paint (no flash). */
 (function () {
 	try {
@@ -336,9 +347,44 @@
 		});
 	}
 
+	// light/dark switch at the top right of the sidebar
+	function initTheme() {
+		var html = document.documentElement, host = document.getElementById('sidebar-inner');
+		if (!host) return;
+		var pl = (html.lang || '').indexOf('pl') === 0;
+		var T = pl ? { label: 'Tryb ciemny', on: 'Włącz tryb ciemny', off: 'Włącz tryb jasny' }
+			: { label: 'Dark mode', on: 'Switch to dark mode', off: 'Switch to light mode' };
+		var box = document.createElement('div');
+		box.innerHTML = '<button type="button" class="sb-theme" id="sb-theme">' +
+			'<svg class="sb-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+			'<svg class="sb-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>';
+		var btn = box.firstChild;
+		btn.setAttribute('aria-label', T.label);
+		host.insertBefore(btn, host.firstChild);
+		function isDark() { return html.getAttribute('data-theme') === 'dark'; }
+		function apply(dark) {
+			if (dark) html.setAttribute('data-theme', 'dark'); else html.removeAttribute('data-theme');
+			document.querySelectorAll('meta[name="theme-color"][data-theme-dark]').forEach(function (m) {
+				m.setAttribute('media', dark ? 'all' : 'not all');
+			});
+			btn.setAttribute('aria-pressed', String(dark));
+			btn.setAttribute('title', dark ? T.off : T.on);
+		}
+		btn.addEventListener('click', function () {
+			var dark = !isDark();
+			apply(dark);
+			try { if (dark) localStorage.setItem('site-theme', 'dark'); else localStorage.removeItem('site-theme'); } catch (e) {}
+		});
+		window.addEventListener('storage', function (e) { // the choice made in another tab
+			if (e.key === 'site-theme' || e.key === null) apply(e.newValue === 'dark');
+		});
+		apply(isDark());
+	}
+
 	function init() {
 		initSidebar();
 		initFold();
+		initTheme();
 		document.querySelectorAll('.tooltips').forEach(tooltip);
 		initRefs();
 	}

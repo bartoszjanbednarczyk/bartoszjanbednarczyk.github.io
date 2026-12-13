@@ -441,8 +441,8 @@
 }
 
 /* dark mode (tokens from style.css) */
-@media screen and (prefers-color-scheme: dark) {
-	.tm {
+@media screen {
+	:where(html[data-theme="dark"]) .tm {
 		--tm-accent-ink: var(--dk-accent-ink);
 		--tm-ink: var(--dk-ink);
 		--tm-muted: var(--dk-muted);
@@ -450,21 +450,21 @@
 		--tm-card: var(--dk-surface);
 		--tm-bg: var(--dk-bg);
 	}
-	.tm-hero { background: linear-gradient(180deg, #1a1d21 0%, var(--dk-bg) 100%); }
-	.tm-lead, .tm-tutor-text p, .tm-review blockquote { color: var(--dk-ink-2); }
-	.tm-btn, .tm-btn:focus, .tm-btn:hover { color: var(--dk-on-accent); }
-	.tm-btn.ghost, .tm-btn.ghost:focus { background: var(--dk-surface); border-color: var(--dk-line-2); }
-	.tm-card:hover { box-shadow: 0 10px 24px -12px var(--dk-shadow); }
-	.tm-tag { background: var(--dk-accent-soft); }
-	.tm-tag.cw  { background: #172a40; color: #8cc0f5; }
-	.tm-tag.rep { background: #33280f; color: #f2c467; }
-	.tm-tag.sem { background: #2a1f3d; color: #c9a8f2; }
-	.tm-card-foot { border-top-color: var(--dk-line); }
-	.tm-meme { background: var(--dk-surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
-	.tm-meme:hover { box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .8); }
-	.tm-lightbox::backdrop { background: rgba(8, 9, 10, .94); }
-	.tm-lightbox figcaption { color: var(--dk-ink-2); }
-	.tm-review-reply { background: var(--dk-raised); }
-	.tm-rev-prev, .tm-rev-next { background: var(--dk-surface); border-color: var(--dk-line-2); }
-	.tm-rev-progress { background: var(--dk-raised); }
+	:where(html[data-theme="dark"]) .tm-hero { background: linear-gradient(180deg, #1a1d21 0%, var(--dk-bg) 100%); }
+	:where(html[data-theme="dark"]) .tm-lead, :where(html[data-theme="dark"]) .tm-tutor-text p, :where(html[data-theme="dark"]) .tm-review blockquote { color: var(--dk-ink-2); }
+	:where(html[data-theme="dark"]) .tm-btn, :where(html[data-theme="dark"]) .tm-btn:focus, :where(html[data-theme="dark"]) .tm-btn:hover { color: var(--dk-on-accent); }
+	:where(html[data-theme="dark"]) .tm-btn.ghost, :where(html[data-theme="dark"]) .tm-btn.ghost:focus { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	:where(html[data-theme="dark"]) .tm-card:hover { box-shadow: 0 10px 24px -12px var(--dk-shadow); }
+	:where(html[data-theme="dark"]) .tm-tag { background: var(--dk-accent-soft); }
+	:where(html[data-theme="dark"]) .tm-tag.cw  { background: #172a40; color: #8cc0f5; }
+	:where(html[data-theme="dark"]) .tm-tag.rep { background: #33280f; color: #f2c467; }
+	:where(html[data-theme="dark"]) .tm-tag.sem { background: #2a1f3d; color: #c9a8f2; }
+	:where(html[data-theme="dark"]) .tm-card-foot { border-top-color: var(--dk-line); }
+	:where(html[data-theme="dark"]) .tm-meme { background: var(--dk-surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+	:where(html[data-theme="dark"]) .tm-meme:hover { box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .8); }
+	:where(html[data-theme="dark"]) .tm-lightbox::backdrop { background: rgba(8, 9, 10, .94); }
+	:where(html[data-theme="dark"]) .tm-lightbox figcaption { color: var(--dk-ink-2); }
+	:where(html[data-theme="dark"]) .tm-review-reply { background: var(--dk-raised); }
+	:where(html[data-theme="dark"]) .tm-rev-prev, :where(html[data-theme="dark"]) .tm-rev-next { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	:where(html[data-theme="dark"]) .tm-rev-progress { background: var(--dk-raised); }
 }

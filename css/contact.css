@@ -98,15 +98,15 @@
 }
 
 /* ---------- dark mode (tokens from style.css) ---------- */
-@media screen and (prefers-color-scheme: dark) {
-	.ct-dict { background: var(--dk-surface); box-shadow: 0 14px 30px -22px var(--dk-shadow); }
-	.ct-dict-pos, .ct-tip-icon { background: var(--dk-accent-soft); }
-	.ct-photo-frame { background: var(--dk-raised); box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .7), 0 0 0 8px var(--dk-raised); }
-	.ct-photo .am-float.f2 { color: var(--dk-red); }
-	.ct-photo .am-float.f3 { color: var(--dk-blue); }
-	.ct-copy { background: var(--dk-surface); border-color: var(--dk-line-2); }
-	.ct-copy.is-done { color: var(--dk-on-accent); }
-	.ct-tip, .ct-links a { background: var(--dk-surface); }
-	.ct-links a:hover { box-shadow: 0 10px 22px -16px var(--dk-shadow); }
-	.ct-links .ct-ico { background: var(--dk-raised); }
+@media screen {
+	:where(html[data-theme="dark"]) .ct-dict { background: var(--dk-surface); box-shadow: 0 14px 30px -22px var(--dk-shadow); }
+	:where(html[data-theme="dark"]) .ct-dict-pos, :where(html[data-theme="dark"]) .ct-tip-icon { background: var(--dk-accent-soft); }
+	:where(html[data-theme="dark"]) .ct-photo-frame { background: var(--dk-raised); box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .7), 0 0 0 8px var(--dk-raised); }
+	:where(html[data-theme="dark"]) .ct-photo .am-float.f2 { color: var(--dk-red); }
+	:where(html[data-theme="dark"]) .ct-photo .am-float.f3 { color: var(--dk-blue); }
+	:where(html[data-theme="dark"]) .ct-copy { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	:where(html[data-theme="dark"]) .ct-copy.is-done { color: var(--dk-on-accent); }
+	:where(html[data-theme="dark"]) .ct-tip, :where(html[data-theme="dark"]) .ct-links a { background: var(--dk-surface); }
+	:where(html[data-theme="dark"]) .ct-links a:hover { box-shadow: 0 10px 22px -16px var(--dk-shadow); }
+	:where(html[data-theme="dark"]) .ct-links .ct-ico { background: var(--dk-raised); }
 }

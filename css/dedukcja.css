@@ -59,6 +59,6 @@
 }
 
 /* dark mode; the frame stays white like the app's default background (the app has its own white/black switch) */
-@media screen and (prefers-color-scheme: dark) {
-	.nd-page { background: var(--dk-bg); color: var(--dk-ink); }
+@media screen {
+	:where(html[data-theme="dark"]) .nd-page { background: var(--dk-bg); color: var(--dk-ink); }
 }
