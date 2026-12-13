@@ -1,19 +1,32 @@
 var order = ["D", "T", "B", "4", "5"];
 
-$(document).on('change', '.js-logic', function () {
+// small DOM helpers (this file used to rely on jQuery)
+function forAll(selector, fn) {
+    document.querySelectorAll(selector).forEach(fn);
+}
+
+function closestTo(event, selector) {
+    var t = event.target;
+    return t && t.closest ? t.closest(selector) : null;
+}
+
+document.addEventListener('change', function (e) {
+    if (!closestTo(e, '.js-logic')) return;
     imply();
     var name = getName();
     setName(name);
     fillTable(name);
 });
 
-$(document).on('click', '.js-reset', function () {
+document.addEventListener('click', function (e) {
+    if (!closestTo(e, '.js-reset')) return;
     reset();
     setName('');
     fillTable('');
 });
 
-$(function () {
+// runs after navigator/data.js (loaded after this file) has defined implies, names and results
+function normaliseKeys() {
     for (let key in implies) {
         implies[key.split(",").sort(sortFrames).toString()] = implies[key];
     }
@@ -21,11 +34,14 @@ $(function () {
     for (let key in names) {
         names[key.split(",").sort(sortFrames).toString()] = names[key];
     }
-});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', normaliseKeys);
+else normaliseKeys();
 
 function getName() {
     var frames = getFrames().toString();
-    var extension = $('input[name=extension]:checked').val();
+    var checked = document.querySelector('input[name=extension]:checked');
+    var extension = checked ? checked.value : undefined;
     if (typeof names[frames] !== 'undefined') {
         if (typeof names[frames][extension] !== 'undefined') {
             return names[frames][extension];
@@ -34,22 +50,43 @@ function getName() {
     return '';
 }
 
+function setText(selector, text) {
+    forAll(selector, function (el) { el.textContent = text; });
+}
+
+// like jQuery's .append(): markup is parsed, plain text is added as text, null/undefined add nothing
+function append(selector, content) {
+    if (!content && content !== 0) return;
+    forAll(selector, function (el) {
+        if (/<|&#?\w+;/.test(content)) el.insertAdjacentHTML('beforeend', content);
+        else el.appendChild(document.createTextNode(content));
+    });
+}
+
+// null removes the attribute
+function setAttr(selector, name, value) {
+    forAll(selector, function (el) {
+        if (value === null) el.removeAttribute(name);
+        else el.setAttribute(name, value);
+    });
+}
+
 function fillTable(name) {
-    $(".js-local-complex").text("");
-    $(".js-global-complex").text("");
-    $(".js-local-comment").text("");
-    $(".js-global-comment").text("");
+    setText(".js-local-complex", "");
+    setText(".js-global-complex", "");
+    setText(".js-local-comment", "");
+    setText(".js-global-comment", "");
 
     var found = typeof results[name] !== 'undefined';
     if (found) {
-        $(".js-local-complex").append(results[name]['local-complex']);
-        $(".js-global-complex").append(results[name]['global-complex']);
-        $(".js-local-comment").append(results[name]['local-comment']);
-        $(".js-global-comment").append(results[name]['global-comment']);
+        append(".js-local-complex", results[name]['local-complex']);
+        append(".js-global-complex", results[name]['global-complex']);
+        append(".js-local-comment", results[name]['local-comment']);
+        append(".js-global-comment", results[name]['global-comment']);
     }
-    $(".js-local-complex").attr("data-c", found ? complexityClass(results[name]['local-complex']) : null);
-    $(".js-global-complex").attr("data-c", found ? complexityClass(results[name]['global-complex']) : null);
-    $(".nv-result").toggleClass("is-empty", !found);
+    setAttr(".js-local-complex", "data-c", found ? complexityClass(results[name]['local-complex']) : null);
+    setAttr(".js-global-complex", "data-c", found ? complexityClass(results[name]['global-complex']) : null);
+    forAll(".nv-result", function (el) { el.classList.toggle("is-empty", !found); });
 }
 
 function complexityClass(text) {
@@ -64,12 +101,12 @@ function complexityClass(text) {
 }
 
 function setName(name) {
-    $(".logicName").text(name);
+    setText(".logicName", name);
 }
 
 function reset() {
-    $(":checkbox").prop('checked', false);
-    $(":radio").prop('checked', false);
+    forAll("input[type=checkbox]", function (el) { el.checked = false; });
+    forAll("input[type=radio]", function (el) { el.checked = false; });
 }
 
 function imply() {
@@ -77,7 +114,7 @@ function imply() {
     for(var index in implies) {
         if(frames.match(index)) {
             implies[index].forEach(function (value) {
-                $(":checkbox[value=" + value + "]").prop('checked', true);
+                forAll('input[type=checkbox][value="' + value + '"]', function (el) { el.checked = true; });
             });
         }
     }
@@ -85,12 +122,12 @@ function imply() {
 
 function getFrames() {
     var values = [];
-    $('.js-frame-checkbox:checkbox:checked').each(function () {
-        values.push($(this).val());
+    forAll('input[type=checkbox].js-frame-checkbox:checked', function (el) {
+        values.push(el.value);
     });
     return values.sort(sortFrames);
 }
 
 function sortFrames(a, b) {
-    return $.inArray(a, order) - $.inArray(b, order);
+    return order.indexOf(a) - order.indexOf(b);
 }

@@ -498,3 +498,42 @@
 	.nv .pitems .pubmain { padding: 16px 16px 60px; }
 	.nv .pitems .pubmain .pubassets { top: auto; bottom: 12px; transform: none; }
 }
+
+/* dark mode (tokens from style.css) */
+@media screen and (prefers-color-scheme: dark) {
+	.nv {
+		--nv-accent-ink: var(--dk-accent-ink);
+		--nv-accent-soft: var(--dk-accent-soft);
+		--nv-ink: var(--dk-ink);
+		--nv-muted: var(--dk-muted);
+		--nv-line: var(--dk-line);
+		--nv-card: var(--dk-surface);
+		--nv-bg: var(--dk-bg);
+	}
+	.nv-hero { background: linear-gradient(180deg, #1a1d21 0%, var(--dk-bg) 100%); }
+	.nv-lead, .nv-formula, .nv-comment, .nv .pitems .pubdetails { color: var(--dk-ink-2); }
+	.nv-step-num { background: var(--dk-ink); color: var(--dk-on-hue); }
+	.nv-opt:hover .nv-opt-body { border-color: #2a5a48; box-shadow: 0 10px 24px -14px var(--dk-shadow); }
+	.nv-check { background: var(--dk-raised); border-color: var(--dk-control); }
+	.nv-opt input:checked + .nv-opt-body .nv-check { color: var(--dk-on-accent); }
+	.nv-formula-label, .nv-frames-head, .frames .nv-formula::before { color: var(--dk-muted); }
+	.nv-result { box-shadow: 0 16px 40px -28px rgba(0, 0, 0, .8); }
+	.nv-result-head { background: var(--dk-raised); box-shadow: inset 0 -1px 0 var(--dk-line); }
+	.nv-reset, .nv-reset:focus { border-color: var(--dk-control); }
+	.nv-reset:hover { background: var(--dk-ink); color: var(--dk-on-hue); border-color: var(--dk-ink); }
+	.nv-badge { background: var(--dk-raised); color: var(--dk-ink); }
+	[data-c="np"]    { background: #15332a !important; color: #5fe3b0 !important; }
+	[data-c="ps"]    { background: #172a40 !important; color: #8cc0f5 !important; }
+	[data-c="exp"]   { background: #33280f !important; color: #f2c467 !important; }
+	[data-c="nexp"]  { background: #3a2216 !important; color: #f7a77a !important; }
+	[data-c="twoexp"] { background: #3a1a2c !important; color: #f29bc8 !important; }
+	[data-c="undec"] { background: #3d1a1f !important; color: #f7949f !important; }
+	.nv-legend .sep { color: var(--dk-muted); }
+	.nv .pitems .pubmain:hover { box-shadow: 0 10px 24px -16px var(--dk-shadow); }
+	.nv .pitems .pubauthor { color: var(--dk-ink-2); }
+	.nv .pitems .pubcite .label { background: var(--dk-raised); color: var(--dk-ink-2); }
+	.nv .pitems .pubmain .pubassets a,
+	.nv .pitems .pubmain .pubassets a.pubcollapse { background: var(--dk-raised); color: var(--dk-ink-2); }
+	.nv .pitems .pubmain .pubassets a:hover,
+	.nv .pitems .pubmain .pubassets a:focus { background: var(--nv-accent); color: var(--dk-on-accent); }
+}

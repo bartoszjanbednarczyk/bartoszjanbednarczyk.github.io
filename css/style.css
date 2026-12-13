@@ -894,13 +894,6 @@ ul.timeline li .data .text {
 
 /* publications
  **************************************************/
-#pub-grid .mix {
-	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
-	filter: alpha(opacity=0);
-	opacity: 0;
-	display: none;
-}
-
 .pitems .item {
 	margin-bottom: 20px;
 	width: 100%;
@@ -1231,16 +1224,15 @@ ul.grid li a,ul.grid li img {
 	
 }
 
-}
-
 /* Typography: no single words on the last line (widows/orphans).
  * Works together with js/typography.js, which joins the last two words with a no-break space.
  **************************************************/
-#main p, #main li, #main dd, #main address, #main figcaption, #main blockquote,
+/* :where() keeps the specificity low, so page styles (e.g. text-wrap: balance) still win */
+:where(#main) :is(p, li, dd, address, figcaption, blockquote),
 .pl-authors, .pl-venue, .pl-note, .pubauthor, .pubcite {
 	text-wrap: pretty;
 }
-#main h1, #main h2, #main h3, #main h4, #main h5, .pl-title, .pubtitle {
+:where(#main) :is(h1, h2, h3, h4, h5), .pl-title, .pubtitle {
 	text-wrap: balance;
 }
 
@@ -1308,3 +1300,59 @@ ul#navigation li .fa-nd svg { width: 25px; height: 25px; vertical-align: middle;
 	html.sb-noanim #sidebar, html.sb-noanim #main, html.sb-noanim .sb-fold, html.sb-noanim .sb-fold svg { transition: none !important; }
 }
 @media print { .sb-fold { display: none !important; } }
+
+/* Dark mode: follows the system setting, on screens only (print stays light).
+ * Shared --dk-* tokens for the page stylesheets; Bootstrap-origin colours are overridden here too.
+ **************************************************/
+@media print { :root { color-scheme: light; } }
+@media screen and (prefers-color-scheme: dark) {
+	:root {
+		--dk-bg: #141619;
+		--dk-band: #181b1f;
+		--dk-surface: #1c1f23;
+		--dk-raised: #23272c;
+		--dk-line: #2c3036;
+		--dk-line-2: #3a3f46;
+		--dk-control: #6b737d;
+		--dk-ink: #e6e6e6;
+		--dk-ink-2: #b8bec6;
+		--dk-muted: #8f969e;
+		--dk-accent-ink: #3ddc9f;
+		--dk-accent-2: #7ee8c0;
+		--dk-on-accent: #03291b;
+		--dk-accent-soft: #15332a;
+		--dk-blue: #6cb0f0;
+		--dk-purple: #b996e6;
+		--dk-orange: #f0b450;
+		--dk-red: #f28b8b;
+		--dk-gold: #e6bb55;
+		--dk-gold-soft: #2b2617;
+		--dk-on-hue: #141619;
+		--dk-shadow: rgba(0, 0, 0, .55);
+	}
+	body { background: var(--dk-bg); color: var(--dk-ink); }
+	a { color: var(--dk-blue); }
+	a:hover, a:focus { color: #a3cdf5; }
+	#main, .page { background: var(--dk-bg); }
+	#sidebar { box-shadow: 1px 0 0 #0b0c0e; }
+	.mobilemenu { box-shadow: 0 0 0 1px var(--dk-line-2); }
+
+	.pageheader { background: #17191d; }
+	.pageheader:after { border-top-color: #17191d; }
+	.headercontent .title, .headercontent .subtitle, .section .title { border-bottom-color: var(--dk-line); }
+	.color-1 { background: #1f2226; }
+	.color-2 { background: var(--dk-bg); }
+
+	/* Bootstrap: buttons and tooltips */
+	.btn-default { color: var(--dk-ink-2); background-color: var(--dk-raised); border-color: var(--dk-line-2); }
+	.btn-default:hover, .btn-default:focus, .btn-default.focus, .btn-default:active, .btn-default.active,
+	.btn-default:active:hover, .btn-default:active:focus, .btn-default:active.focus,
+	.btn-default.active:hover, .btn-default.active:focus, .btn-default.active.focus {
+		color: var(--dk-ink); background-color: #2a2e34; border-color: var(--dk-control);
+	}
+	.tooltip-inner { color: var(--dk-on-hue); background-color: var(--dk-ink); }
+	.tooltip.top .tooltip-arrow, .tooltip.top-left .tooltip-arrow, .tooltip.top-right .tooltip-arrow { border-top-color: var(--dk-ink); }
+	.tooltip.bottom .tooltip-arrow, .tooltip.bottom-left .tooltip-arrow, .tooltip.bottom-right .tooltip-arrow { border-bottom-color: var(--dk-ink); }
+	.tooltip.left .tooltip-arrow { border-left-color: var(--dk-ink); }
+	.tooltip.right .tooltip-arrow { border-right-color: var(--dk-ink); }
+}

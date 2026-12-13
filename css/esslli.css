@@ -96,3 +96,21 @@
 	.es-day-node span { font-size: 9.5px; }
 	.es-day-title { margin-top: 12px; font-size: 18px; }
 }
+
+/* ---------- dark mode (tokens from style.css) ---------- */
+@media screen and (prefers-color-scheme: dark) {
+	.es-ph img { box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7), 0 0 0 6px var(--dk-raised); }
+	.es-facts { background: var(--dk-surface); }
+	.es-programme-sec { background: var(--dk-band); }
+	.es-dot-ian { background: var(--dk-blue); }
+	.es-timeline::before { background: linear-gradient(180deg, var(--am-accent) 0%, var(--dk-blue) 100%); }
+	.es-day-node { background: var(--dk-surface); box-shadow: 0 0 0 6px var(--dk-band), 0 8px 18px -10px var(--dk-shadow); }
+	.es-day:hover .es-day-node { color: var(--dk-on-accent); }
+	.es-day:hover .es-day-node span { color: rgba(3, 41, 27, .85); }
+	.es-lecture { --c: var(--dk-blue); }
+	.es-bart { --c: var(--am-accent); }
+	.es-lecture:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); background: var(--dk-surface); }
+	.es-num { color: var(--dk-on-hue); }
+	.es-pdf { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	.es-pdf .fa { color: var(--dk-red); }
+}

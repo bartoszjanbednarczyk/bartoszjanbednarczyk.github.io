@@ -1,7 +1,6 @@
-/* Site-wide behaviour: the sidebar (slide-in menu on small screens) and, on pages
- * that have them, Bootstrap tooltips and the expandable reference list
- * of the GML Navigator. Needs only jQuery; the optional plugins
- * (Bootstrap's tooltip, MixItUp) are used only when a page loads them.
+/* Site-wide behaviour: the sidebar (slide-in menu on small screens, fold handle on
+ * the desktop) and, on the GML Navigator, tooltips and the expandable reference list.
+ * Plain JavaScript, no libraries (it used to need jQuery, Bootstrap's JS and MixItUp).
  **************************************************/
 /* Foldable sidebar: restore the saved state before the first paint (no flash). */
 (function () {
@@ -12,119 +11,338 @@
 	} catch (e) {}
 })();
 
-(function ($) {
+(function () {
 	'use strict';
 
 	// fire a debounced 'resized' event on window
 	var resizeTimer;
-	$(window).on('resize', function () {
+	window.addEventListener('resize', function () {
 		clearTimeout(resizeTimer);
-		resizeTimer = setTimeout(function () { $(window).trigger('resized'); }, 200);
+		resizeTimer = setTimeout(function () { window.dispatchEvent(new Event('resized')); }, 200);
 	});
 
-	$(function () {
-		var $side = $('#sidebar'), $main = $('#main'), $trigger = $('a.mobilemenu'),
-			$footer = $('#sidebar-footer'), $nav = $('#main-nav');
-		var navPadding = parseInt($nav.css('padding-bottom'), 10) || 0;
-		var DURATION = 400;
+	var DURATION = 400;
 
-		function isIn() { return $main.hasClass('sideIn'); }
+	function winWidth() { return document.documentElement.clientWidth; }
+	function px(cs, prop) { return parseFloat(cs[prop]) || 0; }
+	function padBorderX(cs) { return px(cs, 'paddingLeft') + px(cs, 'paddingRight') + px(cs, 'borderLeftWidth') + px(cs, 'borderRightWidth'); }
+
+	// content-box width (jQuery's .width())
+	function contentWidth(el) {
+		var cs = getComputedStyle(el), w = el.offsetWidth;
+		if (w > 0) return w - padBorderX(cs);
+		w = px(cs, 'width');
+		return cs.boxSizing === 'border-box' ? w - padBorderX(cs) : w;
+	}
+
+	// set the content-box width (jQuery's .width(n))
+	function setContentWidth(el, w) {
+		var cs = getComputedStyle(el);
+		el.style.width = Math.max(0, w + (cs.boxSizing === 'border-box' ? padBorderX(cs) : 0)) + 'px';
+	}
+
+	// .css('height') as jQuery reads it: the height in the element's own box-sizing
+	function cssHeight(el, cs) {
+		var h = el.offsetHeight;
+		if (h <= 0) return px(cs, 'height');
+		if (cs.boxSizing === 'border-box') return h;
+		return h - px(cs, 'paddingTop') - px(cs, 'paddingBottom') - px(cs, 'borderTopWidth') - px(cs, 'borderBottomWidth');
+	}
+
+	// Animate px values of inline styles like jQuery's .animate(): 'swing' easing, the start
+	// values are applied at once; t0 is taken before the start values were measured, as jQuery
+	// does. stop() keeps the values reached so far and skips done.
+	function animate(el, props, from, to, t0, duration, done) {
+		var stopped = false;
+		function frame(p) {
+			var eased = 0.5 - Math.cos(p * Math.PI) / 2;
+			for (var i = 0; i < props.length; i++) el.style[props[i]] = (to[i] - from[i]) * eased + from[i] + 'px';
+		}
+		function tick() {
+			if (stopped) return;
+			var p = Math.min(1, (performance.now() - t0) / duration);
+			frame(p);
+			if (p < 1) requestAnimationFrame(tick);
+			else if (done) done();
+		}
+		frame(0);
+		requestAnimationFrame(tick);
+		return { stop: function () { stopped = true; } };
+	}
+
+	function initSidebar() {
+		var side = document.getElementById('sidebar'), main = document.getElementById('main'),
+			footer = document.getElementById('sidebar-footer'), nav = document.getElementById('main-nav');
+		if (!side || !main) return;
+		var navPadding = nav ? parseInt(getComputedStyle(nav).paddingBottom, 10) || 0 : 0;
+		var anim = null;
+
+		function isIn() { return main.classList.contains('sideIn'); }
+
+		// like jQuery's .stop(true).animate(): a running animation stops where it is
+		function slideMain(left, right, done) {
+			if (anim) anim.stop();
+			var t0 = performance.now(), cs = getComputedStyle(main);
+			anim = animate(main, ['left', 'right'], [px(cs, 'left'), px(cs, 'right')], [left, right], t0, DURATION, done);
+		}
 
 		function sideIn() {
-			var w = $side.width();
-			$main.stop(true).animate({ left: w, right: -w }, DURATION, function () {
-				if ($(window).width() <= 600) $main.css('display', 'none'); // sidebar covers the whole screen
+			var w = contentWidth(side);
+			slideMain(w, -w, function () {
+				if (winWidth() <= 600) main.style.display = 'none'; // sidebar covers the whole screen
 			});
-			$main.addClass('sideIn');
+			main.classList.add('sideIn');
 		}
 
 		function sideOut() {
-			if ($(window).width() <= 600) $main.css('display', 'block');
-			$main.stop(true).animate({ left: 0, right: 0 }, DURATION);
-			$main.removeClass('sideIn');
+			if (winWidth() <= 600) main.style.display = 'block';
+			slideMain(0, 0);
+			main.classList.remove('sideIn');
 		}
 
 		function setContentPadding() {
-			$nav.css({ paddingBottom: navPadding + $footer.outerHeight() });
+			if (nav && footer) nav.style.paddingBottom = navPadding + footer.offsetHeight + 'px';
 		}
 
 		function setMobileSide() {
-			var w = $(window).width();
+			var w = winWidth();
 			if (w < 600) {
-				$side.width(w);
+				setContentWidth(side, w);
 			} else {
-				$side.width('');
-				$main.css('display', 'block');
+				side.style.width = '';
+				main.style.display = 'block';
 			}
 		}
 
-		$trigger.on('click', function (e) {
-			e.preventDefault();
-			if (isIn()) sideOut(); else sideIn();
+		document.querySelectorAll('a.mobilemenu').forEach(function (a) {
+			a.addEventListener('click', function (e) {
+				e.preventDefault();
+				if (isIn()) sideOut(); else sideIn();
+			});
 		});
 
-		$('.social-icons, #main-nav, #main').on('click', function () {
-			if ($(window).width() < 960 && isIn()) sideOut();
+		document.querySelectorAll('.social-icons, #main-nav, #main').forEach(function (el) {
+			el.addEventListener('click', function () {
+				if (winWidth() < 960 && isIn()) sideOut();
+			});
 		});
 
-		$(window).on('resized', function () {
+		window.addEventListener('resized', function () {
 			setContentPadding();
-			if ($(window).width() > 991) {
-				$main.css({ left: 250, right: 0 }).addClass('sideIn');
+			if (winWidth() > 991) {
+				main.style.left = '250px';
+				main.style.right = '0px';
+				main.classList.add('sideIn');
 			} else {
-				$main.css({ left: 0, right: 0 }).removeClass('sideIn');
+				main.style.left = '0px';
+				main.style.right = '0px';
+				main.classList.remove('sideIn');
 			}
-			$side.css({ left: 0 });
+			side.style.left = '0px';
 			setMobileSide();
 		});
 
 		setContentPadding();
 		setMobileSide();
+	}
 
-		// foldable sidebar (desktop): handle on the sidebar edge; shared state for all pages
+	// foldable sidebar (desktop): handle on the sidebar edge; shared state for all pages
+	function initFold() {
+		var side = document.getElementById('sidebar');
 		var html = document.documentElement;
 		var pl = (html.lang || '').indexOf('pl') === 0;
 		var T = pl ? { hide: 'Zwiń panel boczny', show: 'Pokaż panel boczny' } : { hide: 'Hide sidebar', show: 'Show sidebar' };
-		var $fold = $('<button type="button" class="sb-fold" id="sb-fold" aria-controls="sidebar">' +
-			'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>').insertAfter($side);
+		var box = document.createElement('div');
+		box.innerHTML = '<button type="button" class="sb-fold" id="sb-fold" aria-controls="sidebar">' +
+			'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5 3.5 6 8 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+		var fold = box.firstChild;
+		if (side) side.after(fold);
 		function isFolded() { return (' ' + html.className + ' ').indexOf(' sb-folded ') >= 0; }
 		function notifyFrames() { // e.g. the natural-deduction app adjusts its own button
-			$('iframe').each(function () { try { var w = this.contentWindow; if (w && w.ndSidebarState) w.ndSidebarState(isFolded()); } catch (e) {} });
+			document.querySelectorAll('iframe').forEach(function (f) {
+				try { var w = f.contentWindow; if (w && w.ndSidebarState) w.ndSidebarState(isFolded()); } catch (e) {}
+			});
 		}
 		function setFold(f, store) {
-			$(html).toggleClass('sb-folded', f);
-			$fold.attr({ 'aria-expanded': String(!f), title: f ? T.show : T.hide, 'aria-label': f ? T.show : T.hide });
+			if (f) html.classList.add('sb-folded'); else html.classList.remove('sb-folded'); // add() also tidies the class string
+			fold.setAttribute('aria-expanded', String(!f));
+			fold.setAttribute('title', f ? T.show : T.hide);
+			fold.setAttribute('aria-label', f ? T.show : T.hide);
 			if (store) { try { localStorage.setItem('sidebar-folded', f ? '1' : '0'); } catch (e) {} }
 			notifyFrames();
 		}
 		window.ndToggleSidebar = function () { setFold(!isFolded(), true); };
 		window.ndSidebarFolded = isFolded;
-		$fold.on('click', window.ndToggleSidebar);
+		fold.addEventListener('click', window.ndToggleSidebar);
 		setFold(isFolded(), false);
-		setTimeout(function () { $(html).removeClass('sb-noanim'); }, 60);
-		$('iframe').on('load', notifyFrames);
-		$(window).on('resized', notifyFrames);
+		setTimeout(function () { html.classList.remove('sb-noanim'); }, 60);
+		document.querySelectorAll('iframe').forEach(function (f) { f.addEventListener('load', notifyFrames); });
+		window.addEventListener('resized', notifyFrames);
+	}
 
-		// tooltips (only where Bootstrap's JavaScript is loaded)
-		if ($.fn.tooltip) $('.tooltips').tooltip();
+	// Tooltips with Bootstrap 3's markup, classes and placement ('top'), so its CSS styles them:
+	// shown on hover and keyboard focus, faded out and removed 150 ms after leaving.
+	var TIP = '<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>';
 
-		// expandable reference list (GML Navigator)
-		var $grid = $('div#pub-grid');
-		if ($grid.length) {
-			if ($.fn.mixitup) {
-				$grid.mixitup({
-					layoutMode: 'list',
-					easing: 'snap',
-					transitionSpeed: 600,
-					onMixEnd: function () { if ($.fn.tooltip) $('.tooltips').tooltip(); }
-				});
-			}
-			$grid.on('click', 'div.pubmain', function () {
-				var $this = $(this);
-				$this.closest('.item').find('div.pubdetails').slideToggle(function () {
-					$this.children('i').toggleClass('icon-collapse-alt icon-expand-alt');
-				});
-			});
+	function docOffset(el) { // jQuery's .offset()
+		var r = el.getBoundingClientRect(), d = document.documentElement;
+		return {
+			top: r.top + (window.pageYOffset || d.scrollTop) - (d.clientTop || 0),
+			left: r.left + (window.pageXOffset || d.scrollLeft) - (d.clientLeft || 0)
+		};
+	}
+
+	// move an absolutely positioned element to a document offset (jQuery.offset.setOffset)
+	function setOffset(el, o, round) {
+		var cur = docOffset(el), cs = getComputedStyle(el);
+		var top = o.top - cur.top + px(cs, 'top'), left = o.left - cur.left + px(cs, 'left');
+		el.style.top = (round ? Math.round(top) : top) + 'px';
+		el.style.left = (round ? Math.round(left) : left) + 'px';
+	}
+
+	function uid(prefix) {
+		do prefix += ~~(Math.random() * 1000000);
+		while (document.getElementById(prefix));
+		return prefix;
+	}
+
+	function tooltip(el) {
+		var tip = null, timer = null, hoverState = null, inState = { hover: false, focus: false };
+
+		// the title moves to data-original-title, so the browser's own tooltip stays away
+		if (el.getAttribute('title') || !el.hasAttribute('data-original-title')) {
+			el.setAttribute('data-original-title', el.getAttribute('title') || '');
+			el.setAttribute('title', '');
 		}
-	});
-})(jQuery);
+
+		function show() {
+			var title = el.getAttribute('data-original-title');
+			if (!title || !document.documentElement.contains(el)) return;
+			if (!tip) {
+				var box = document.createElement('div');
+				box.innerHTML = TIP;
+				tip = box.firstChild;
+			}
+			var id = uid('tooltip');
+			tip.querySelector('.tooltip-inner').textContent = title;
+			tip.classList.remove('fade', 'in', 'top', 'bottom', 'left', 'right');
+			tip.setAttribute('id', id);
+			el.setAttribute('aria-describedby', id);
+			tip.classList.add('fade');
+			tip.remove();
+			tip.style.top = '0px';
+			tip.style.left = '0px';
+			tip.style.display = 'block';
+			tip.classList.add('top');
+			el.after(tip);
+
+			// above the element, centred by the width measured at top/left 0 (Bootstrap's
+			// getCalculatedOffset and applyPlacement, quirks included)
+			var r = el.getBoundingClientRect(), pos = docOffset(el);
+			var w = tip.offsetWidth, h = tip.offsetHeight, cs = getComputedStyle(tip);
+			var mt = parseInt(cs.marginTop, 10), ml = parseInt(cs.marginLeft, 10);
+			var o = { top: pos.top - h + (isNaN(mt) ? 0 : mt), left: pos.left + r.width / 2 - w / 2 + (isNaN(ml) ? 0 : ml) };
+			setOffset(tip, o, true);
+			tip.classList.add('in');
+			var aw = tip.offsetWidth, ah = tip.offsetHeight;
+			if (ah !== h) o.top = o.top + h - ah;
+			var delta = 0, right = document.body.getBoundingClientRect().right; // keep it inside <body>
+			if (o.left < 0) delta = -o.left;
+			else if (o.left + aw > right) delta = document.documentElement.clientWidth - (o.left + aw);
+			o.left += delta;
+			setOffset(tip, o, false);
+			var arrow = tip.querySelector('.tooltip-arrow');
+			arrow.style.left = 50 * (1 - (2 * delta - w + aw) / tip.offsetWidth) + '%';
+			arrow.style.top = '';
+
+			clearTimeout(timer);
+			timer = setTimeout(function () { hoverState = null; }, 150);
+		}
+
+		function hide() {
+			hoverState = null;
+			clearTimeout(timer);
+			if (!tip) return;
+			tip.classList.remove('in');
+			timer = setTimeout(function () {
+				tip.remove();
+				el.removeAttribute('aria-describedby');
+			}, 150);
+		}
+
+		function enter(e) {
+			inState[e.type === 'focusin' ? 'focus' : 'hover'] = true;
+			if ((tip && tip.classList.contains('in')) || hoverState === 'in') { hoverState = 'in'; return; }
+			hoverState = 'in';
+			show();
+		}
+
+		function leave(e) {
+			inState[e.type === 'focusout' ? 'focus' : 'hover'] = false;
+			if (inState.hover || inState.focus) return;
+			hoverState = 'out';
+			hide();
+		}
+
+		el.addEventListener('focusin', enter);
+		el.addEventListener('focusout', leave);
+		el.addEventListener('mouseenter', enter);
+		el.addEventListener('mouseleave', leave);
+	}
+
+	// Expandable reference list (GML Navigator): a click on a reference slides its abstract
+	// open or closed like jQuery's slideToggle(); a click during a slide waits for it to end.
+	var SLIDE = ['height', 'paddingTop', 'marginTop', 'paddingBottom', 'marginBottom'];
+	var pending = new WeakMap();
+
+	function slide(el) {
+		var t0 = performance.now(), st = el.style, hidden = getComputedStyle(el).display === 'none';
+		var overflow = [st.overflow, st.overflowX, st.overflowY];
+		var orig = SLIDE.map(function (p) { return st[p]; });
+		st.overflow = 'hidden';
+		if (hidden) {
+			if (st.display === 'none') st.display = '';
+			if (getComputedStyle(el).display === 'none') st.display = 'block';
+		}
+		var cs = getComputedStyle(el);
+		var full = SLIDE.map(function (p, i) { return i ? px(cs, p) : cssHeight(el, cs); });
+		var from = hidden ? [1, 0, 0, 0, 0] : full, to = hidden ? full : [0, 0, 0, 0, 0];
+		animate(el, SLIDE, from, to, t0, DURATION, function () {
+			st.overflow = overflow[0];
+			st.overflowX = overflow[1];
+			st.overflowY = overflow[2];
+			if (!hidden) st.display = 'none';
+			SLIDE.forEach(function (p, i) { st[p] = orig[i]; });
+			var n = pending.get(el) - 1;
+			if (n) { pending.set(el, n); slide(el); } else pending.delete(el);
+		});
+	}
+
+	function slideToggle(el) {
+		var n = pending.get(el) || 0;
+		pending.set(el, n + 1);
+		if (!n) slide(el);
+	}
+
+	function initRefs() {
+		var grid = document.querySelector('div#pub-grid');
+		if (!grid) return;
+		grid.addEventListener('click', function (e) {
+			var t = e.target, ref = t.closest && t.closest('div.pubmain');
+			if (!ref || !grid.contains(ref)) return;
+			if (t.closest('a.pubcollapse')) e.preventDefault(); // href="#": keep the address as it is
+			var item = ref.closest('.item');
+			if (item) item.querySelectorAll('div.pubdetails').forEach(slideToggle);
+		});
+	}
+
+	function init() {
+		initSidebar();
+		initFold();
+		document.querySelectorAll('.tooltips').forEach(tooltip);
+		initRefs();
+	}
+
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+	else init();
+})();

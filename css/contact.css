@@ -96,3 +96,17 @@
 	.ct-photo .am-float { display: none; }
 	.ct-links { grid-template-columns: 1fr; }
 }
+
+/* ---------- dark mode (tokens from style.css) ---------- */
+@media screen and (prefers-color-scheme: dark) {
+	.ct-dict { background: var(--dk-surface); box-shadow: 0 14px 30px -22px var(--dk-shadow); }
+	.ct-dict-pos, .ct-tip-icon { background: var(--dk-accent-soft); }
+	.ct-photo-frame { background: var(--dk-raised); box-shadow: 0 24px 48px -18px rgba(0, 0, 0, .7), 0 0 0 8px var(--dk-raised); }
+	.ct-photo .am-float.f2 { color: var(--dk-red); }
+	.ct-photo .am-float.f3 { color: var(--dk-blue); }
+	.ct-copy { background: var(--dk-surface); border-color: var(--dk-line-2); }
+	.ct-copy.is-done { color: var(--dk-on-accent); }
+	.ct-tip, .ct-links a { background: var(--dk-surface); }
+	.ct-links a:hover { box-shadow: 0 10px 22px -16px var(--dk-shadow); }
+	.ct-links .ct-ico { background: var(--dk-raised); }
+}

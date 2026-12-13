@@ -95,3 +95,18 @@
 	.hm-news li { grid-template-columns: 1fr; gap: 4px; }
 	.hm-papers { grid-template-columns: 1fr; }
 }
+
+/* ---------- dark mode (tokens from style.css) ---------- */
+@media screen and (prefers-color-scheme: dark) {
+	.hm-photo img { box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7), 0 0 0 6px var(--dk-raised); }
+	.hm-students, .hm-card, .hm-paper { background: var(--dk-surface); }
+	.hm-paper:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); }
+	.hm-addr-tag { background: var(--dk-accent-soft); }
+	.hm-map-tabs { border-color: var(--dk-line-2); }
+	.hm-map-tabs button { background: var(--dk-surface); }
+	.hm-map-tabs button + button { border-left-color: var(--dk-line-2); }
+	.hm-map-tabs button[aria-pressed="true"] { color: var(--dk-on-accent); }
+	.hm-map-tabs button:focus-visible { outline: 2px solid var(--dk-accent-ink); outline-offset: -2px; }
+	.hm-map-tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--dk-on-accent); }
+	.hm-map iframe { background: var(--dk-raised); }
+}
