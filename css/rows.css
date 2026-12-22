@@ -1,11 +1,11 @@
-/* Lists as rows (publications.html, students.html, index.html); also the top of aboutme.html. Loaded after publications.css and the inline styles.
+/* Lists as rows (publications.html, index.html); also the top of aboutme.html. Loaded after publications.css and the inline styles.
  * Left column: venue and type. Right column: title, authors, links. Rows are separated by a hairline, not boxed.
  **************************************************/
 :root {
 	--n-ink: #222; --n-ink-2: #454545; --n-muted: #666; --n-line: #e2e6e4; --n-soft: #eef7f3; --n-soft-line: #d3eadf;
 	--n-link: #027a50; --n-accent: #03cc85; --n-box: #fff; --n-head: #fff; --n-page: #f7f7f7; --n-graph: #9aa5a0;
 	--n-h1: 46px;
-	--n-col: 176px; /* fits "Defended 3 September 2026" and "Best student paper award" on one line */
+	--n-col: 176px; /* fits "Best student paper award" on one line */
 }
 
 /* ---------- header ---------- */
@@ -56,7 +56,7 @@
 .pl-btn, .pl-abs-btn { min-width: 0; margin: 0; padding: 3px 0; gap: 0; background: none !important; font-size: 14px; color: var(--n-link); }
 .pl-btn > .fa:first-child { display: none; }
 button.pl-btn { color: var(--n-muted); }
-.pl-btn:hover, .pl-btn:focus, .pl-abs-btn:hover, .pl-abs-btn:focus { color: var(--n-link); } .pl-btn:hover span, .st-published a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pl-btn:hover, .pl-btn:focus, .pl-abs-btn:hover, .pl-abs-btn:focus { color: var(--n-link); } .pl-btn:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .pl-abs-btn .fa { margin-left: 5px; font-size: 14px; }
 .pl-abstract { padding: 10px 0 2px; border: 0; }
 .pl-abstract h4 { display: none; }
@@ -79,37 +79,12 @@ button.pl-btn { color: var(--n-muted); }
 .th-panel .th-key { padding: 0; border: 0; font-size: 15px; } .th-panel .th-key span { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .th-panel .th-key a { border: 0; color: var(--n-link); }
 
-/* students */
-.pl-page .st-published { display: block; margin: 0 0 26px; font-size: 16px; color: var(--n-ink-2); }
-.pl-page .st-published-label { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; color: inherit; }
-.pl-page .st-published-label::after { content: ":"; }
-.pl-page .st-published a { white-space: nowrap; padding: 0; border: 0; background: none !important; font-size: 16px; font-weight: 400; }
-.pl-page .st-published a:not(:last-child)::after { content: ","; color: var(--n-ink-2); }
-.pl-page .st-published a:hover { text-decoration: underline; }
-.pl-page .st-cards { max-width: none; gap: 32px; }
-.pl-page .st-card { box-shadow: none; }
-.pl-page .st-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--n-ink); }
-.pl-page .st-card h3 .fa { display: none; }
-.pl-page .st-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 32px; align-items: center; padding: 20px 24px; border: 1px solid var(--n-soft-line); border-radius: 12px; background: var(--n-soft); }
-.pl-page .st-join h3 { grid-column: 1; } .pl-page .st-join p { grid-column: 1; margin: 0; max-width: 66ch; color: var(--n-ink-2); }
-.pl-page .st-join .st-topics { grid-column: 2; grid-row: 1 / span 2; max-width: 250px; border-color: var(--n-soft-line); border-radius: 8px; line-height: 1.35; }
-.pl-page .st-topics .fa-lightbulb-o { display: none; }
-.pl-page .st-now { padding: 0; border: 0; border-radius: 0; background: none; }
-.pl-page .st-now h3 { margin-bottom: 14px; }
-.pl-page .st-people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }
-.pl-page .st-avatar { display: none; }
-.pl-page .st-person > div strong { font-size: 16px; }
-.pl-page .st-person > div em { font-size: 15px; color: var(--n-ink-2); } .pl-page .st-person > div span { font-size: 14px; }
-.pl-page .pl-student { font-weight: 400; color: var(--n-ink-2); } .pl-page .pl-student .fa { display: none; }
-.pl-page .pl-msc .pl-type, .pl-page .pl-bsc .pl-type, .pl-page .pl-beng .pl-type, .pl-page .pl-other .pl-type { order: 0; font-size: 15px; font-weight: 700; color: var(--n-ink); }
-.pl-page .pl-msc .pl-venue-short, .pl-page .pl-bsc .pl-venue-short, .pl-page .pl-beng .pl-venue-short, .pl-page .pl-other .pl-venue-short { font-size: 13px; font-weight: 400; color: var(--n-muted); }
-
 /* ---------- tablets and phones ---------- */
 @media (max-width: 991px) {
 	.pl-page .pageheader { padding: 70px 0 28px; } /* room for the menu button */
 	.pl-page .section-container { padding: 0 28px; }
 	.th-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .th-panel { grid-template-columns: 1fr; gap: 14px; }
-	.pl-page .st-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 }
 @media (max-width: 640px) {
 	:root { --n-h1: 34px; }
@@ -124,9 +99,7 @@ button.pl-btn { color: var(--n-muted); }
 	.th-grid { grid-template-columns: 1fr; gap: 8px; }
 	.th-card { flex-direction: row; align-items: center; gap: 12px; padding: 7px 14px 7px 10px; }
 	.th-icon, .th-icon svg { width: 58px; height: 44px; } .th-icon { margin: 0; }
-	.pl-page .st-join { grid-template-columns: 1fr; padding: 16px; }
-	.pl-page .st-join .st-topics { grid-column: 1; grid-row: auto; max-width: none; margin-top: 14px; }
-	.pl-page .st-people { grid-template-columns: 1fr; gap: 14px; }
+
 }
 @media (prefers-reduced-motion: reduce) { .pl-card.th-flash { animation: none; background: var(--n-soft); } }
 
@@ -163,6 +136,7 @@ button.pl-btn { color: var(--n-muted); }
 .hm-news time { font-weight: 400; color: var(--n-muted); font-size: 15px; line-height: 1.75; }
 .hm-news li { grid-template-columns: 108px 1fr; border-top-color: var(--n-line); }
 .hm-ai { margin-bottom: 44px; } .hm-ai .hm-card { padding: 0; border: 0; background: none; } .hm-ai p { font-size: 16px; }
+.hm-ai .am-head { flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 14px; } .hm-bot { flex: none; margin: -14px 0 -6px; } /* a robot drawn like the plants above */
 
 .hm-papers { display: block; border-top: 1px solid var(--n-line); }
 .hm-paper { display: grid; grid-template-columns: var(--n-col) minmax(0, 1fr) auto; column-gap: 28px; align-items: baseline; padding: 15px 0; border: 0; border-bottom: 1px solid var(--n-line); border-radius: 0; background: none; }
@@ -190,7 +164,7 @@ button.pl-btn { color: var(--n-muted); }
 	.hm-paper h3 { font-size: 18px; } .hm-links { margin-top: 8px; }
 }
 
-/* The same buttons on Publications and Students
+/* The same buttons on Publications
  **************************************************/
 .pl-assets { gap: 6px; margin-top: 10px; }
 .pl-btn, .pl-abs-btn, button.pl-btn { gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--n-line); border-radius: 8px; background: var(--n-box) !important; font-size: 13.5px; color: var(--n-ink-2); }

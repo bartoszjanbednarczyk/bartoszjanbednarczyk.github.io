@@ -1,0 +1,98 @@
+/* Students page. Loaded after publications.css and the inline styles.
+ * One colour per degree: PhD green, MSc purple, BSc blue, BEng orange, other red.
+ **************************************************/
+#students {
+	--s-ink: #222; --s-ink-2: #4a4a4a; --s-muted: #666; --s-line: #e3e7e5; --s-card: #fff; --s-link: #027a50; --s-accent: #03cc85;
+	--phd: #e0f6ec; --phd-ink: #02643f; --msc: #f1eafb; --msc-ink: #5b2d91; --bsc: #e6f0fb; --bsc-ink: #1d4f91; --beng: #fdf0d8; --beng-ink: #855600; --oth: #fce6e6; --oth-ink: #a12f2f;
+	--s-graph: #9aa5a0; --s-join: linear-gradient(120deg, #dff6eb 0%, #f3fbf7 55%, #eaf3fb 100%); --s-join-line: #cbe9db;
+}
+/* header */
+#students .pageheader { padding: 60px 0 40px; background: var(--s-card); border-bottom: 1px solid var(--s-line); }
+#students .pageheader::after { display: none; }
+#students .section-container { max-width: 1180px; margin: 0 auto; padding: 0 48px; }
+#students .headercontent .title { margin: 0 0 12px; padding: 0; border: 0; font-size: 46px; line-height: 1.1; letter-spacing: -.01em; }
+#students .pl-intro { max-width: 62ch; margin: 0 0 18px; font-size: 18px; color: var(--s-ink-2); }
+#students .st-published { margin-bottom: 30px; }
+#students .st-published-label { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#students .st-published a { padding: 5px 12px; border: 0; border-radius: 8px; background: var(--phd); color: var(--phd-ink); font-size: 14px; }
+#students .st-published a:hover { background: var(--s-accent); color: var(--on-accent); }
+#students .st-cards { display: block; max-width: none; }
+#students .st-card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--s-ink); }
+#students .st-card h3 .fa { display: none; }
+/* looking for students: with the plants of the home page */
+#students .st-join { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 0 36px; padding: 26px 30px 0; border: 1px solid var(--s-join-line); border-radius: 14px; background: var(--s-join); box-shadow: none; overflow: hidden; }
+#students .st-join > :not(.st-plants) { grid-column: 1; }
+#students .st-join p { max-width: 66ch; margin: 0 0 16px; color: var(--s-ink-2); }
+#students .st-join .st-topics { justify-self: start; max-width: 100%; margin-bottom: 26px; padding: 10px 14px; border-color: var(--s-join-line); border-radius: 8px; }
+#students .st-plants { grid-column: 2; grid-row: 1 / span 3; align-self: end; line-height: 0; }
+#students .st-plants svg { width: 236px; height: auto; overflow: visible; }
+.st-plants .pg-e { fill: none; stroke: var(--s-graph); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.st-plants .pg-n circle { fill: var(--s-card); stroke: var(--s-graph); stroke-width: 1.5; } .st-plants .pg-a circle { fill: var(--s-accent); }
+/* current students */
+#students .st-now { margin-top: 34px; padding: 0; border: 0; background: none; box-shadow: none; }
+#students .st-now h3 { margin-bottom: 16px; font-size: 24px; font-weight: 300; }
+#students .st-people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#students .st-person { gap: 14px; padding: 16px 16px 15px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-card); }
+#students .st-avatar { width: 46px; height: 46px; background: var(--a1); color: var(--a2); font-size: 16px; box-shadow: none; }
+#students .st-person > div strong { font-size: 17px; } #students .st-person > div em { color: var(--s-ink-2); } #students .st-person > div span { font-size: 14px; }
+.s-phd { --c1: var(--phd); --c2: var(--phd-ink); } .pl-msc, .s-msc { --c1: var(--msc); --c2: var(--msc-ink); } .pl-bsc, .s-bsc { --c1: var(--bsc); --c2: var(--bsc-ink); }
+.pl-beng { --c1: var(--beng); --c2: var(--beng-ink); } .pl-other { --c1: var(--oth); --c2: var(--oth-ink); }
+.s-phd { --a1: #03cc85; --a2: #03291b; } .s-msc { --a1: #8e5bc0; --a2: #fff; } .s-bsc { --a1: #2476bd; --a2: #fff; }
+html[data-theme="dark"] .s-msc { --a1: var(--dk-purple); --a2: #1c1230; } html[data-theme="dark"] .s-bsc { --a1: var(--dk-blue); --a2: #0b1c2e; }
+/* filters */
+#students #pl-toolbar { padding: 20px 0 14px !important; background: #f7f7f7; border-bottom: 1px solid transparent; }
+#students #pl-toolbar.pl-stuck { padding: 12px 0 !important; border-bottom-color: var(--s-line); box-shadow: none; }
+#students .pl-chip { height: 36px; padding: 0 13px; border: 1px solid var(--s-line); border-radius: 8px; background: var(--s-card); box-shadow: none; color: var(--s-ink-2); }
+#students .pl-chip:hover { border-color: var(--s-graph); }
+#students .pl-chip[aria-pressed="true"] { background: var(--c1, var(--phd)); border-color: var(--c, var(--s-accent)); color: var(--c2, var(--phd-ink)); }
+#students .pl-chip[aria-pressed="true"] .pl-dot { background: var(--c); }
+.pl-chip[data-f="msc"] { --c1: var(--msc); --c2: var(--msc-ink); } .pl-chip[data-f="bsc"] { --c1: var(--bsc); --c2: var(--bsc-ink); } .pl-chip[data-f="beng"] { --c1: var(--beng); --c2: var(--beng-ink); } .pl-chip[data-f="other"] { --c1: var(--oth); --c2: var(--oth-ink); }
+#students .pl-search input { height: 36px; border: 1px solid var(--s-line); border-radius: 8px; box-shadow: none; }
+#students .pl-search input:focus { box-shadow: 0 0 0 2px var(--focus); }
+/* theses: the year on the left, two cards in a row */
+#students #pl-list { padding: 18px 0 64px !important; background: #f7f7f7; }
+#students .pl-year { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 24px; margin: 0 0 30px; }
+#students .pl-year.pl-hide { display: none; }
+#students .pl-year-head { display: block; margin: 0; padding-top: 14px; } #students .pl-year-head::after { display: none; }
+#students .pl-year-badge { display: block; padding: 0; background: none; box-shadow: none; font-size: 26px; font-weight: 700; color: var(--s-ink); }
+#students .pl-year-count { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: normal; }
+#students .pl-year-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 14px; }
+#students .pl-card { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--s-line); border-top: 3px solid var(--c); border-radius: 12px; background: var(--s-card); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+#students .pl-card:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .3); }
+#students .pl-card:has(.pl-open) { grid-column: 1 / -1; transform: none; }
+#students .pl-body { flex: 1; padding: 16px 20px 12px; }
+#students .pl-meta { margin-bottom: 9px; gap: 6px 10px; }
+#students .pl-type { padding: 4px 10px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: 12px; letter-spacing: .03em; text-transform: none; line-height: 1.3; }
+#students .pl-venue-short { font-size: 13.5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#students .pl-title { margin: 0 0 6px; font-size: 19px; }
+#students .pl-student { font-size: 15px; font-weight: 700; color: var(--s-ink-2); } #students .pl-student .fa { color: var(--c); }
+#students .pl-assets { justify-content: flex-start; gap: 6px; padding: 0 20px 16px; border: 0; background: none; }
+#students .pl-btn { height: 32px; min-width: 0; margin: 0; padding: 0 10px; gap: 6px; border: 1px solid var(--s-line); border-radius: 8px; background: var(--s-card); color: var(--s-ink-2); font-size: 13.5px; }
+#students .pl-btn .fa { font-size: 13px; color: var(--s-link); }
+#students .pl-btn:hover, #students .pl-btn:focus-visible, #students .pl-abs-btn[aria-expanded="true"] { border-color: var(--s-accent); background: var(--phd); color: var(--phd-ink); }
+#students .pl-abstract { padding: 0 20px 18px; border: 0; } #students .pl-abstract h4 { display: none; } #students .pl-abstract p { color: var(--s-ink-2); text-align: left; max-width: 80ch; }
+#students .pl-supnote { max-width: none; margin: 4px 0 0 128px; border-top-color: var(--s-line); }
+@media (max-width: 991px) {
+	#students .pageheader { padding: 32px 0 28px; } #students .section-container { padding: 0 28px; }
+	#students .st-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	#students .pl-year { grid-template-columns: 1fr; } #students .pl-year-head { display: flex; align-items: baseline; gap: 12px; padding: 0 0 12px; } #students .pl-year-count { margin: 0; }
+	#students .pl-supnote { margin-left: 0; }
+}
+@media (max-width: 700px) {
+	#students .section-container { padding: 0 16px; } #students .headercontent .title { font-size: 34px; }
+	#students .st-people, #students .pl-year-items { grid-template-columns: minmax(0, 1fr); } #students .st-people { gap: 10px; }
+	#students .st-join { grid-template-columns: 1fr; padding: 20px 18px 0; } #students .st-join .st-topics { margin-bottom: 18px; } #students .st-plants { grid-column: 1; grid-row: auto; justify-self: end; } #students .st-plants svg { width: 190px; }
+	#students #pl-toolbar { position: static; padding: 16px 0 8px !important; }
+	#students .pl-body { padding: 15px 16px 11px; } #students .pl-assets { padding: 0 16px 15px; } #students .pl-abs-btn { flex: none; } #students .pl-abstract { padding: 0 16px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { #students .pl-card { transition: none; } #students .pl-card:hover { transform: none; } }
+@media screen {
+	html[data-theme="dark"] #students {
+		--s-ink: var(--dk-ink); --s-ink-2: var(--dk-ink-2); --s-muted: var(--dk-muted); --s-line: var(--dk-line); --s-card: var(--dk-surface); --s-link: var(--dk-accent-ink); --s-graph: #69736e;
+		--phd: #15382c; --phd-ink: #7fe9bf; --msc: #2f2342; --msc-ink: #d0b3f5; --bsc: #1b2f47; --bsc-ink: #a3cbf6; --beng: #3a2d12; --beng-ink: #f3cb7a; --oth: #42212a; --oth-ink: #f6a9ae;
+		--s-join: linear-gradient(120deg, #17362b 0%, #1a2723 55%, #1a2430 100%); --s-join-line: #24453a;
+	}
+	html[data-theme="dark"] #students .pageheader { background: #1a1d21; }
+	html[data-theme="dark"] #students #pl-toolbar, html[data-theme="dark"] #students #pl-list { background: var(--dk-bg); }
+	html[data-theme="dark"] #students .st-join .st-topics { background: var(--dk-raised); }
+}
