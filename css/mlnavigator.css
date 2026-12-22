@@ -133,7 +133,7 @@
 	background: var(--nv-accent-soft);
 }
 .nv-opt input:focus-visible + .nv-opt-body {
-	outline: 2px solid var(--nv-accent);
+	outline: 2px solid var(--focus);
 	outline-offset: 2px;
 }
 .nv-opt-top {
@@ -171,7 +171,7 @@
 .nv-opt input:checked + .nv-opt-body .nv-check {
 	background: var(--nv-accent);
 	border-color: var(--nv-accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 .nv-formula {
 	font-size: 14px;
@@ -180,15 +180,6 @@
 	overflow-y: hidden;
 	white-space: nowrap;
 	padding: 1px 0;
-}
-.nv-formula-label {
-	display: block;
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: .06em;
-	text-transform: uppercase;
-	color: #9a9a9a;
-	margin-top: 6px;
 }
 .nv-formula mjx-container { font-size: 100% !important; margin: 0 !important; }
 
@@ -207,7 +198,7 @@
 	font-weight: 700;
 	letter-spacing: .06em;
 	text-transform: uppercase;
-	color: #9a9a9a;
+	color: var(--nv-muted);
 }
 .frames .nv-opt-body { padding: 14px 20px; }
 .frames .nv-check { margin-left: 0; }
@@ -345,7 +336,7 @@
 	border-radius: 999px;
 	font-weight: 700;
 }
-.nv-legend .sep { color: #bbb; }
+.nv-legend .sep { color: var(--nv-muted); }
 
 /* references */
 .nv-refs-head {
@@ -443,7 +434,7 @@
 .nv .pitems .pubmain .pubassets a:hover,
 .nv .pitems .pubmain .pubassets a:focus {
 	background: var(--nv-accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 .nv .pitems .pubdetails {
 	background: transparent;
@@ -480,7 +471,7 @@
 		font-weight: 700;
 		letter-spacing: .06em;
 		text-transform: uppercase;
-		color: #9a9a9a;
+		color: var(--nv-muted);
 		margin: 4px 0 2px;
 	}
 }
@@ -497,6 +488,10 @@
 	.nv-result-head .logicName { font-size: 28px; }
 	.nv .pitems .pubmain { padding: 16px 16px 60px; }
 	.nv .pitems .pubmain .pubassets { top: auto; bottom: 12px; transform: none; }
+}
+@media (max-width: 350px) {
+	.nv-hero h1 { font-size: 30px; }
+	.frames .nv-formula { font-size: 13px; } /* the longest condition does not break */
 }
 
 /* dark mode (tokens from style.css) */
@@ -516,7 +511,7 @@
 	:where(html[data-theme="dark"]) .nv-opt:hover .nv-opt-body { border-color: #2a5a48; box-shadow: 0 10px 24px -14px var(--dk-shadow); }
 	:where(html[data-theme="dark"]) .nv-check { background: var(--dk-raised); border-color: var(--dk-control); }
 	:where(html[data-theme="dark"]) .nv-opt input:checked + .nv-opt-body .nv-check { color: var(--dk-on-accent); }
-	:where(html[data-theme="dark"]) .nv-formula-label, :where(html[data-theme="dark"]) .nv-frames-head, :where(html[data-theme="dark"]) .frames .nv-formula::before { color: var(--dk-muted); }
+	:where(html[data-theme="dark"]) .nv-frames-head, :where(html[data-theme="dark"]) .frames .nv-formula::before { color: var(--dk-muted); }
 	:where(html[data-theme="dark"]) .nv-result { box-shadow: 0 16px 40px -28px rgba(0, 0, 0, .8); }
 	:where(html[data-theme="dark"]) .nv-result-head { background: var(--dk-raised); box-shadow: inset 0 -1px 0 var(--dk-line); }
 	:where(html[data-theme="dark"]) .nv-reset, :where(html[data-theme="dark"]) .nv-reset:focus { border-color: var(--dk-control); }

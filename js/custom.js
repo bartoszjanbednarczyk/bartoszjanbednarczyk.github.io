@@ -34,6 +34,18 @@
 
 	var DURATION = 400;
 
+	function isPolish() { return (document.documentElement.lang || '').indexOf('pl') === 0; }
+
+	// a link that acts as a button: the role, a name (it shows only an icon) and the Space key
+	function asButton(a, label) {
+		a.setAttribute('role', 'button');
+		a.setAttribute('aria-label', label);
+		a.setAttribute('aria-expanded', 'false');
+		a.addEventListener('keydown', function (e) {
+			if (e.key === ' ') { e.preventDefault(); a.click(); }
+		});
+	}
+
 	function winWidth() { return document.documentElement.clientWidth; }
 	function px(cs, prop) { return parseFloat(cs[prop]) || 0; }
 	function padBorderX(cs) { return px(cs, 'paddingLeft') + px(cs, 'paddingRight') + px(cs, 'borderLeftWidth') + px(cs, 'borderRightWidth'); }
@@ -87,6 +99,16 @@
 		if (!side || !main) return;
 		var navPadding = nav ? parseInt(getComputedStyle(nav).paddingBottom, 10) || 0 : 0;
 		var anim = null;
+		var toggles = document.querySelectorAll('a.mobilemenu');
+
+		toggles.forEach(function (a) {
+			asButton(a, 'Menu');
+			a.setAttribute('aria-controls', 'sidebar');
+		});
+
+		// html.sb-open: only an open menu can be reached with the keyboard or a screen reader (see style.css)
+		function setVisible(on) { document.documentElement.classList.toggle('sb-open', on); }
+		function setExpanded(on) { toggles.forEach(function (a) { a.setAttribute('aria-expanded', String(on)); }); }
 
 		function isIn() { return main.classList.contains('sideIn'); }
 
@@ -99,6 +121,8 @@
 
 		function sideIn() {
 			var w = contentWidth(side);
+			setVisible(true);
+			setExpanded(true);
 			slideMain(w, -w, function () {
 				if (winWidth() <= 600) main.style.display = 'none'; // sidebar covers the whole screen
 			});
@@ -107,7 +131,8 @@
 
 		function sideOut() {
 			if (winWidth() <= 600) main.style.display = 'block';
-			slideMain(0, 0);
+			setExpanded(false);
+			slideMain(0, 0, function () { setVisible(false); });
 			main.classList.remove('sideIn');
 		}
 
@@ -125,7 +150,7 @@
 			}
 		}
 
-		document.querySelectorAll('a.mobilemenu').forEach(function (a) {
+		toggles.forEach(function (a) {
 			a.addEventListener('click', function (e) {
 				e.preventDefault();
 				if (isIn()) sideOut(); else sideIn();
@@ -156,6 +181,8 @@
 				main.style.right = '0px';
 				main.style.display = 'block';
 				main.classList.remove('sideIn');
+				setVisible(false);
+				setExpanded(false);
 			}
 			side.style.left = '0px';
 			setMobileSide();
@@ -169,7 +196,7 @@
 	function initFold() {
 		var side = document.getElementById('sidebar');
 		var html = document.documentElement;
-		var pl = (html.lang || '').indexOf('pl') === 0;
+		var pl = isPolish();
 		var T = pl ? { hide: 'Zwiń panel boczny', show: 'Pokaż panel boczny' } : { hide: 'Hide sidebar', show: 'Show sidebar' };
 		var box = document.createElement('div');
 		box.innerHTML = '<button type="button" class="sb-fold" id="sb-fold" aria-controls="sidebar">' +
@@ -233,6 +260,8 @@
 			el.setAttribute('data-original-title', el.getAttribute('title') || '');
 			el.setAttribute('title', '');
 		}
+		// an icon without text would lose its name together with the title
+		if (!el.textContent.trim() && !el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute('data-original-title'));
 
 		function show() {
 			var title = el.getAttribute('data-original-title');
@@ -346,12 +375,14 @@
 	function initRefs() {
 		var grid = document.querySelector('div#pub-grid');
 		if (!grid) return;
+		grid.querySelectorAll('a.pubcollapse').forEach(function (a) { asButton(a, 'Abstract'); });
 		grid.addEventListener('click', function (e) {
 			var t = e.target, ref = t.closest && t.closest('div.pubmain');
 			if (!ref || !grid.contains(ref)) return;
 			if (t.closest('a.pubcollapse')) e.preventDefault(); // href="#": keep the address as it is
-			var item = ref.closest('.item');
+			var item = ref.closest('.item'), button = ref.querySelector('a.pubcollapse');
 			if (item) item.querySelectorAll('div.pubdetails').forEach(slideToggle);
+			if (button) button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
 		});
 	}
 
@@ -359,7 +390,7 @@
 	function initTheme() {
 		var html = document.documentElement, host = document.getElementById('sidebar-inner');
 		if (!host) return;
-		var pl = (html.lang || '').indexOf('pl') === 0;
+		var pl = isPolish();
 		var T = pl ? { label: 'Tryb ciemny', on: 'Włącz tryb ciemny', off: 'Włącz tryb jasny' }
 			: { label: 'Dark mode', on: 'Switch to dark mode', off: 'Switch to light mode' };
 		var box = document.createElement('div');
@@ -395,7 +426,31 @@
 		apply(isDark());
 	}
 
+	// first stop of the Tab key: jumps over the menu to the page
+	function initSkipLink() {
+		var page = document.querySelector('#main .page');
+		if (!page) return;
+		var link = document.createElement('a');
+		link.className = 'skip-link';
+		link.href = '#main';
+		link.textContent = isPolish() ? 'Przejdź do treści' : 'Skip to content';
+		link.addEventListener('click', function (e) {
+			e.preventDefault(); // the address may hold a filter or a proof (#journal, #d=…)
+			page.setAttribute('tabindex', '-1');
+			page.focus();
+		});
+		document.body.insertBefore(link, document.body.firstChild);
+	}
+
+	// the current year in the sidebar footer
+	function initYear() {
+		var el = document.getElementById('copyright');
+		if (el) el.textContent = el.textContent.replace(/\d{4}/, new Date().getFullYear());
+	}
+
 	function init() {
+		initSkipLink();
+		initYear();
 		initSidebar();
 		initFold();
 		initTheme();

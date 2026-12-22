@@ -25,15 +25,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261213b">
-    <link id="theme-style" rel="stylesheet" href="css/styles/default.css">
-    <link rel="stylesheet" href="css/mlnavigator.css?v=20261213">
+    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
+    <link rel="stylesheet" href="css/mlnavigator.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261213b"></script>
-    <script type="text/javascript" src="navigator/mlnavigator.js?v=20261212"></script>
-    <script type="text/javascript" src="navigator/data.js?v=20261006"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
+    <script type="text/javascript" src="navigator/mlnavigator.js?v=20261222"></script>
+    <script type="text/javascript" src="navigator/data.js?v=20261222"></script>
     <script>
         window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
     </script>
@@ -156,7 +156,7 @@
         </div>
     </div>
 
-    <div id="main">
+    <main id="main">
         <div id="navigator" class="page home nv" data-pos="home">
             <header class="nv-hero">
                 <div class="nv-wrap">
@@ -366,7 +366,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            We present a PSPACE algorithm that decides satisfiability of the graded modal logic Gr(KR)—a natural extension of propositional modal logic KR by counting expressions—which plays an important role in the area of knowledge representation. The algorithm employs a tableaux approach and is the first known algorithm which meets the lower bound for the complexity of the problem. Thus, we exactly fix the complexity of the problem and refute an EXPTIME—hardness conjecture. We extend the results to the logic Gr(K R—?1), which augments Gr(KR) with inverse relations and intersection of accessibility relations. This establishes a kind of “theoretical benchmark” that all algorithmic approaches can be measured against.
+                                            We present a PSPACE algorithm that decides satisfiability of the graded modal logic Gr(K<sub>R</sub>)—a natural extension of propositional modal logic K<sub>R</sub> by counting expressions—which plays an important role in the area of knowledge representation. The algorithm employs a tableaux approach and is the first known algorithm which meets the lower bound for the complexity of the problem. Thus, we exactly fix the complexity of the problem and refute an EXPTIME-hardness conjecture. We extend the results to the logic Gr(K<sub>R∩⁻¹</sub>), which augments Gr(K<sub>R</sub>) with inverse relations and intersection of accessibility relations. This establishes a kind of “theoretical benchmark” that all algorithmic approaches can be measured against.
                                         </p>
                                     </div>
                                 </div>
@@ -413,7 +413,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            We show that the terminological logic ACC comprising Boolean operations on concepts and value restrictions is a notational variant of the propositional modal logic K(m)- To demonstrate the utility of the correspondence, we give two of its immediate by-products, Namely, we axiomatize ACC and give a simple proof that subsumption in ACC is PSPACE-complete, replacing the original six-page one. Furthermore, we consider an extension of ACC additionally containing both the identity role and the composition, union, transitive-reflexive closure, range restriction, and inverse of roles. It turns out that this language, called TSL, is a notational variant of the propositional dynamic logic converse-PDL. Using this correspondence, we prove that it suffices to consider finite TSLmodels, show that TSL-subsumption is decidable, and obtain an axiomatization of TSL By discovering that features correspond to deterministic programs in dynamic logic, we show that adding them to TSC preserves decidability, although violates its finite model property. Additionally, we describe an algorithm for deciding the coherence of inverse-free TSCconcepts with features. Finally, we prove that universal implications can be expressed within TSC.
+                                            We show that the terminological logic ALC comprising Boolean operations on concepts and value restrictions is a notational variant of the propositional modal logic K<sub>(m)</sub>. To demonstrate the utility of the correspondence, we give two of its immediate by-products. Namely, we axiomatize ALC and give a simple proof that subsumption in ALC is PSPACE-complete, replacing the original six-page one. Furthermore, we consider an extension of ALC additionally containing both the identity role and the composition, union, transitive-reflexive closure, range restriction, and inverse of roles. It turns out that this language, called TSL, is a notational variant of the propositional dynamic logic converse-PDL. Using this correspondence, we prove that it suffices to consider finite TSL-models, show that TSL-subsumption is decidable, and obtain an axiomatization of TSL. By discovering that features correspond to deterministic programs in dynamic logic, we show that adding them to TSL preserves decidability, although violates its finite model property. Additionally, we describe an algorithm for deciding the coherence of inverse-free TSL-concepts with features. Finally, we prove that universal implications can be expressed within TSL.
                                         </p>
                                     </div>
                                 </div>
@@ -457,7 +457,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            The main result of the paper is that the decision problem for the variable-free fragments of both K and K4 is PSPACE-complete. It is also proved that the decision problem for one-variable fragments of S4, Grz, and GL is PSPACE-complete too. The questions about complexity of variable-free, one-variable, and two-variable fragments of some closed logics are dscussed.
+                                            The main result of the paper is that the decision problem for the variable-free fragments of both K and K4 is PSPACE-complete. It is also proved that the decision problem for one-variable fragments of S4, Grz, and GL is PSPACE-complete too. The questions about complexity of variable-free, one-variable, and two-variable fragments of some closed logics are discussed.
                                         </p>
                                     </div>
                                 </div>
@@ -523,7 +523,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            Graded modal logic is the formal language obtained from ordinary (propositional) modal logic by endowing its modal operators with cardinality constraints. Under the familiar possible-worlds semantics, these augmented modal operators receive interpretations such as "It is true at no fewer than 15 accessible worlds that...", or "It is true at no more than 2 accessible worlds that...". We investigate the complexity of satisfiability for this language over some familiar classes of frames. This problem is more challenging than its ordinary modal logic counterpart--especially in the case of transitive frames, where graded modal logic lacks the tree-model property. We obtain tight complexity bounds for the problem of determining the satisfiability of a given graded modal logic formula over the classes of frames characterized by any combination of reflexivity, seriality, symmetry, transitivity and the Euclidean property.
+                                            Graded modal logic is the formal language obtained from ordinary (propositional) modal logic by endowing its modal operators with cardinality constraints. Under the familiar possible-worlds semantics, these augmented modal operators receive interpretations such as "It is true at no fewer than 15 accessible worlds that...", or "It is true at no more than 2 accessible worlds that...". We investigate the complexity of satisfiability for this language over some familiar classes of frames. This problem is more challenging than its ordinary modal logic counterpart—especially in the case of transitive frames, where graded modal logic lacks the tree-model property. We obtain tight complexity bounds for the problem of determining the satisfiability of a given graded modal logic formula over the classes of frames characterized by any combination of reflexivity, seriality, symmetry, transitivity and the Euclidean property.
                                         </p>
                                     </div>
                                 </div>
@@ -545,7 +545,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            We extend the language of the modal logic K4 of transitive frames with two sorts of modalities. In addition to the usual possibility modality (which means that a formula holds in some successor of a given point), we consider graded modalities (a formula holds in at least n successors) and converse graded modalities (a formula holds in at least n predecessors). We show that the resulting logic, GrIK4⁠, is both locally and globally undecidable. The same result is obtained for all logics between GrIK4 and its reflexive companion GrIS4 and for some other modal logics. As a consequence, for the ‘unrestricted version’ of the description logic ⁠, the problem of concept satisfiability (even with respect to the empty terminology) is undecidable. We also give a survey of results on the local and global decidability, complexity, and the finite model property for fragments of GrIK4.
+                                            We extend the language of the modal logic K4 of transitive frames with two sorts of modalities. In addition to the usual possibility modality (which means that a formula holds in some successor of a given point), we consider graded modalities (a formula holds in at least n successors) and converse graded modalities (a formula holds in at least n predecessors). We show that the resulting logic, GrIK4, is both locally and globally undecidable. The same result is obtained for all logics between GrIK4 and its reflexive companion GrIS4 and for some other modal logics. As a consequence, for the ‘unrestricted version’ of the description logic SIQ, the problem of concept satisfiability (even with respect to the empty terminology) is undecidable. We also give a survey of results on the local and global decidability, complexity, and the finite model property for fragments of GrIK4.
                                         </p>
                                     </div>
                                 </div>
@@ -567,7 +567,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            We provide a simple translation of the satisfiability problem for regular grammar logics with converse into GF2, which is the intersection of the guarded fragment and the 2-variable fragment of first-order logic. The translation is theoretically interesting because it translates modal logics with certain frame conditions into first-order logic, without explicitly expressing the frame conditions. It is practically relevant because it makes it possible to use a decision procedure for the guarded fragment in order to decide regular grammar logics with converse. The class of regular grammar logics includes numerous logics from various application domains. A consequence of the translation is that the general satisfiability problem for every regular grammar logics with converse is in EXPTIME. This extends a previous result of the first author for grammar logics without converse. Other logics that can be translated into GF2 include nominal tense logics and intuitionistic logic. In our view, the results in this paper show that the natural first-order fragment corresponding to regular grammar logics is simply GF2 without extra machinery such as fixed-point operators.
+                                            We provide a simple translation of the satisfiability problem for regular grammar logics with converse into GF<sup>2</sup>, which is the intersection of the guarded fragment and the 2-variable fragment of first-order logic. The translation is theoretically interesting because it translates modal logics with certain frame conditions into first-order logic, without explicitly expressing the frame conditions. It is practically relevant because it makes it possible to use a decision procedure for the guarded fragment in order to decide regular grammar logics with converse. The class of regular grammar logics includes numerous logics from various application domains. A consequence of the translation is that the general satisfiability problem for every regular grammar logics with converse is in EXPTIME. This extends a previous result of the first author for grammar logics without converse. Other logics that can be translated into GF<sup>2</sup> include nominal tense logics and intuitionistic logic. In our view, the results in this paper show that the natural first-order fragment corresponding to regular grammar logics is simply GF<sup>2</sup> without extra machinery such as fixed-point operators.
                                         </p>
                                     </div>
                                 </div>
@@ -614,7 +614,7 @@
                                     <div class="pubdetails">
                                         <h4>Abstract</h4>
                                         <p>
-                                            In [4], Ladner investigated the complexity of the provability problems for modal logics. In particular, he showed that provability in all modal logics between K and S4 is PSPACE-hard, and he constructed polynomial space bounded algorithms for deciding provability in K, T, and S4, which implies that the provability problems for these logics are PSPACE-complete. In this paper, we investigate to what extent these results go through for tense logics. Note that any lower bound for provability in a modal logic 8 carries over to the corresponding tense logic 8t . In particular, it follows that for any modal logic 8 between K and 84, the provability problem for the tense logic 8t is PSPACE-hard. [...]
+                                            In [4], Ladner investigated the complexity of the provability problems for modal logics. In particular, he showed that provability in all modal logics between K and S4 is PSPACE-hard, and he constructed polynomial space bounded algorithms for deciding provability in K, T, and S4, which implies that the provability problems for these logics are PSPACE-complete. In this paper, we investigate to what extent these results go through for tense logics. Note that any lower bound for provability in a modal logic S carries over to the corresponding tense logic S<sub>t</sub>. In particular, it follows that for any modal logic S between K and S4, the provability problem for the tense logic S<sub>t</sub> is PSPACE-hard. [...]
                                         </p>
                                     </div>
                                 </div>
@@ -623,7 +623,7 @@
                 </div>
             </section>
         </div>
-    </div>
+    </main>
 </div>
 <script src="js/typography.js?v=20261006"></script>
 </body>

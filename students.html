@@ -22,12 +22,12 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261213b">
-    <link id="theme-style" rel="stylesheet" href="css/styles/default.css">
+    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261213b"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
     <!--/Javascript files-->
 
 
@@ -35,22 +35,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/publications.css?v=20261213">
+    <link rel="stylesheet" href="css/publications.css?v=20261222">
     <style>
-        .pl-msc { --c: var(--pl-journal); }
-        .pl-bsc { --c: var(--pl-conf); }
-        .pl-beng { --c: var(--pl-workshop); }
-        .pl-other { --c: var(--pl-thesis); }
+        .pl-msc { --c: var(--pl-journal); --ct: var(--pl-journal-ink); }
+        .pl-bsc { --c: var(--pl-conf); --ct: var(--pl-conf-ink); }
+        .pl-beng { --c: var(--pl-workshop); --ct: var(--pl-workshop-ink); }
+        .pl-other { --c: var(--pl-thesis); --ct: var(--pl-thesis-ink); }
         .pl-chip[data-f="msc"] { --c: var(--pl-journal); }
         .pl-chip[data-f="bsc"] { --c: var(--pl-conf); }
         .pl-chip[data-f="beng"] { --c: var(--pl-workshop); }
         .pl-chip[data-f="other"] { --c: var(--pl-thesis); }
         .pl-student { color: var(--pl-ink); font-weight: 700; }
-        .pl-supnote { max-width: 760px; margin: 10px 0 0; padding-top: 18px; border-top: 1px solid #e2e2e2; font-size: 14.5px; line-height: 1.6; color: #888; text-wrap: pretty; }
+        .pl-supnote { max-width: 760px; margin: 10px 0 0; padding-top: 18px; border-top: 1px solid #e2e2e2; font-size: 14.5px; line-height: 1.6; color: var(--pl-muted); text-wrap: pretty; }
         .pl-supnote .fa { color: var(--pl-accent); margin-right: 4px; }
         .pl-page .pl-intro { margin-bottom: 16px; }
         .st-published { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 26px; }
-        .st-published-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #999; margin-right: 4px; }
+        .st-published-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pl-muted); margin-right: 4px; }
         .st-published a {
             font-size: 14px; font-weight: 700; color: var(--pl-accent-ink); background: #fff; border: 1px solid #e3e3e3;
             border-radius: 999px; padding: 6px 13px; transition: border-color .2s, background .2s, color .2s;
@@ -80,11 +80,11 @@
         @media (max-width: 700px) { .st-people { grid-template-columns: 1fr; } }
         .st-avatar {
             flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
-            background: linear-gradient(135deg, #03cc85, #02a46b); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .04em;
+            background: linear-gradient(135deg, #03cc85, #02a46b); color: var(--on-accent); font-size: 18px; font-weight: 700; letter-spacing: .04em;
             box-shadow: 0 6px 14px -6px rgba(3, 150, 100, .7);
         }
         .st-person > div strong { display: block; font-size: 18px; font-weight: 700; color: var(--pl-ink); }
-        .st-person > div span { display: block; font-size: 14.5px; color: #888; margin-top: 2px; }
+        .st-person > div span { display: block; font-size: 14.5px; color: var(--pl-muted); margin-top: 2px; }
         .st-person > div em { display: block; font-size: 14.5px; line-height: 1.45; color: #555; margin-top: 2px; text-wrap: pretty; }
         @media (max-width: 900px) { .st-cards { grid-template-columns: 1fr; } }
         .pl-student .fa { color: #bbb; margin-right: 4px; font-size: 13px; }
@@ -206,7 +206,7 @@
         </div>
     </div>
 
-    <div id="main">
+    <main id="main">
 
         <div id="students" class="page pl-page">
             <div class="page-container">
@@ -222,7 +222,7 @@
                                 <a href="https://arxiv.org/abs/2610.20937" target="_blank" rel="noopener">STACS 2027</a>
                                 <a href="https://ceur-ws.org/Vol-4230/dl-paper30.pdf" target="_blank" rel="noopener">DL Workshop 2026</a>
                                 <a href="https://doi.org/10.1007/978-3-031-15298-6_19" target="_blank" rel="noopener">WoLLIC 2022</a>
-                                <a href="https://dai.fmph.uniba.sk/events/dl2022/" target="_blank" rel="noopener">DL Workshop 2022</a>
+                                <a href="https://ceur-ws.org/Vol-3263/paper-5.pdf" target="_blank" rel="noopener">DL Workshop 2022</a>
                                 <a href="https://doi.org/10.4230/LIPIcs.FSTTCS.2021.36" target="_blank" rel="noopener">FSTTCS 2021</a>
                             </div>
                             <div class="st-cards">
@@ -295,11 +295,11 @@
                         <div class="section-container">
                             <div class="pl-toolbar-row">
                                 <div class="pl-filters" role="group" aria-label="Filter by degree">
-                                    <button class="pl-chip" type="button" data-f="all" aria-pressed="true">All <span class="pl-n">17</span></button>
+                                    <button class="pl-chip" type="button" data-f="all" aria-pressed="true">All <span class="pl-n">18</span></button>
                                     <button class="pl-chip" type="button" data-f="msc" aria-pressed="false"><span class="pl-dot"></span>MSc <span class="pl-n">6</span></button>
                                     <button class="pl-chip" type="button" data-f="bsc" aria-pressed="false"><span class="pl-dot"></span>BSc <span class="pl-n">8</span></button>
                                     <button class="pl-chip" type="button" data-f="beng" aria-pressed="false"><span class="pl-dot"></span>BEng <span class="pl-n">2</span></button>
-                                    <button class="pl-chip" type="button" data-f="other" aria-pressed="false"><span class="pl-dot"></span>Other <span class="pl-n">1</span></button>
+                                    <button class="pl-chip" type="button" data-f="other" aria-pressed="false"><span class="pl-dot"></span>Other <span class="pl-n">2</span></button>
                                 </div>
                                 <label class="pl-search">
                                     <i class="fa fa-search"></i>
@@ -314,7 +314,7 @@
                   <section class="pl-year" data-year="2026">
                     <div class="pl-year-head"><span class="pl-year-badge">2026</span><span class="pl-year-count"><span class="pl-yc">6</span> theses</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="finite satisfiability problem for two-variable logic with one successor and one linear order krzysztof szymanski bsc thesis 2026 we study the finite satisfiability problem for the two-variable fragment of first-order logic over two-dimensional structures. beyond the standard vocabulary, we allow one predicate interpreted as a linear order and another predicate interpreted as a successor relation, not necessarily from the same linear order. we prove that the problem is nexptime-complete, resolving a question left open by manuel and zeume. the upper bound relies on the exponential-size model property of the logic, established via the circular witnessing scheme of gradel, kolaitis, and vardi. we also establish the computational complexity of deciding both order-invariance and order-successor-invariance for the two-variable fragment. the first result significantly simplifies the recent work of bednarczyk and grange, while the second one answers a question left open by zeume and harwath.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-09-03">Defended 3 September 2026</time></span></div>
                         <h4 class="pl-title">Finite Satisfiability Problem for Two-Variable Logic with One Successor and One Linear Order</h4>
@@ -323,7 +323,7 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/86023/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-0"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-0"><h4>Abstract</h4><p>We study the finite satisfiability problem for the two-variable fragment of first-order logic over two-dimensional structures. Beyond the standard vocabulary, we allow one predicate interpreted as a linear order and another predicate interpreted as a successor relation, not necessarily from the same linear order.</p><p>We prove that the problem is NExpTime-complete, resolving a question left open by Manuel and Zeume. The upper bound relies on the exponential-size model property of the logic, established via the circular witnessing scheme of Grädel, Kolaitis, and Vardi.</p><p>We also establish the computational complexity of deciding both order-invariance and order-successor-invariance for the two-variable fragment. The first result significantly simplifies the recent work of Bednarczyk and Grange, while the second one answers a question left open by Zeume and Harwath.</p></div>
                     </article>
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="on the complexity of forward guarded fragment with constants michal madrala bsc thesis 2026 we define and investigate the fgfc, fragment of first-order logic. we prove that its satisfiability problem is nexptime-complete by establishing lower and upper bounds. for the first bound, we perform a polynomial reduction from the torus tiling problem by constructing a way to interpret grids and tilings in a first-order structure using fgfc,-sentences. to achieve an upper bound, we define the notion of fgfc,-types and modify bednarczyk and jaakkola&#x27;s construction of unravelling. we bound the number of fgf- and gf-types. we provide a sketch of the proof that we can bound the number of types in general. then we use a theorem by fiuk to find an exponentially big model of any given fgfc,-sentence.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-09-03">Defended 3 September 2026</time></span></div>
                         <h4 class="pl-title">On the Complexity of Forward Guarded Fragment with Constants</h4>
@@ -332,7 +332,7 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/86005/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-1"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-1"><h4>Abstract</h4><p>We define and investigate the FGF<sub>c,≈</sub> fragment of first-order logic. We prove that its satisfiability problem is NExpTime-complete by establishing lower and upper bounds. For the first bound, we perform a polynomial reduction from the Torus Tiling Problem by constructing a way to interpret grids and tilings in a first-order structure using FGF<sub>c,≈</sub>-sentences. To achieve an upper bound, we define the notion of FGF<sub>c,≈</sub>-types and modify Bednarczyk and Jaakkola's construction of unravelling. We bound the number of FGF- and GF-types. We provide a sketch of the proof that we can bound the number of types in general. Then we use a theorem by Fiuk to find an exponentially big model of any given FGF<sub>c,≈</sub>-sentence.</p></div>
                     </article>
-                    <article class="pl-card pl-beng" data-type="beng" data-search="an application for visualizing games on finite graphs, with particular emphasis on ehrenfeuchtfraisse games mikolaj drozd beng thesis 2026 the goal of this thesis was to analyze and understand the ehrenfeuchtfraisse game and its variation, the pebble game. to achieve this goal, a web application was implemented. it allows users to visualize and play the aforementioned games. it is possible to choose the game and the opponent: a human or a simple ai. three methods of data input are supported: graphs used in the games can be generated randomly, given in json format, or drawn manually.">
+                    <article class="pl-card pl-beng" data-type="beng">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BEng thesis</span><span class="pl-venue-short"><time datetime="2026-09-01">Defended 1 September 2026</time></span></div>
                         <h4 class="pl-title">An application for visualizing games on finite graphs, with particular emphasis on Ehrenfeucht–Fraïssé games</h4>
@@ -341,25 +341,25 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/81587/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-2"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-2"><h4>Abstract</h4><p>The goal of this thesis was to analyze and understand the Ehrenfeucht–Fraïssé game and its variation, the Pebble game. To achieve this goal, a web application was implemented. It allows users to visualize and play the aforementioned games. It is possible to choose the game and the opponent: a human or a simple AI. Three methods of data input are supported: graphs used in the games can be generated randomly, given in JSON format, or drawn manually.</p></div>
                     </article>
-                    <article class="pl-card pl-msc" data-type="msc" data-search="finite satisfiability problem for looping-pdl mikolaj swoboda msc thesis 2026 propositional dynamic logic (pdl), known in the description logic community as alcreg, is a well-established modal logic of programs. to increase its expressive power, several extensions have been proposed. one such extension is the loop operator, which expresses that an element can reach itself via a path defined by a regular expression. although the satisfiability problem for looppdl is well understood, the decidability of its finite satisfiability problem has remained open for over 40 years. we present a solution for a simple fragment with loops restricted to atomic roles and their transitive closures.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2026-06-30">Defended 30 June 2026</time></span></div>
                         <h4 class="pl-title">Finite Satisfiability Problem for Looping-PDL</h4>
                         <div class="pl-authors pl-student"><i class="fa fa-user"></i> Mikołaj Swoboda</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/79486/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-3"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="sabs-3"><h4>Abstract</h4><p>Propositional Dynamic Logic (PDL), known in the Description Logic community as ALCreg, is a well-established modal logic of programs. To increase its expressive power, several extensions have been proposed. One such extension is the loop operator, which expresses that an element can reach itself via a path defined by a regular expression. Although the satisfiability problem for LoopPDL is well understood, the decidability of its finite satisfiability problem has remained open for over 40 years. We present a solution for a simple fragment with loops restricted to atomic roles and their transitive closures.</p></div>
+                      <div class="pl-abstract" id="sabs-3"><h4>Abstract</h4><p>Propositional Dynamic Logic (PDL), known in the Description Logic community as ALC<sub>reg</sub>, is a well-established modal logic of programs. To increase its expressive power, several extensions have been proposed. One such extension is the loop operator, which expresses that an element can reach itself via a path defined by a regular expression. Although the satisfiability problem for LoopPDL is well understood, the decidability of its finite satisfiability problem has remained open for over 40 years. We present a solution for a simple fragment with loops restricted to atomic roles and their transitive closures.</p></div>
                     </article>
-                    <article class="pl-card pl-msc" data-type="msc" data-search="decidability of satisfiability for non-regular extensions of pdl jadwiga swierczynska msc thesis 2026 propositional dynamic logic (pdl) is an expressive logic for reasoning about program behaviour. it was first introduced by fischer and ladner [fl79]. extensions of pdl were studied for example by loding et al. [lls07], who added modalities indexed by languages recognizable by visibly pushdown automata (vpa) moving the expressivity of logic beyond regular languages. we provide a deep analysis of their automata-based approach to satisfiability problem and apply it to multi-pushdown languages (i.e. recognizable via automata equipped with finitely many stacks) by extracting sufficient characteristics of a subclass of multi-pushdown languages that imply decidability of the resulting logic. we then prove that the class of n-ordered visibly pushdown languages (n-ovpl) possesses some of these characteristics, and discuss the others.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2026-05-26">Defended 26 May 2026</time></span></div>
                         <h4 class="pl-title">Decidability of satisfiability for non-regular extensions of PDL</h4>
                         <div class="pl-authors pl-student"><i class="fa fa-user"></i> Jadwiga Świerczyńska</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/83781/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-4"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="sabs-4"><h4>Abstract</h4><p>Propositional dynamic logic (PDL) is an expressive logic for reasoning about program behaviour. It was first introduced by Fischer and Ladner [FL79]. Extensions of PDL were studied for example by Löding et al. [LLS07], who added modalities indexed by languages recognizable by visibly pushdown automata (Vpa) moving the expressivity of logic beyond regular languages. We provide a deep analysis of their automata-based approach to satisfiability problem and apply it to multi-pushdown languages (i.e. recognizable via automata equipped with finitely many stacks) by extracting sufficient characteristics of a subclass of multi-pushdown languages that imply decidability of the resulting logic. We then prove that the class of n-ordered visibly pushdown languages (n-OVPL) possesses some of these characteristics, and discuss the others.</p></div>
+                      <div class="pl-abstract" id="sabs-4"><h4>Abstract</h4><p>Propositional dynamic logic (PDL) is an expressive logic for reasoning about program behaviour. It was first introduced by Fischer and Ladner (1979). Extensions of PDL were studied for example by Löding et al. (2007), who added modalities indexed by languages recognizable by visibly pushdown automata (VPA) moving the expressivity of logic beyond regular languages. We provide a deep analysis of their automata-based approach to satisfiability problem and apply it to multi-pushdown languages (i.e. recognizable via automata equipped with finitely many stacks) by extracting sufficient characteristics of a subclass of multi-pushdown languages that imply decidability of the resulting logic. We then prove that the class of n-ordered visibly pushdown languages (n-OVPL) possesses some of these characteristics, and discuss the others.</p></div>
                     </article>
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="temporal reasoning through the lens of conjunctive grammars joanna suwaj bsc thesis 2026 this thesis describes the implementation of an algorithm for parsing conjunctive grammars over a one-letter alphabet. this algorithm was presented in 2012 by a. okhotin and c. reitwiener. it has one major restriction: it only works for grammars in binary normal form. this approach is compared with an alternative general-purpose parsing algorithm that works for grammars in arbitrary form. the primary motivation for implementing the algorithm and exploring the structure of conjunctive grammars is the recent result of c. bourgaux, a. gnatenko and m. thomazo from 2025, which shows the reduction from temporal atomic query answering in tel future logic to parsing unary conjunctive grammars. this work was partially supported by the austrian science fund through the fwf project ontegra [10.55776/pin8884924].">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-02-09">Defended 9 February 2026</time></span></div>
                         <h4 class="pl-title">Temporal Reasoning Through the Lens of Conjunctive Grammars</h4>
@@ -371,9 +371,9 @@
                     </div>
                   </section>
                   <section class="pl-year" data-year="2025">
-                    <div class="pl-year-head"><span class="pl-year-badge">2025</span><span class="pl-year-count"><span class="pl-yc">1</span> thesis</span></div>
+                    <div class="pl-year-head"><span class="pl-year-badge">2025</span><span class="pl-year-count"><span class="pl-yc">1</span> thesis · <span class="pl-yc">1</span> internship</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-msc" data-type="msc" data-search="towards finite controllability of forward sets of existential rules sebastian zieciak msc thesis 2025 this thesis introduces a new class of existential rules, called forward tgds, defined by the requirement that variables in the rules can be ordered so that every atom uses a contiguous subsequence of that order. we then prove that every knowledge-base consisting of forward tgds over a binary schema is finitely controllable. this means that if some possibly infinite model of such knowledge-base does not satisfy a query, then there is a finite model which does not satisfy this query as well.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2025-09-02">Defended 2 September 2025</time></span></div>
                         <h4 class="pl-title">Towards Finite Controllability of Forward Sets of Existential Rules</h4>
@@ -382,12 +382,19 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/73813/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-6"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-6"><h4>Abstract</h4><p>This thesis introduces a new class of existential rules, called forward TGDs, defined by the requirement that variables in the rules can be ordered so that every atom uses a contiguous subsequence of that order. We then prove that every knowledge-base consisting of forward TGDs over a binary schema is finitely controllable. This means that if some possibly infinite model of such knowledge-base does not satisfy a query, then there is a finite model which does not satisfy this query as well.</p></div>
                     </article>
+                    <article class="pl-card pl-other" data-type="other" data-internship>
+                      <div class="pl-body">
+                        <div class="pl-meta"><span class="pl-type">M1 internship</span><span class="pl-venue-short">ENS Paris-Saclay</span></div>
+                        <h4 class="pl-title">Tableaux with Global Caching for Extensions of Hybrid PDL</h4>
+                        <div class="pl-authors pl-student"><i class="fa fa-user"></i> Tristan Parcollet</div>
+                      </div>
+                    </article>
                     </div>
                   </section>
                   <section class="pl-year" data-year="2024">
                     <div class="pl-year-head"><span class="pl-year-badge">2024</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="finite model property for hybrid graded mu-calculus mikolaj swoboda bsc thesis 2024 mu-calculus is a robust modal logic used in computer science for expressing and analyzing properties of transition systems. it extends basic modal logic by introducing fixed point operators, which allow for the expression of complex recursive properties in a compact and rigorous manner. the goal of this thesis is to explore the model-theoretic properties of mu-calculus extended with nominals (constants) and graded modalities (counting)features commonly found in expressive ontology languages like owl2 by w3c. we demonstrate that the resulting logic, known as hybrid graded mu-calculus, possesses the finite model property (fmp), meaning that every satisfiable formula in this logic can be satisfied in a finite kripke structure. our proof is based on a detailed examination of the existing fmp proof for hybrid mu-calculus by tamura, highlighting how his construction can be adapted to accommodate graded modalities. additionally, we provide a complete proof of the correspondence between (hybrid) graded mu-calculus and parity games, a result initially announced by kupferman, vardi, and sattler in 2002 but never proven in full detail.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2024-09-09">Defended 9 September 2024</time></span></div>
                         <h4 class="pl-title">Finite Model Property for Hybrid Graded Mu-calculus</h4>
@@ -396,7 +403,7 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/75101/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-7"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-7"><h4>Abstract</h4><p>Mu-calculus is a robust modal logic used in computer science for expressing and analyzing properties of transition systems. It extends basic modal logic by introducing fixed point operators, which allow for the expression of complex recursive properties in a compact and rigorous manner. The goal of this thesis is to explore the model-theoretic properties of mu-calculus extended with nominals (constants) and graded modalities (counting)—features commonly found in expressive ontology languages like OWL2 by W3C. We demonstrate that the resulting logic, known as hybrid graded mu-calculus, possesses the finite model property (FMP), meaning that every satisfiable formula in this logic can be satisfied in a finite Kripke structure. Our proof is based on a detailed examination of the existing FMP proof for hybrid mu-calculus by Tamura, highlighting how his construction can be adapted to accommodate graded modalities. Additionally, we provide a complete proof of the correspondence between (hybrid) graded mu-calculus and parity games, a result initially announced by Kupferman, Vardi, and Sattler in 2002 but never proven in full detail.</p></div>
                     </article>
-                    <article class="pl-card pl-msc" data-type="msc" data-search="a constructive proof of a van benthem theorem for the forward guarded fragment of first-order logic benno funfstuck msc thesis 2024 the forward guarded fragment (fgf) is a recently introduced decidable fragment of first-order logic (fo) whose satisfiability problem is only exptime-complete. fgf derives from the guarded fragment (gf) by adding a restriction on the order in which variables may appear in formulae, similar to the fluted fragment by purdy. fgf is a higher-arity generalization of multi-modal logic with global modalities, but in contrast to gf, it does not capture logics with inverse modalities. in total analogy to the classic van benthem characterization of modal logic, we show that fgf is exactly the fragment of fo which consists of formulae that are invariant under a suitable notion of bisimulation for fgf. crucially, we employ techniques by martin otto originally designed for modal logic which also work if we restrict the class of models under consideration to finite models only. in the process, we develop a new notion of unraveling for fgf, which produces tree-like models that satisfy the same fgf formulae as the original model. the new notion of unraveling is closely linked to a notion of unraveling for gf and is interesting on its own. as an application for our van benthem style characterization, we show that whether a given gf formula has an equivalent formula in fgf is decidable.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2024-06-24">Defended 24 June 2024</time></span></div>
                         <h4 class="pl-title">A Constructive Proof of a Van Benthem Theorem for the Forward Guarded Fragment of First-Order Logic</h4>
@@ -410,7 +417,7 @@
                   <section class="pl-year" data-year="2023">
                     <div class="pl-year-head"><span class="pl-year-badge">2023</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="resolution for forward guarded fragment karol ochman-milarski bsc thesis 2023 the guarded fragment is a decidable fragment of first-order logic. we are concerned with a further restriction of the guarded fragment, called the forward guarded fragment, in which variables appear in atoms only in the order of quantification. the guarded fragment can be decided with the resolution method in doubly exponential time. we show that the resolution method for the guarded fragment can be used to decide forward guarded fragment in single exponential time and we provide the implementation.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2023-02-10">Defended 10 February 2023</time></span></div>
                         <h4 class="pl-title">Resolution for Forward Guarded Fragment</h4>
@@ -419,7 +426,7 @@
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uwr.edu.pl/diplomas/68685/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-9"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-9"><h4>Abstract</h4><p>The Guarded Fragment is a decidable fragment of first-order logic. We are concerned with a further restriction of the Guarded Fragment, called the Forward Guarded Fragment, in which variables appear in atoms only in the order of quantification. The Guarded Fragment can be decided with the resolution method in doubly exponential time. We show that the resolution method for the Guarded Fragment can be used to decide Forward Guarded Fragment in single exponential time and we provide the implementation.</p></div>
                     </article>
-                    <article class="pl-card pl-beng" data-type="beng" data-search="e-learning platform supporting studying for the matura exam in computer science julita osman aleksandra stepniewska nikola wrona beng thesis 2023 in this paper, we describe the concept and implementation of an online educational platform that offers materials designed to prepare for the matura exam in information technology at an extended level. we observed a shortage of similar sources of knowledge, which is confirmed by the statistics provided by the central examination commission every year. these statistics show that not only still a very small percentage of high school graduates decide to take the extended matura exam in computer science, but also their results are not very high. it is our ambition to contribute to change in this state of affairs. the platforms course is divided into four parts: theory, excel, access and python-based programming. sound knowledge in each of these sections is crucial to get a high score in the high school graduation exam. for this reason, special emphasis was placed on a thorough study of each topic that may appear in the matura exam. the main goal was to build a platform that would help both students who are starting from scratch and those who have had the opportunity to study at school in preparation for the matura exam, regardless of the teaching level. all sections&#x27; topics are covered in detail and enriched by graphics to make learning more interesting and easier. in addition, each part has a section devoted to solving matura exam tasks and exercises for students to do on their own. this will allow the student to check whether he or she has already mastered a given range of material and will help to consolidate the acquired knowledge. each topic in the programming part includes a list of tasks and their model solution. additionally, the learning of this material is supported by a programming environment and a checker based on it, which is available on the site. the entire platform is written in react, one of the most popular and efficient frameworks for developing front-end applications. its flexibility is a fast and efficient means for interactive and modern user experience. in addition, react is supported by a large community of developers, so as to provide access to a wide range of tools and libraries, which facilitate the development of functional and attractive websites.">
+                    <article class="pl-card pl-beng" data-type="beng">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BEng thesis</span><span class="pl-venue-short"><time datetime="2023-02-10">Defended 10 February 2023</time></span></div>
                         <h4 class="pl-title">E-learning platform supporting studying for the Matura exam in Computer Science</h4>
@@ -433,16 +440,16 @@
                   <section class="pl-year" data-year="2022">
                     <div class="pl-year-head"><span class="pl-year-badge">2022</span><span class="pl-year-count"><span class="pl-yc">4</span> theses</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-msc" data-type="msc" data-search="categorical semantics for model comparison games for description logics mateusz urbanczyk msc thesis 2022 a categorical approach to study model comparison games in terms of comonads was recently initiated by abramsky et al. in this work, we analyse games that appear naturally in the context of description logics and supplement them with suitable game comonads. more precisely, we consider expressive sublogics of alc self ibo, namely, the logics that extend alc with any combination of inverses, nominals, safe boolean roles combinations, and self operator. our construction augments and modifies the so-called modal comonad by abramsky and shah. the approach that we took heavily relies on the use of relative comonads, which we leverage to encapsulate additional capabilities within the bisimulation games in a compositional manner.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2022-10-26">Defended 26 October 2022</time></span></div>
                         <h4 class="pl-title">Categorical semantics for model comparison games for description logics</h4>
                         <div class="pl-authors pl-student"><i class="fa fa-user"></i> Mateusz Urbańczyk</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uni.wroc.pl/diplomas/56724/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><a class="pl-btn" href="https://arxiv.org/abs/2211.09655" target="_blank" rel="noopener"><i class="fa fa-file-text-o"></i><span>arXiv</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-11"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="sabs-11"><h4>Abstract</h4><p>A categorical approach to study model comparison games in terms of comonads was recently initiated by Abramsky et al. In this work, we analyse games that appear naturally in the context of description logics and supplement them with suitable game comonads. More precisely, we consider expressive sublogics of ALC Self IbO, namely, the logics that extend ALC with any combination of inverses, nominals, safe boolean roles combinations, and Self operator. Our construction augments and modifies the so-called modal comonad by Abramsky and Shah. The approach that we took heavily relies on the use of relative comonads, which we leverage to encapsulate additional capabilities within the bisimulation games in a compositional manner.</p></div>
+                      <div class="pl-abstract" id="sabs-11"><h4>Abstract</h4><p>A categorical approach to study model comparison games in terms of comonads was recently initiated by Abramsky et al. In this work, we analyse games that appear naturally in the context of description logics and supplement them with suitable game comonads. More precisely, we consider expressive sublogics of ALC<sup>Self</sup>IbO, namely, the logics that extend ALC with any combination of inverses, nominals, safe boolean roles combinations, and Self operator. Our construction augments and modifies the so-called modal comonad by Abramsky and Shah. The approach that we took heavily relies on the use of relative comonads, which we leverage to encapsulate additional capabilities within the bisimulation games in a compositional manner.</p></div>
                     </article>
-                    <article class="pl-card pl-other" data-type="other" data-search="interpolation for the two-variable guarded fragment with counting johannes tantow groer beleg 2022 the main theorem of the project is the proof that the two-variable guarded fragment with counting quantifiers enjoys the craig interpolation property.">
+                    <article class="pl-card pl-other" data-type="other">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">Großer Beleg</span><span class="pl-venue-short"><time datetime="2022-10-19">Defended 19 October 2022</time></span></div>
                         <h4 class="pl-title">Interpolation for the Two-Variable Guarded Fragment with Counting</h4>
@@ -451,16 +458,16 @@
                       <div class="pl-assets"><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-12"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
                       <div class="pl-abstract" id="sabs-12"><h4>Abstract</h4><p>The main theorem of the project is the proof that the two-variable guarded fragment with counting quantifiers enjoys the Craig Interpolation Property.</p></div>
                     </article>
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="presburger tree automata with applications to logics with expressive counting oskar fiuk bsc thesis 2022 we introduce two versions of presburger automata with the buchi acceptance condition, working over infinite, finite-branching trees. these automata, in addition to the classical ones, allow nodes for checking linear inequalities over labels of their children. we establish tight np and exptime bounds on the complexity of the non-emptiness problem for the presented machines. we demonstrate the usefulness of our automata models by polynomially encoding the two-variable guarded fragment extended with presburger constraints, improving the existing triply-exponential upper bound to a single exponential. this bachelor&#x27;s thesis is based on joint work with bartosz bednarczyk, published at wollic 2022.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2022-09-09">Defended 9 September 2022</time></span></div>
                         <h4 class="pl-title">Presburger Tree Automata With Applications to Logics With Expressive Counting</h4>
                         <div class="pl-authors pl-student"><i class="fa fa-user"></i> Oskar Fiuk</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uni.wroc.pl/diplomas/67455/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-13"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="sabs-13"><h4>Abstract</h4><p>We introduce two versions of Presburger Automata with the Büchi acceptance condition, working over infinite, finite-branching trees. These automata, in addition to the classical ones, allow nodes for checking linear inequalities over labels of their children. We establish tight NP and ExpTime bounds on the complexity of the non-emptiness problem for the presented machines. We demonstrate the usefulness of our automata models by polynomially encoding the two-variable guarded fragment extended with Presburger constraints, improving the existing triply-exponential upper bound to a single exponential. This bachelor's thesis is based on joint work with Bartosz Bednarczyk, published at WOLLIC 2022.</p></div>
+                      <div class="pl-abstract" id="sabs-13"><h4>Abstract</h4><p>We introduce two versions of Presburger Automata with the Büchi acceptance condition, working over infinite, finite-branching trees. These automata, in addition to the classical ones, allow nodes for checking linear inequalities over labels of their children. We establish tight NP and ExpTime bounds on the complexity of the non-emptiness problem for the presented machines. We demonstrate the usefulness of our automata models by polynomially encoding the two-variable guarded fragment extended with Presburger constraints, improving the existing triply-exponential upper bound to a single exponential. This bachelor's thesis is based on joint work with Bartosz Bednarczyk, published at WoLLIC 2022.</p></div>
                     </article>
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="on several equivalent characterisations of the variety r sebastian zieciak bsc thesis 2022 one of the celebrated results in automata theory is that the notion of regularity in formal languages is robust in a very strong sense. more precisely, several equivalent characterisations of regular languages were given. it turns out that regular languages are precisely the languages recognisable by finite automata, finite monoids, regular expressions, and definable in the monadic second order logic. similar characterisations are also known for the first-order definable languages, e.g. these are the languages recognisable by finite aperiodic monoids. inspired by the algebraic approach to formal languages, we aim at describing the connection between languages recognizable by finite monoids from the variety r, and the suitable restrictions of first-order logic, regular expressions, finite automata, temporal logics and more.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2022-02-11">Defended 11 February 2022</time></span></div>
                         <h4 class="pl-title">On Several Equivalent Characterisations of the Variety R</h4>
@@ -474,16 +481,16 @@
                   <section class="pl-year" data-year="2021">
                     <div class="pl-year-head"><span class="pl-year-badge">2021</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
-                    <article class="pl-card pl-bsc" data-type="bsc" data-search="statistical constructions in decidable fragments of first-order logic maja orlowska anna pacanowska bsc thesis 2021 in this thesis we consider first order logic extended with percentage quantifiers, allowing us to express statistical properties. such quantifiers are defined under two different semantics: global and local. we show undecidability of the satisfiability problem for the extended two-variable fragment fo2 under both semantics, two-variable guarded fragment gf2 under the global semantics, as well as the three-variable guarded fragment gf3 (and hence the full gf) under the local semantics of percentage counting. we supplement our results with decidability status of the two-variable guarded fragment gf2 with local percentage counting and monadic fragment with global percentage counting.">
+                    <article class="pl-card pl-bsc" data-type="bsc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2021-06-28">Defended 28 June 2021</time></span></div>
                         <h4 class="pl-title">Statistical constructions in decidable fragments of First-Order Logic</h4>
                         <div class="pl-authors pl-student"><i class="fa fa-user"></i> Maja Orłowska &amp; Anna Pacanowska</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://apd.uni.wroc.pl/diplomas/56749/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Thesis record</span></a><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="sabs-15"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="sabs-15"><h4>Abstract</h4><p>In this thesis we consider first order logic extended with percentage quantifiers, allowing us to express statistical properties. Such quantifiers are defined under two different semantics: global and local. We show undecidability of the satisfiability problem for the extended two-variable fragment FO2 under both semantics, two-variable guarded fragment GF2 under the global semantics, as well as the three-variable guarded fragment GF3 (and hence the full GF) under the local semantics of percentage counting. We supplement our results with decidability status of the two-variable guarded fragment GF2 with local percentage counting and monadic fragment with global percentage counting.</p></div>
+                      <div class="pl-abstract" id="sabs-15"><h4>Abstract</h4><p>In this thesis we consider first order logic extended with percentage quantifiers, allowing us to express statistical properties. Such quantifiers are defined under two different semantics: global and local. We show undecidability of the satisfiability problem for the extended two-variable fragment FO<sup>2</sup> under both semantics, two-variable guarded fragment GF<sup>2</sup> under the global semantics, as well as the three-variable guarded fragment GF<sup>3</sup> (and hence the full GF) under the local semantics of percentage counting. We supplement our results with decidability status of the two-variable guarded fragment GF<sup>2</sup> with local percentage counting and monadic fragment with global percentage counting.</p></div>
                     </article>
-                    <article class="pl-card pl-msc" data-type="msc" data-search="the complexity of the satisfiability problem for modal logics with data over heaps martyna siejba msc thesis 2021 modal logic with data has been introduced by d. baelde, s. lunel and s. schmitz for reasoning on simplified representation of xml trees. in this thesis we propose a variant of this logic interpreted over heaps with data, which we call modal logic with data over heaps. our logic is more expansive than the logic from modal logic with data: it allows for unbounded number of data values, inverse modalities and their transitive closures. we investigate the complexity of two selected fragments of the logic. the first fragment is a fragment with standard modalities and their inverses, but without their transitive closures. we prove it to be pspace-complete. the pspace-hardness goes by a reduction from standard modal logic. the pspace upper bound is shown by a reduction to graded modal logic with inverse. in the second fragment under consideration the structures are accessed by the transitive closures of the inverse modalities but the basic modalities are not employed. the crux of the proof is showing the polynomial-depth model property of the logic. we first prove that every satisfiable formula has a model being a single tree and a loop. we then polynomially bound the size of the loop and the depth of the tree. finally, we exponentially bound the branching factor of the tree. this leads to an npspace = pspace algorithm for satisfiability testing. the pspace-hardness is inherited from standard modal logic. we therefore obtain pspace-completeness of the satisfiability problem.">
+                    <article class="pl-card pl-msc" data-type="msc">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2021-03-17">Defended 17 March 2021</time></span></div>
                         <h4 class="pl-title">The complexity of the satisfiability problem for Modal Logics with Data over Heaps</h4>
@@ -503,7 +510,7 @@
             </div>
         </div>
 
-    </div>
+    </main>
 
 </div>
 
@@ -516,32 +523,44 @@
     var filter = 'all';
     var h = location.hash.replace('#', '');
     if (['msc', 'bsc', 'beng', 'other'].indexOf(h) > -1) filter = h;
-    function fold(s) { return s.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    // plain lower-case ASCII where possible: "Zięciak" = "zieciak", "FO²" = "fo2", any dash = "-"
+    function fold(s) {
+        return s.replace(/[\u00ad\u2060]/g, '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+            .replace(/ł/g, 'l').replace(/ß/g, 'ss').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+    }
+    // the search looks through everything written on a card, its abstract and its year
+    var texts = cards.map(function (c) {
+        var parts = $$('.pl-body, .pl-abstract p', c).map(function (e) { return e.textContent; });
+        return fold(parts.concat(c.closest('.pl-year').getAttribute('data-year')).join(' '));
+    });
+    function count(n, one, many) { return n ? '<span class="pl-yc">' + n + '</span> ' + (n === 1 ? one : many) : ''; }
     function apply() {
         var terms = fold(q.value.trim()).split(/\s+/).filter(Boolean), shown = 0;
-        cards.forEach(function (c) {
+        cards.forEach(function (c, i) {
             var ok = (filter === 'all' || c.getAttribute('data-type') === filter) &&
-                terms.every(function (t) { return c.getAttribute('data-search').indexOf(t) > -1; });
+                terms.every(function (t) { return texts[i].indexOf(t) > -1; });
             c.classList.toggle('pl-hide', !ok);
             if (ok) shown++;
         });
         years.forEach(function (y) {
-            var n = y.querySelectorAll('.pl-card:not(.pl-hide)').length;
-            y.classList.toggle('pl-hide', !n);
-            y.querySelector('.pl-yc').textContent = n;
-            y.querySelector('.pl-year-count').lastChild.textContent = n === 1 ? ' thesis' : ' theses';
+            var all = y.querySelectorAll('.pl-card:not(.pl-hide)').length;
+            var stays = y.querySelectorAll('.pl-card[data-internship]:not(.pl-hide)').length;
+            y.classList.toggle('pl-hide', !all);
+            y.querySelector('.pl-year-count').innerHTML = [count(all - stays, 'thesis', 'theses'),
+                count(stays, 'internship', 'internships')].filter(Boolean).join(' · ');
         });
         empty.style.display = shown ? 'none' : 'block';
         chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-f') === filter); });
     }
+    function setFilter(f) { // the address keeps the chosen degree, e.g. students.html#msc
+        filter = f;
+        if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+    }
     chips.forEach(function (c) {
-        c.addEventListener('click', function () {
-            filter = c.getAttribute('data-f'); apply();
-            if (history.replaceState) history.replaceState(null, '', filter === 'all' ? location.pathname : '#' + filter);
-        });
+        c.addEventListener('click', function () { setFilter(c.getAttribute('data-f')); apply(); });
     });
     q.addEventListener('input', apply);
-    document.getElementById('pl-reset').addEventListener('click', function () { q.value = ''; filter = 'all'; apply(); });
+    document.getElementById('pl-reset').addEventListener('click', function () { q.value = ''; setFilter('all'); apply(); });
     document.addEventListener('keydown', function (e) {
         var t = document.activeElement && document.activeElement.tagName;
         if (e.key === '/' && !/INPUT|TEXTAREA/.test(t)) { e.preventDefault(); q.focus(); }

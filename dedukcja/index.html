@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dedukcja naturalna</title>
 <meta name="description" content="Interaktywna dedukcja naturalna dla rachunku zdań i rachunku kwantyfikatorów (dowody z oknami, podpowiedzi, dowód w języku naturalnym, prezentacja, eksport do PNG/SVG/LaTeX-a), rezolucja dla rachunku zdań, typowanie wyrażeń z funkcjami i unifikacja termów (z drzewami).">
+<link rel="canonical" href="https://bartoszjanbednarczyk.github.io/dedukcja.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
@@ -21,7 +23,7 @@
 </head>
 <body>
 <header class="top" data-background>
-  <p class="beta" role="note"><i data-ic="warn"></i><span>Wersja eksperymentalna, może zawierać błędy! Błędy zgłaszaj na <a href="mailto:bartek@cs.uni.wroc.pl">bartek@cs.uni.wroc.pl</a></span></p>
+  <p class="beta" role="note"><i data-ic="warn"></i><span>Wersja eksperymentalna, może zawierać błędy! Błędy zgłaszaj na <a class="js-mail" data-user="bartek" data-domain="cs.uni.wroc.pl">bartek (at) cs.uni.wroc.pl</a></span></p>
   <div class="brand">
     <div class="logo" aria-hidden="true">⊢</div>
     <div><h1 id="appTitle">Dedukcja naturalna</h1><p id="appSub">rachunek zdań · dowody z oknami, jak w rozdz. 2.9 skryptu</p></div>
@@ -495,6 +497,13 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+  /* adres e-mail składany tutaj, żeby nie było go wprost w HTML-u (jak na stronie Contact) */
+  document.querySelectorAll('.js-mail').forEach(function (a) {
+    a.textContent = a.getAttribute('data-user') + '@' + a.getAttribute('data-domain');
+    a.href = 'mailto:' + a.textContent;
+  });
+</script>
 <script src="js/formula.js?v=20261205b"></script>
 <script src="js/text.js?v=20261205b"></script>
 <script src="js/proof.js?v=20261205b"></script>

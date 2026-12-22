@@ -174,8 +174,10 @@ model theory and the theory of computation.\par}
   \foreach \yr in {2014,...,2029}{
     \draw[hair,line width=0.4pt] ({\yr-2014},4) -- ({\yr-2014},-58);
     \node[font=\FiraBook\scriptsize,text=muted,anchor=north] at ({\yr-2014},-59.5) {\yr};}
-  \draw[gold,line width=0.9pt,dashed] (12.76,6) -- (12.76,-58);
-  \node[font=\FiraSemi\scriptsize,text=gold,anchor=south] at (12.76,6) {today};
+  % the day of compilation, in years since 2014
+  \pgfmathsetmacro\nowx{\the\year-2014+(\the\month-1+(\the\day-1)/31)/12}
+  \draw[gold,line width=0.9pt,dashed] (\nowx,6) -- (\nowx,-58);
+  \node[font=\FiraSemi\scriptsize,text=gold,anchor=south] at (\nowx,6) {today};
   % studies
   \fill[bar=inksoft] (0.75,-2.8) rectangle (3.12,2.8);  \node[lbl] at (1.93,0) {BSc Wrocław};
   \fill[bar=inksoft] (3.70,-2.8) rectangle (4.70,2.8);  \node[lbl] at (4.20,0) {M1};
@@ -242,7 +244,7 @@ model theory and the theory of computation.\par}
 \begin{entries}
 \entry{2025}{Nomination for the GI Dissertationspreis}{Gesellschaft für Informatik}
   {Annual award of the German Informatics Society for the best PhD thesis in computer science.\\
-   Nomination declined.}
+   I declined the nomination.}
 \entry{2023}{\weblink{https://bartoszjanbednarczyk.github.io/others/JELIA2023_award_signed.pdf}{Best Student Paper Award, JELIA 2023}}{500 EUR\sep unrestricted use}
   {For \emph{Beyond ALCreg: Exploring Non-Regular Extensions of PDL with Description Logics~Features}.}
 \entry{2021}{Award for Outstanding Young Scientists}{194\,040 PLN\sep unrestricted use}
@@ -294,7 +296,7 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
   {Julien Grange}{Logical Methods in Computer Science}{}
 \pub[url=https://lmcs.episciences.org/13581, pdf=https://lmcs.episciences.org/13581/pdf]{J}{LMCS}{2024}{Exploring Non-Regular Extensions of Propositional Dynamic Logic with Description-Logics Features}
   {}{Logical Methods in Computer Science}{}
-\pub[url=https://jair.org/index.php/jair/article/view/14482, pdf=https://jair.org/index.php/jair/article/view/14482/26975]{J}{JAIR}{2023}{How to Tell Easy from Hard: Complexity of Conjunctive Query Entailment in Extensions of ALC}
+\pub[url=https://jair.org/index.php/jair/article/view/14482, pdf=https://jair.org/index.php/jair/article/view/14482/26975]{J}{JAIR}{2023}{How to Tell Easy from Hard: Complexities of Conjunctive Query Entailment in Extensions of ALC}
   {Sebastian Rudolph}{Journal of Artificial Intelligence Research}{}
 \pub[url=https://doi.org/10.1145/3569954, pdf=https://dl.acm.org/doi/pdf/10.1145/3569954]{J}{ToCL}{2023}{On Composing Finite Forests with Modal Logics}
   {Stéphane Demri, Raul Fervari, Alessio Mansutti}{ACM Transactions on Computational Logic}{}
@@ -326,11 +328,11 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
   {Daumantas Kojelis, Ian Pratt-Hartmann}{Int.\ Colloquium on Automata, Languages and Programming (ICALP 2023)}{}
 \pub[url=https://doi.org/10.1007/978-3-031-15298-6_19, pdf=https://iccl.inf.tu-dresden.de/w/images/e/e7/Wollic2022-paper-34.pdf]{C}{WoLLIC}{2022}{Presburger Büchi Tree Automata with Applications to Logics with Expressive Counting}
   {Oskar Fiuk}{Logic, Language, Information and Computation (WoLLIC 2022)}{}
-\pub[url=https://doi.org/10.4230/LIPIcs.MFCS.2022.15, pdf=https://drops.dagstuhl.de/opus/volltexte/2022/16813/pdf/LIPIcs-MFCS-2022-15.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/MFCS2022-MTofOrderedFragments.pdf]{C}{MFCS}{2022}{Towards Model Theory of Ordered Logics: Expressivity and Interpolation}
+\pub[url=https://doi.org/10.4230/LIPIcs.MFCS.2022.15, pdf=https://drops.dagstuhl.de/opus/volltexte/2022/16813/pdf/LIPIcs-MFCS-2022-15.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/MFCS2022-MTofOrderedFragments.pdf]{C}{MFCS}{2022}{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}
   {Reijo Jaakkola}{Mathematical Foundations of Computer Science (MFCS 2022)}{}
 \pub[url=https://ojs.aaai.org/index.php/AAAI/article/view/20487, pdf=https://ojs.aaai.org/index.php/AAAI/article/view/20487/20246, slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ZOIQ-long.pdf]{C}{AAAI}{2022}{Finite Entailment of Local Queries in the Z Family of Description Logics}
   {Emanuel Kieroński}{AAAI Conference on Artificial Intelligence (AAAI 2022)}{}
-\pub[url=https://ojs.aaai.org/index.php/AAAI/article/view/20488, pdf=https://ojs.aaai.org/index.php/AAAI/article/view/20488/20247, slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ALCSelf-long.pdf]{C}{AAAI}{2022}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-hard}
+\pub[url=https://ojs.aaai.org/index.php/AAAI/article/view/20488, pdf=https://ojs.aaai.org/index.php/AAAI/article/view/20488/20247, slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ALCSelf-long.pdf]{C}{AAAI}{2022}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-Hard}
   {Sebastian Rudolph}{AAAI Conference on Artificial Intelligence (AAAI 2022)}{}
 \pub[url=https://doi.org/10.4230/LIPIcs.FSTTCS.2021.36, pdf=https://iccl.inf.tu-dresden.de/w/images/1/14/Bednarczyk-FSTTCS2021.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/FSTTCS2021-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/FSTTCS2021-video.mp4]{C}{FSTTCS}{2021}{On Classical Decidable Logics Extended with Percentage Quantifiers and Arithmetics}
   {Maja Orłowska, Anna Pacanowska, Tony Tan}{Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2021)}{}
@@ -338,7 +340,7 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
   {}{European Conference on Logics in Artificial Intelligence (JELIA 2021)}{\bestpaper}
 \pub[url=https://doi.org/10.1007/978-3-030-71995-1_5, pdf=https://arxiv.org/pdf/2007.01233, slides=https://bartoszjanbednarczyk.github.io/slides/FOSSACS2021-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/FOSSACS2021-video.mp4]{C}{FoSSaCS}{2021}{``Most of'' Leads to Undecidability: Failure of Adding Frequencies to LTL}
   {Jakub Michaliszyn}{Foundations of Software Science and Computation Structures (FoSSaCS 2021)}{}
-\pub[url=https://doi.org/10.4230/LIPIcs.TIME.2020.17]{C}{TIME}{2020}{A Note on C\textsuperscript{2} Interpreted over Finite Data-Words}
+\pub[url=https://doi.org/10.4230/LIPIcs.TIME.2020.17, pdf=https://drops.dagstuhl.de/storage/00lipics/lipics-vol178-time2020/LIPIcs.TIME.2020.17/LIPIcs.TIME.2020.17.pdf]{C}{TIME}{2020}{A Note on C\textsuperscript{2} Interpreted over Finite Data-Words}
   {Piotr Witkowski}{Temporal Representation and Reasoning (TIME 2020)}{}
 \pub[url=https://www.ijcai.org/Proceedings/2020/238, pdf=https://www.ijcai.org/Proceedings/2020/0238.pdf]{C}{IJCAI}{2020}{All-Instances Oblivious Chase Termination is Undecidable for Single-Head Binary TGDs}
   {Robert Ferens, Piotr Ostropolski-Nalewaja}{Int.\ Joint Conference on Artificial Intelligence (IJCAI-PRICAI 2020)}{}
@@ -346,7 +348,7 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
   {Stéphane Demri, Alessio Mansutti}{Int.\ Joint Conference on Artificial Intelligence (IJCAI-PRICAI 2020)}{}
 \pub[url=https://doi.org/10.1145/3373718.3394787, pdf=http://www.lsv.fr/Publis/PAPERS/PDF/BDFM-lics2020.pdf, video={https://www.youtube.com/watch?v=lviuGYX6_9k}]{C}{LICS}{2020}{Modal Logics with Composition on Finite Forests: Expressivity and Complexity}
   {Stéphane Demri, Raul Fervari, Alessio Mansutti}{ACM/IEEE Symposium on Logic in Computer Science (LICS 2020)}{}
-\pub[url=https://ebooks.iospress.nl/publication/54941, pdf=https://arxiv.org/pdf/2002.06072, slides=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-video.mov]{C}{ECAI}{2020}{Satisfiability and Query Answering in Description Logics with Global and Local Cardinality Constraints}
+\pub[url=https://ebooks.iospress.nl/publication/54941, pdf=https://arxiv.org/pdf/2002.06072, slides=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-video.mp4]{C}{ECAI}{2020}{Satisfiability and Query Answering in Description Logics with Global and Local Cardinality Constraints}
   {Franz Baader, Sebastian Rudolph}{European Conference on Artificial Intelligence (ECAI 2020)}{}
 \pub[url=https://www.ijcai.org/proceedings/2019/212, pdf=https://www.ijcai.org/proceedings/2019/0212.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/IJCAI2019-slides.pdf]{C}{IJCAI}{2019}{Worst-Case Optimal Querying of Very Expressive Description Logics with Path Expressions and Succinct Counting}
   {Sebastian Rudolph}{Int.\ Joint Conference on Artificial Intelligence (IJCAI 2019)}{}
@@ -372,11 +374,11 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
   {}{Int.\ Workshop on Description Logics (DL 2024)}{}
 \pub[url=https://ceur-ws.org/Vol-3739/, pdf=https://ceur-ws.org/Vol-3739/abstract-7.pdf]{W}{DL}{2024}{On the Limits of Decision: the Adjacent Fragment of First-Order Logic (Extended Abstract)}
   {Daumantas Kojelis, Ian Pratt-Hartmann}{Int.\ Workshop on Description Logics (DL 2024)}{}
-\pub[pdf=https://iccl.inf.tu-dresden.de/w/images/6/66/Comonadic.pdf]{W}{DL}{2022}{Comonadic Semantics for Description Logics Games}
+\pub[url=https://ceur-ws.org/Vol-3263/, pdf=https://ceur-ws.org/Vol-3263/paper-5.pdf]{W}{DL}{2022}{Comonadic Semantics for Description Logics Games}
   {Mateusz Urbańczyk}{Int.\ Workshop on Description Logics (DL 2022)}{}
-\pub[url=https://arxiv.org/abs/2106.15150, pdf=https://iccl.inf.tu-dresden.de/w/images/0/08/DL2021-Alcself.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ALCSelf-slides.pdf]{W}{DL}{2021}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-hard (Extended Abstract)}
+\pub[url=https://ceur-ws.org/Vol-2954/, pdf=https://ceur-ws.org/Vol-2954/abstract-5.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ALCSelf-slides.pdf]{W}{DL}{2021}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-hard (Extended Abstract)}
   {Sebastian Rudolph}{Int.\ Workshop on Description Logics (DL 2021)}{}
-\pub[pdf=https://iccl.inf.tu-dresden.de/w/images/8/82/DL2021-Z.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ZOIQ-slides.pdf]{W}{DL}{2021}{Finite-Controllability of Conjunctive Queries in the Z Family of Description Logics (Extended Abstract)}
+\pub[url=https://ceur-ws.org/Vol-2954/, pdf=https://ceur-ws.org/Vol-2954/abstract-4.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ZOIQ-slides.pdf]{W}{DL}{2021}{Finite-Controllability of Conjunctive Queries in the Z Family of Description Logics (Extended Abstract)}
   {Emanuel Kieroński}{Int.\ Workshop on Description Logics (DL 2021)}{}
 \pub[url=https://ceur-ws.org/Vol-2373/, pdf=https://ceur-ws.org/Vol-2373/paper-4.pdf, slides=https://bartoszjanbednarczyk.github.io/slides/IJCAI2019-slides.pdf]{W}{DL}{2019}{Worst-Case Optimal Querying of Very Expressive Description Logics with Path Expressions and Succinct Counting}
   {Sebastian Rudolph}{Int.\ Workshop on Description Logics (DL 2019)}{}
@@ -411,10 +413,10 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/JELIA2023-slides.pdf]{09.2023}{JELIA 2023}{Dresden, Germany}{Beyond ALCreg: Exploring Non-Regular Extensions of PDL with Description Logics Features}
 \talk{04.09.2023}{DL 2023}{Rhodes, Greece}{Undecidability Results for Non-Regular Extensions of ALCreg with Description-Logics Features}
 \talk{03.03.2023}{AlMoTh 2023 \cvtag{workshop}}{Algorithmic Model Theory Meeting, Bochum, Germany}{Forward Guarded Fragment: A Tamed Higher-Arity Extension of Modal and Description Logics}
-\talk[slides=https://bartoszjanbednarczyk.github.io/slides/MFCS2022-MTofOrderedFragments.pdf]{08.2022}{MFCS 2022}{Vienna, Austria}{Towards Model Theory of Ordered Logics: Expressivity and Interpolation}
+\talk[slides=https://bartoszjanbednarczyk.github.io/slides/MFCS2022-MTofOrderedFragments.pdf]{08.2022}{MFCS 2022}{Vienna, Austria}{Towards a Model Theory of Ordered Logics: Expressivity and Interpolation}
 \talk{31.07.2022}{DecFOML 2022 \cvtag{workshop}}{LICS workshop at FLoC, Haifa, Israel}{Forward Guarded Fragment: A Tamed Higher-Arity Extension of ALC}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ZOIQ-long.pdf]{02.2022}{AAAI 2022}{online}{Finite Entailment of Local Queries in the Z Family of Description Logics}
-\talk[slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ALCSelf-long.pdf]{02.2022}{AAAI 2022}{online}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-hard}
+\talk[slides=https://bartoszjanbednarczyk.github.io/slides/AAAI2022-ALCSelf-long.pdf]{02.2022}{AAAI 2022}{online}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-Hard}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ALCSelf-slides.pdf]{09.2021}{DL 2021}{online}{The Price of Selfishness: Conjunctive Query Entailment for ALCSelf is 2ExpTime-hard}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/DL2021-ZOIQ-slides.pdf]{09.2021}{DL 2021}{online}{Finite-Controllability of Conjunctive Queries in the Z Family of Description Logics}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/QuantLA2021-slides.pdf]{22.06.2021}{QuantLA Seminar \cvtag{seminar}}{TU Dresden \& Leipzig University}{A Tamed Higher-Arity Extension of ALC: Forward Guarded Fragment}
@@ -422,7 +424,7 @@ Titles link to the publisher's page;\quad {\color{accent}\faFilePdf[regular]}~PD
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/FOSSACS2021-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/FOSSACS2021-video.mp4]{03.2021}{FoSSaCS 2021}{ETAPS, online}{``Most of'' Leads to Undecidability: Failure of Adding Frequencies to LTL}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/IJCAI20-DL-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/IJCAI20-DL-video.mp4]{13.01.2021}{IJCAI-PRICAI 2020}{online}{A Framework for Reasoning about Dynamic Axioms in Description Logics}
 \talk{24.09.2020}{TIME 2020}{online}{A Note on C\textsuperscript{2} Interpreted over Finite Data-Words}
-\talk[slides=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-video.mov]{02.09.2020}{ECAI 2020}{online}{Satisfiability and Query Answering in Description Logics with Global and Local Cardinality Constraints}
+\talk[slides=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-slides.pdf, video=https://bartoszjanbednarczyk.github.io/slides/ECAI2020-video.mp4]{02.09.2020}{ECAI 2020}{online}{Satisfiability and Query Answering in Description Logics with Global and Local Cardinality Constraints}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/IJCAI2019-slides.pdf]{15.08.2019}{IJCAI 2019}{Macao, China}{Worst-Case Optimal Querying of Very Expressive Description Logics with Path Expressions and Succinct Counting}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/LICS2019-slides.pdf]{26.06.2019}{LICS 2019}{Vancouver, Canada}{Why Propositional Quantification Makes Modal Logics on Trees Robustly Hard?}
 \talk[slides=https://bartoszjanbednarczyk.github.io/slides/DL2019-ALCSCC-slides.pdf]{20.06.2019}{DL 2019}{Oslo, Norway}{Satisfiability Checking and Conjunctive Query Answering in Description Logics with Global and Local Cardinality Constraints}
@@ -482,7 +484,7 @@ how to do research, and often write joint papers with them. Their theses led to 
    \item \semi{Lectures:} Logic~2: Introduction to Classical and Finite Model Theory (2025, 2026/27);
          Introduction to Finite and Classical Model Theory (2022/23);
          Finite Models, with P.~Ostropolski-Nalewaja (2020/21)
-   \item \semi{Supplementary lecture:} Logic for Computer Scientists (2020/21, 2021/22, 2024/25, 2026/27)
+   \item \semi{Supplementary lecture:} Logic for Computer Scientists (2020/21, 2021/22, 2024/25--2026/27)
    \item \semi{Seminars:} Finite and Algorithmic Model Theory (2020/21); Logic and Databases (2018/19, 2019/20)
    \item \semi{Exercises:} Logic for Computer Scientists (2018--2025); Discrete Mathematics (2024/25); Databases
    \end{itemize}}

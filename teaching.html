@@ -25,13 +25,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=20261213b">
-    <link id="theme-style" rel="stylesheet" href="css/styles/default.css">
-    <link rel="stylesheet" href="css/teaching.css?v=20261213">
+    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
+    <link rel="stylesheet" href="css/teaching.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261213b"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
     <!--/Javascript files-->
 
 </head>
@@ -150,7 +150,7 @@
         </div>
     </div>
 
-    <div id="main">
+    <main id="main">
         <div id="teaching" class="page home tm" data-pos="home" lang="pl">
             <header class="tm-hero">
                 <div class="tm-wrap">
@@ -305,6 +305,7 @@
                                 <a class="tm-card" href="Teaching/seminarium_badawcze_19_20.pdf">
                                     <span class="tm-tag sem">seminarium</span>
                                     <h3>Seminarium badawcze</h3>
+                                    <p class="tm-note">Razem z Piotrem Ostropolskim-Nalewają</p>
                                     <span class="tm-card-foot"><span><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Wyniki ankiety</span><i class="fa fa-arrow-right" aria-hidden="true"></i></span>
                                 </a>
                                 <a class="tm-card" href="Teaching/logika_cw_19_20.pdf">
@@ -359,7 +360,7 @@
                             <h3>Opinie uczniów i&nbsp;studentów</h3>
                             <a href="https://www.e-korepetycje.net/wiedzmac" target="_blank" rel="noopener">źródło: e-korepetycje.net <i class="fa fa-external-link" aria-hidden="true"></i></a>
                         </div>
-                        <div class="tm-reviews-viewport" aria-live="polite">
+                        <div class="tm-reviews-viewport">
                             <figure class="tm-review" data-i="0" aria-roledescription="opinia" aria-label="Opinia 1 z 48">
                                 <blockquote><p>Bardzo polecam Pana Bartosza, dzięki zajęciom syn zaliczył teorię języków formalnych z bardzo dobrym wynikiem oraz algebrę liniową z geometrią analityczną. Świetny korepetytor, z bardzo dobrym podejściem do studenta. Jeśli ktoś szuka pomocy to trafił pod właściwy adres.</p></blockquote>
                                 <figcaption><strong>Bogusia</strong><span>16 września 2023</span></figcaption>
@@ -569,6 +570,7 @@
                         var root = document.getElementById('opinie');
                         if (!root) return;
                         var slides = Array.prototype.slice.call(root.querySelectorAll('.tm-review'));
+                        var view = root.querySelector('.tm-reviews-viewport');
                         var count = root.querySelector('.tm-rev-count b'), bar = root.querySelector('.tm-rev-progress span');
                         var n = slides.length, i = 0, timer = null, paused = false;
                         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -581,8 +583,10 @@
                         }
                         function next() { show(i + 1); }
                         function prev() { show(i - 1); }
-                        function play() { stop(); if (!reduce && !paused) timer = setInterval(next, 8000); }
-                        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+                        // czytnik ekranu ogłasza opinię, gdy ktoś ją wybierze, ale nie przy samoczynnym przewijaniu
+                        function live(on) { view.setAttribute('aria-live', on ? 'polite' : 'off'); }
+                        function play() { stop(); if (!reduce && !paused) { live(false); timer = setInterval(next, 8000); } }
+                        function stop() { if (timer) { clearInterval(timer); timer = null; } live(true); }
                         root.querySelector('.tm-rev-next').addEventListener('click', function () { next(); play(); });
                         root.querySelector('.tm-rev-prev').addEventListener('click', function () { prev(); play(); });
                         root.addEventListener('mouseenter', function () { paused = true; stop(); });
@@ -618,47 +622,47 @@
                         <p>Kliknij, aby powiększyć &middot; strzałki przełączają</p>
                     </div>
                     <div class="tm-memes">
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem0.png" aria-label="Powiększ mem nr 0"><img src="Teaching/memy/Mem0.png" alt="Mem studencki nr 0" width="583" height="958" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem1.png" aria-label="Powiększ mem nr 1"><img src="Teaching/memy/Mem1.png" alt="Mem studencki nr 1" width="500" height="500" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem2.png" aria-label="Powiększ mem nr 2"><img src="Teaching/memy/Mem2.png" alt="Mem studencki nr 2" width="520" height="540" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem3.png" aria-label="Powiększ mem nr 3"><img src="Teaching/memy/Mem3.png" alt="Mem studencki nr 3" width="505" height="595" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem4.png" aria-label="Powiększ mem nr 4"><img src="Teaching/memy/Mem4.png" alt="Mem studencki nr 4" width="960" height="959" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem5.png" aria-label="Powiększ mem nr 5"><img src="Teaching/memy/Mem5.png" alt="Mem studencki nr 5" width="687" height="363" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem6.png" aria-label="Powiększ mem nr 6"><img src="Teaching/memy/Mem6.png" alt="Mem studencki nr 6" width="1080" height="1436" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem7.jpg" aria-label="Powiększ mem nr 7"><img src="Teaching/memy/Mem7.jpg" alt="Mem studencki nr 7" width="710" height="599" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem8.png" aria-label="Powiększ mem nr 8"><img src="Teaching/memy/Mem8.png" alt="Mem studencki nr 8" width="460" height="574" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem9.jpg" aria-label="Powiększ mem nr 9"><img src="Teaching/memy/Mem9.jpg" alt="Mem studencki nr 9" width="640" height="640" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem10.jpg" aria-label="Powiększ mem nr 10"><img src="Teaching/memy/mem10.jpg" alt="Mem studencki nr 10" width="840" height="560" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem11.png" aria-label="Powiększ mem nr 11"><img src="Teaching/memy/mem11.png" alt="Mem studencki nr 11" width="1620" height="1080" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem12.png" aria-label="Powiększ mem nr 12"><img src="Teaching/memy/mem12.png" alt="Mem studencki nr 12" width="678" height="671" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem13.jpg" aria-label="Powiększ mem nr 13"><img src="Teaching/memy/mem13.jpg" alt="Mem studencki nr 13" width="903" height="872" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem14.jpg" aria-label="Powiększ mem nr 14"><img src="Teaching/memy/mem14.jpg" alt="Mem studencki nr 14" width="570" height="752" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem15.jpg" aria-label="Powiększ mem nr 15"><img src="Teaching/memy/mem15.jpg" alt="Mem studencki nr 15" width="1000" height="812" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem16.png" aria-label="Powiększ mem nr 16"><img src="Teaching/memy/mem16.png" alt="Mem studencki nr 16" width="1536" height="960" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem17.jpg" aria-label="Powiększ mem nr 17"><img src="Teaching/memy/mem17.jpg" alt="Mem studencki nr 17" width="700" height="628" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem18.jpeg" aria-label="Powiększ mem nr 18"><img src="Teaching/memy/mem18.jpeg" alt="Mem studencki nr 18" width="1858" height="556" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem19.jpeg" aria-label="Powiększ mem nr 19"><img src="Teaching/memy/mem19.jpeg" alt="Mem studencki nr 19" width="735" height="750" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem20.png" aria-label="Powiększ mem nr 20"><img src="Teaching/memy/mem20.png" alt="Mem studencki nr 20" width="1014" height="1558" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem21.png" aria-label="Powiększ mem nr 21"><img src="Teaching/memy/mem21.png" alt="Mem studencki nr 21" width="247" height="96" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem22.png" aria-label="Powiększ mem nr 22"><img src="Teaching/memy/mem22.png" alt="Mem studencki nr 22" width="435" height="665" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem23.png" aria-label="Powiększ mem nr 23"><img src="Teaching/memy/mem23.png" alt="Mem studencki nr 23" width="804" height="650" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem24.png" aria-label="Powiększ mem nr 24"><img src="Teaching/memy/mem24.png" alt="Mem studencki nr 24" width="1139" height="634" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem25.jpg" aria-label="Powiększ mem nr 25"><img src="Teaching/memy/mem25.jpg" alt="Mem studencki nr 25" width="960" height="760" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem26.png" aria-label="Powiększ mem nr 26"><img src="Teaching/memy/mem26.png" alt="Mem studencki nr 26" width="595" height="418" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem27.jpg" aria-label="Powiększ mem nr 27"><img src="Teaching/memy/mem27.jpg" alt="Mem studencki nr 27" width="1270" height="810" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem28.jpg" aria-label="Powiększ mem nr 28"><img src="Teaching/memy/mem28.jpg" alt="Mem studencki nr 28" width="1170" height="766" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem29.jpg" aria-label="Powiększ mem nr 29"><img src="Teaching/memy/mem29.jpg" alt="Mem studencki nr 29" width="1078" height="1334" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem30.jpg" aria-label="Powiększ mem nr 30"><img src="Teaching/memy/mem30.jpg" alt="Mem studencki nr 30" width="1436" height="1418" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem31.png" aria-label="Powiększ mem nr 31"><img src="Teaching/memy/mem31.png" alt="Mem studencki nr 31" width="600" height="563" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem32.png" aria-label="Powiększ mem nr 32"><img src="Teaching/memy/mem32.png" alt="Mem studencki nr 32" width="2025" height="1517" loading="lazy" decoding="async"></button>
-                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem33.png" aria-label="Powiększ mem nr 33"><img src="Teaching/memy/mem33.png" alt="Mem studencki nr 33" width="593" height="388" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem0.png" aria-label="Powiększ mem nr 0"><img src="Teaching/memy/min/Mem0.webp" alt="Mem studencki nr 0" width="583" height="958" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem1.png" aria-label="Powiększ mem nr 1"><img src="Teaching/memy/min/Mem1.webp" alt="Mem studencki nr 1" width="500" height="500" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem2.png" aria-label="Powiększ mem nr 2"><img src="Teaching/memy/min/Mem2.webp" alt="Mem studencki nr 2" width="520" height="540" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem3.png" aria-label="Powiększ mem nr 3"><img src="Teaching/memy/min/Mem3.webp" alt="Mem studencki nr 3" width="505" height="595" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem4.png" aria-label="Powiększ mem nr 4"><img src="Teaching/memy/min/Mem4.webp" alt="Mem studencki nr 4" width="960" height="959" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem5.png" aria-label="Powiększ mem nr 5"><img src="Teaching/memy/min/Mem5.webp" alt="Mem studencki nr 5" width="687" height="363" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem6.png" aria-label="Powiększ mem nr 6"><img src="Teaching/memy/min/Mem6.webp" alt="Mem studencki nr 6" width="1080" height="1436" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem7.jpg" aria-label="Powiększ mem nr 7"><img src="Teaching/memy/min/Mem7.webp" alt="Mem studencki nr 7" width="710" height="599" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem8.png" aria-label="Powiększ mem nr 8"><img src="Teaching/memy/min/Mem8.webp" alt="Mem studencki nr 8" width="460" height="574" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/Mem9.jpg" aria-label="Powiększ mem nr 9"><img src="Teaching/memy/min/Mem9.webp" alt="Mem studencki nr 9" width="640" height="640" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem10.jpg" aria-label="Powiększ mem nr 10"><img src="Teaching/memy/min/mem10.webp" alt="Mem studencki nr 10" width="840" height="560" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem11.png" aria-label="Powiększ mem nr 11"><img src="Teaching/memy/min/mem11.webp" alt="Mem studencki nr 11" width="1620" height="1080" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem12.png" aria-label="Powiększ mem nr 12"><img src="Teaching/memy/min/mem12.webp" alt="Mem studencki nr 12" width="678" height="671" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem13.jpg" aria-label="Powiększ mem nr 13"><img src="Teaching/memy/min/mem13.webp" alt="Mem studencki nr 13" width="903" height="872" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem14.jpg" aria-label="Powiększ mem nr 14"><img src="Teaching/memy/min/mem14.webp" alt="Mem studencki nr 14" width="570" height="752" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem15.jpg" aria-label="Powiększ mem nr 15"><img src="Teaching/memy/min/mem15.webp" alt="Mem studencki nr 15" width="1000" height="812" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem16.png" aria-label="Powiększ mem nr 16"><img src="Teaching/memy/min/mem16.webp" alt="Mem studencki nr 16" width="1536" height="960" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem17.jpg" aria-label="Powiększ mem nr 17"><img src="Teaching/memy/min/mem17.webp" alt="Mem studencki nr 17" width="700" height="628" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem18.jpeg" aria-label="Powiększ mem nr 18"><img src="Teaching/memy/min/mem18.webp" alt="Mem studencki nr 18" width="1858" height="556" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem19.jpeg" aria-label="Powiększ mem nr 19"><img src="Teaching/memy/min/mem19.webp" alt="Mem studencki nr 19" width="735" height="750" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem20.png" aria-label="Powiększ mem nr 20"><img src="Teaching/memy/min/mem20.webp" alt="Mem studencki nr 20" width="1014" height="1558" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem21.png" aria-label="Powiększ mem nr 21"><img src="Teaching/memy/min/mem21.webp" alt="Mem studencki nr 21" width="247" height="96" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem22.png" aria-label="Powiększ mem nr 22"><img src="Teaching/memy/min/mem22.webp" alt="Mem studencki nr 22" width="435" height="665" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem23.png" aria-label="Powiększ mem nr 23"><img src="Teaching/memy/min/mem23.webp" alt="Mem studencki nr 23" width="804" height="650" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem24.png" aria-label="Powiększ mem nr 24"><img src="Teaching/memy/min/mem24.webp" alt="Mem studencki nr 24" width="1139" height="634" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem25.jpg" aria-label="Powiększ mem nr 25"><img src="Teaching/memy/min/mem25.webp" alt="Mem studencki nr 25" width="960" height="760" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem26.png" aria-label="Powiększ mem nr 26"><img src="Teaching/memy/min/mem26.webp" alt="Mem studencki nr 26" width="595" height="418" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem27.jpg" aria-label="Powiększ mem nr 27"><img src="Teaching/memy/min/mem27.webp" alt="Mem studencki nr 27" width="1270" height="810" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem28.jpg" aria-label="Powiększ mem nr 28"><img src="Teaching/memy/min/mem28.webp" alt="Mem studencki nr 28" width="1170" height="766" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem29.jpg" aria-label="Powiększ mem nr 29"><img src="Teaching/memy/min/mem29.webp" alt="Mem studencki nr 29" width="1078" height="1334" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem30.jpg" aria-label="Powiększ mem nr 30"><img src="Teaching/memy/min/mem30.webp" alt="Mem studencki nr 30" width="1436" height="1418" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem31.png" aria-label="Powiększ mem nr 31"><img src="Teaching/memy/min/mem31.webp" alt="Mem studencki nr 31" width="600" height="563" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem32.png" aria-label="Powiększ mem nr 32"><img src="Teaching/memy/min/mem32.webp" alt="Mem studencki nr 32" width="2025" height="1517" loading="lazy" decoding="async"></button>
+                        <button type="button" class="tm-meme" data-full="Teaching/memy/mem33.png" aria-label="Powiększ mem nr 33"><img src="Teaching/memy/min/mem33.webp" alt="Mem studencki nr 33" width="593" height="388" loading="lazy" decoding="async"></button>
                     </div>
                 </div>
             </section>
 
             <dialog class="tm-lightbox" id="tm-lightbox" aria-label="Podgląd mema">
                 <figure>
-                    <img src="" alt="">
+                    <img alt="">
                     <figcaption></figcaption>
                 </figure>
                 <button type="button" class="tm-lb-btn tm-lb-close" aria-label="Zamknij"><i class="fa fa-times" aria-hidden="true"></i></button>
@@ -666,7 +670,7 @@
                 <button type="button" class="tm-lb-btn tm-lb-next" aria-label="Następny"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
             </dialog>
         </div>
-    </div>
+    </main>
 </div>
 <script>
 (function () {

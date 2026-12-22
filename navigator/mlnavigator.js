@@ -109,12 +109,17 @@ function reset() {
     forAll("input[type=radio]", function (el) { el.checked = false; });
 }
 
+// tick everything that follows from the ticked conditions, until nothing new follows
 function imply() {
-    var frames = getFrames().toString();
-    for(var index in implies) {
-        if(frames.match(index)) {
-            implies[index].forEach(function (value) {
+    for (let changed = true; changed;) {
+        const on = getFrames();
+        changed = false;
+        for (const key in implies) {
+            if (!key.split(',').every(function (f) { return on.includes(f); })) continue;
+            implies[key].forEach(function (value) {
+                if (on.includes(value)) return;
                 forAll('input[type=checkbox][value="' + value + '"]', function (el) { el.checked = true; });
+                changed = true;
             });
         }
     }

@@ -3,8 +3,6 @@ var implies = {
     "B,5": ["4"],
     "4,B": ["5"],
     "5,T": ["4","B"],
-    "5,T": ["4","B"],
-    "5,T": ["B"],
     "B,4,5,D":["B","4","5","D","T"]
 };
 
@@ -80,11 +78,11 @@ var names = {
         'ext5': 'GrIK5'
     },
     "D,5": {
-        'ext1': 'KD5',
-        'ext2': 'GrKD5',
-        'ext3': 'IKD5',
-        'ext4': 'IGrKD5',
-        'ext5': 'GrIKD5'
+        'ext1': 'D5',
+        'ext2': 'GrD5',
+        'ext3': 'ID5',
+        'ext4': 'IGrD5',
+        'ext5': 'GrID5'
     },
     "4,5": {
         'ext1': 'K45',
@@ -116,92 +114,6 @@ var names = {
     }
 };
 
-var displayNames = {
-    "K": "K",
-    "GrK": "GrK",
-    "IK": "IK",
-    "IGrK": "IGrK",
-    "GrIK": "GrIK",
-
-    "D": "D",
-    "GrD": "GrD",
-    "ID": "ID",
-    "IGrD": "IGrD",
-    "GrID": "GrID",
-
-    "T": "T",
-    "GrT": "GrT",
-    "IT": "IT",
-    "IGrT": "IGrT",
-    "GrIT": "GrIT",
-
-    "KB": "KB",
-    "GrKB": "GrKB",
-    "IKB": "IKB",
-    "IGrKB": "IGrKB",
-    "GrIKB": "GrIKB",
-
-    "DB": "DB",
-    "GrDB": "GrDB",
-    "IDB": "IDB",
-    "IGrDB": "IGrDB",
-    "GrIDB": "GrIDB",
-
-    "TB": "TB",
-    "GrTB": "GrTB",
-    "ITB": "ITB",
-    "IGrTB": "IGrTB",
-    "GrITB": "GrITB",
-
-    "K4": "K4",
-    "GrK4": "GrK4",
-    "IK4": "IK4",
-    "IGrK4": "IGrK4",
-    "GrIK4": "GrIK4",
-
-    "D4": "D4",
-    "GrD4": "GrD4",
-    "ID4": "ID4",
-    "IGrD4": "IGrD4",
-    "GrID4": "GrID4",
-
-    "S4": "S4",
-    "GrS4": "GrS4",
-    "IS4": "IS4",
-    "IGrS4": "IGrS4",
-    "GrIS4": "GrIS4",
-
-    "D5": "D5",
-    "GrD5": "GrD5",
-    "ID5": "ID5",
-    "IGrD5": "IGrD5",
-    "GrID5": "GrID5",
-
-    "K5": "K5",
-    "GrK5": "GrK5",
-    "IK5": "IK5",
-    "IGrK5": "IGrK5",
-    "GrIK5": "GrIK5",
-
-    "K45": "K45",
-    "GrK45": "GrK45",
-    "IK45": "IK45",
-    "IGrK45": "IGrK45",
-    "GrIK45": "GrIK45",
-
-    "D45": "D45",
-    "GrD45": "GrD45",
-    "ID45": "ID45",
-    "IGrD45": "IGrD45",
-    "GrID45": "GrID45",
-
-    "KB45": "KB45",
-    "GrKB45": "GrKB45",
-    "IKB45": "IKB45",
-    "IGrKB45": "IGrKB45",
-    "GrIKB45": "GrIKB45"
-};
-
 var results = {
 
     // Modal logic K
@@ -209,7 +121,7 @@ var results = {
 
     "K": {
         "local-complex": "PSpace",
-        "local-comment": "A classical results by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for variable-free fragment <a href='#ChagrovR02'>[ChagrovR02]</a>. The upper bound holds even for Arithmetic Modal Logics <a href='#SchroderP08'>[SchroderP08]</a>.",
+        "local-comment": "A classical result by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for the variable-free fragment <a href='#ChagrovR02'>[ChagrovR02]</a>. The upper bound holds even for Arithmetic Modal Logics <a href='#SchroderP08'>[SchroderP08]</a>.",
         "global-complex": "ExpTime",
         "global-comment": "Hardness comes from PDL by a careful analysis by Schild <a href='#Schild91'>[Schild91]</a>. The upper bound holds even for Arithmetic Modal Logics <a href='#KupkePS15'>[KupkePS15]</a>."
     },
@@ -235,7 +147,7 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from K, PSpace upper bound with a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from K, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from K, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
 
     // Modal logic D
@@ -268,7 +180,7 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from D, PSpace upper bound <a href='#BednarczykKW21'>[BednarczykKW21]</a> with a slight modification of a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from D, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from D, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
 
     // Modal logic T
@@ -301,7 +213,7 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from T, PSpace upper bound <a href='#BednarczykKW21'>[BednarczykKW21]</a> with a slight modification of a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from T, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from T, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
 
     // Modal logic KB
@@ -316,25 +228,25 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from KB, PSpace upper bound <a href='#KazakovP09'>[KazakovP09]</a> with a slight modification of a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from KB, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from KB, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "IKB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, IKB = KB",
+        "local-comment": "Due to symmetry, IKB = KB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, IKB = KB"
+        "global-comment": "Due to symmetry, IKB = KB"
     },
     "IGrKB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, IGrKB = GrKB",
+        "local-comment": "Due to symmetry, IGrKB = GrKB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, IGrKB = GrKB"
+        "global-comment": "Due to symmetry, IGrKB = GrKB"
     },
     "GrIKB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, GrIKB = GrKB",
+        "local-comment": "Due to symmetry, GrIKB = GrKB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, GrIKB = GrKB"
+        "global-comment": "Due to symmetry, GrIKB = GrKB"
     },
 
     // Modal logic DB
@@ -349,25 +261,25 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from DB, PSpace upper bound <a href='#KazakovP09'>[KazakovP09]</a> with a slight modification of a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from DB, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from DB, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "IDB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, IDB = DB",
+        "local-comment": "Due to symmetry, IDB = DB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, IDB = DB"
+        "global-comment": "Due to symmetry, IDB = DB"
     },
     "IGrDB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, IGrDB = GrDB",
+        "local-comment": "Due to symmetry, IGrDB = GrDB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, IGrDB = GrDB"
+        "global-comment": "Due to symmetry, IGrDB = GrDB"
     },
     "GrIDB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, GrIDB = GrDB",
+        "local-comment": "Due to symmetry, GrIDB = GrDB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, GrIDB = GrDB"
+        "global-comment": "Due to symmetry, GrIDB = GrDB"
     },
 
 
@@ -383,25 +295,25 @@ var results = {
         "local-complex": "PSpace",
         "local-comment": "Hardness comes from TB, PSpace upper bound <a href='#KazakovP09'>[KazakovP09]</a> with a slight modification of a tableaux algorithm by Tobies <a href='#Tobies2001'>[Tobies2001]</a>.",
         "global-complex": "ExpTime",
-        "global-comment": "Hardness comes from TB, the upper via a standard standard translation to GC2 <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
+        "global-comment": "Hardness comes from TB, the upper bound via a standard translation to GC<sup>2</sup> <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "ITB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, ITB = TB",
+        "local-comment": "Due to symmetry, ITB = TB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, ITB = TB"
+        "global-comment": "Due to symmetry, ITB = TB"
     },
     "IGrTB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, IGrTB = GrTB",
+        "local-comment": "Due to symmetry, IGrTB = GrTB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, IGrTB = GrTB"
+        "global-comment": "Due to symmetry, IGrTB = GrTB"
     },
     "GrITB": {
         "local-complex": "PSpace",
-        "local-comment": "Due to symmetricity, GrITB = GrTB",
+        "local-comment": "Due to symmetry, GrITB = GrTB",
         "global-complex": "ExpTime",
-        "global-comment": "Due to symmetricity, GrITB = GrTB"
+        "global-comment": "Due to symmetry, GrITB = GrTB"
     },
 
     // Modal logic S5
@@ -414,27 +326,27 @@ var results = {
     },
     "GrS5": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from S5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C1",
+        "local-comment": "Hardness comes from S5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
         "global-comment": "Hardness comes from S5, upper bound in <a href='#Zolin17'>[Zolin17]</a>"
     },
     "IS5": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, IS5 = S5",
+        "local-comment": "Due to symmetry, IS5 = S5",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, IS5 = S5"
+        "global-comment": "Due to symmetry, IS5 = S5"
     },
     "IGrS5": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, IGrS5 = GrS5",
+        "local-comment": "Due to symmetry, IGrS5 = GrS5",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, IGrS5 = GrS5"
+        "global-comment": "Due to symmetry, IGrS5 = GrS5"
     },
     "GrIS5": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, GrIS5 = GrS5",
+        "local-comment": "Due to symmetry, GrIS5 = GrS5",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, GrIS5 = GrS5"
+        "global-comment": "Due to symmetry, GrIS5 = GrS5"
     },
 
     // Modal logic KB45
@@ -447,27 +359,27 @@ var results = {
     },
     "GrKB45": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from KB45, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C1",
+        "local-comment": "Hardness comes from KB45, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
         "global-comment": "Hardness comes from KB45, a slight modification of a local satisfiability algorithm from <a href='#KazakovP09'>[KazakovP09]</a>"
     },
     "IKB45": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, IKB45 = KB45",
+        "local-comment": "Due to symmetry, IKB45 = KB45",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, IKB45 = KB45"
+        "global-comment": "Due to symmetry, IKB45 = KB45"
     },
     "IGrKB45": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, IGrKB45 = GrKB45",
+        "local-comment": "Due to symmetry, IGrKB45 = GrKB45",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, IGrKB45 = GrKB45"
+        "global-comment": "Due to symmetry, IGrKB45 = GrKB45"
     },
     "GrIKB45": {
         "local-complex": "NP",
-        "local-comment": "Due to symmetricity, GrIKB45 = GrKB45",
+        "local-comment": "Due to symmetry, GrIKB45 = GrKB45",
         "global-complex": "NP",
-        "global-comment": "Due to symmetricity, GrIKB45 = GrKB45"
+        "global-comment": "Due to symmetry, GrIKB45 = GrKB45"
     },
 
     // Modal logic D45
@@ -498,7 +410,7 @@ var results = {
     },
     "GrID45": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from KB45, the upper bound in <a href='#BednarczykKW21'>[BednarczykKW21]</a> via translation to C1",
+        "local-comment": "Hardness comes from D45, the upper bound in <a href='#BednarczykKW21'>[BednarczykKW21]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
@@ -531,7 +443,7 @@ var results = {
     },
     "GrIK45": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from K45, the upper bound in <a href='#BednarczykKW21'>[BednarczykKW21]</a> via translation to C1",
+        "local-comment": "Hardness comes from K45, the upper bound in <a href='#BednarczykKW21'>[BednarczykKW21]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
@@ -546,25 +458,25 @@ var results = {
     },
     "GrK5": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from K5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C1",
+        "local-comment": "Hardness comes from K5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
-        "global-comment": "Hardness comes from K5, a slight modification of the translation to C1 from <a href='#KazakovP09'>[KazakovP09]</a>"
+        "global-comment": "Hardness comes from K5, a slight modification of the translation to C<sup>1</sup> from <a href='#KazakovP09'>[KazakovP09]</a>"
     },
     "IK5": {
         "local-complex": "ExpTime",
-        "local-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF2",
+        "local-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF<sup>2</sup>",
         "global-complex": "ExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "IGrK5": {
         "local-complex": "NExpTime",
-        "local-comment": "Hardness comes from  <a href='#BednarczykKW21'>[BednarczykKW21]</a> via NExpTime-torus tilings, the upper bound holds for GrIK5",
+        "local-comment": "Hardness comes from <a href='#BednarczykKW21'>[BednarczykKW21]</a> via NExpTime-torus tilings, the upper bound holds for GrIK5",
         "global-complex": "NExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "GrIK5": {
         "local-complex": "NExpTime",
-        "local-comment": "Hardness comes from IGrK5, the upper bound via translation to C2 in <a href='#BednarczykKW21'>[BednarczykKW21]</a>",
+        "local-comment": "Hardness comes from IGrK5, the upper bound via translation to C<sup>2</sup> in <a href='#BednarczykKW21'>[BednarczykKW21]</a>",
         "global-complex": "NExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
@@ -579,25 +491,25 @@ var results = {
     },
     "GrD5": {
         "local-complex": "NP",
-        "local-comment": "Hardness comes from D5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C1",
+        "local-comment": "Hardness comes from D5, upper bound in <a href='#KazakovP09'>[KazakovP09]</a> via translation to C<sup>1</sup>",
         "global-complex": "NP",
-        "global-comment": "Hardness comes from D5, a slight modification of the translation to C1 from <a href='#KazakovP09'>[KazakovP09]</a>"
+        "global-comment": "Hardness comes from D5, a slight modification of the translation to C<sup>1</sup> from <a href='#KazakovP09'>[KazakovP09]</a>"
     },
     "ID5": {
         "local-complex": "ExpTime",
-        "local-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF2",
+        "local-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF<sup>2</sup>",
         "global-complex": "ExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "IGrD5": {
         "local-complex": "NExpTime",
-        "local-comment": "Hardness comes from  <a href='#BednarczykKW21'>[BednarczykKW21]</a> via NExpTime-torus tilings, the upper bound holds for GrID5",
+        "local-comment": "Hardness comes from <a href='#BednarczykKW21'>[BednarczykKW21]</a> via NExpTime-torus tilings, the upper bound holds for GrID5",
         "global-complex": "NExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
     "GrID5": {
         "local-complex": "NExpTime",
-        "local-comment": "Hardness comes from IGrD5, the upper bound via translation to C2 in <a href='#BednarczykKW21'>[BednarczykKW21]</a>",
+        "local-comment": "Hardness comes from IGrD5, the upper bound via translation to C<sup>2</sup> in <a href='#BednarczykKW21'>[BednarczykKW21]</a>",
         "global-complex": "NExpTime",
         "global-comment": "local sat = global sat <a href='#BednarczykKW21'>[BednarczykKW21]</a>"
     },
@@ -606,7 +518,7 @@ var results = {
 
     "K4": {
         "local-complex": "PSpace",
-        "local-comment": "A classical results by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for variable-free fragment <a href='#ChagrovR02'>[ChagrovR02]</a>.",
+        "local-comment": "A classical result by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for the variable-free fragment <a href='#ChagrovR02'>[ChagrovR02]</a>.",
         "global-complex": "NP",
         "global-comment": "Hardness comes from SAT <a href='#Cook71'>[Cook71]</a>, the upper bound holds for GrK4"
     },
@@ -618,9 +530,9 @@ var results = {
     },
     "IK4": {
         "local-complex": "PSpace",
-        "local-comment": "Hardness comes from K4, the upper bound in  <a href='#Spaan1993'>[Spaan1993]</a> ",
+        "local-comment": "Hardness comes from K4, the upper bound in <a href='#Spaan1993'>[Spaan1993]</a>",
         "global-complex": "ExpTime",
-        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF2"
+        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF<sup>2</sup>"
     },
     "IGrK4": {
         "local-complex": "2ExpTime",
@@ -639,7 +551,7 @@ var results = {
 
     "D4": {
         "local-complex": "PSpace",
-        "local-comment": "A classical results by Ladner <a href='#Ladner77'>[Ladner77]</a>",
+        "local-comment": "A classical result by Ladner <a href='#Ladner77'>[Ladner77]</a>",
         "global-complex": "NP",
         "global-comment": "Hardness comes from SAT <a href='#Cook71'>[Cook71]</a>, the upper bound holds for GrD4"
     },
@@ -651,9 +563,9 @@ var results = {
     },
     "ID4": {
         "local-complex": "PSpace",
-        "local-comment": "Hardness comes from D4, an easy adaptation of techniques for IK4 and IS4 from  <a href='#Spaan1993'>[Spaan1993]</a> ",
+        "local-comment": "Hardness comes from D4, an easy adaptation of techniques for IK4 and IS4 from <a href='#Spaan1993'>[Spaan1993]</a>",
         "global-complex": "ExpTime",
-        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF2"
+        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF<sup>2</sup>"
     },
     "IGrD4": {
         "local-complex": "2ExpTime",
@@ -672,7 +584,7 @@ var results = {
 
     "S4": {
         "local-complex": "PSpace",
-        "local-comment": "A classical results by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for single-variable fragment <a href='#ChagrovR02'>[ChagrovR02]</a>.",
+        "local-comment": "A classical result by Ladner <a href='#Ladner77'>[Ladner77]</a>, the lower bound holds even for the single-variable fragment <a href='#ChagrovR02'>[ChagrovR02]</a>.",
         "global-complex": "NP",
         "global-comment": "Hardness comes from SAT <a href='#Cook71'>[Cook71]</a>, the upper bound holds for GrS4"
     },
@@ -684,9 +596,9 @@ var results = {
     },
     "IS4": {
         "local-complex": "PSpace",
-        "local-comment": "Hardness comes from S4, the upper bound in  <a href='#Spaan1993'>[Spaan1993]</a> ",
+        "local-comment": "Hardness comes from S4, the upper bound in <a href='#Spaan1993'>[Spaan1993]</a>",
         "global-complex": "ExpTime",
-        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF2"
+        "global-comment": "lower bound: reduction from alternating Turing machines in <a href='#BednarczykKW21'>[BednarczykKW21]</a>, upper bound: <a href='#DemriN05'>[DemriN05]</a> via translation to GF<sup>2</sup>"
     },
     "IGrS4": {
         "local-complex": "2ExpTime",

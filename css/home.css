@@ -37,6 +37,7 @@
 .hm-news li:first-child { border-top: 0; padding-top: 4px; }
 .hm-news time { font-size: 14px; font-weight: 700; color: var(--am-accent-ink); line-height: 1.6; white-space: nowrap; }
 .hm-news p { font-size: 16px; line-height: 1.65; color: var(--am-ink-2); margin: 0; }
+@media screen { .hm-short > li:nth-child(n + 6) { display: none; } } /* the rest opens with the button under the list */
 
 .hm-contact { display: flex; flex-direction: column; gap: 16px; }
 .hm-card { background: #fff; border: 1px solid var(--am-line); border-radius: 12px; padding: 20px 22px; }
@@ -50,13 +51,14 @@
 .hm-card address strong { color: var(--am-ink); }
 .hm-addr { margin-bottom: 14px; }
 .hm-addr[hidden] { display: none; }
-.hm-addr-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--am-accent-ink); background: #e9f9f2; border-radius: 4px; padding: 2px 6px; margin-bottom: 6px; }
 
 .hm-map { margin-top: 2px; }
 .hm-map-tabs { display: inline-flex; border: 1px solid var(--am-line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
 .hm-map-tabs button { border: 0; background: #fff; color: var(--am-ink-2); font-size: 13px; font-weight: 700; padding: 6px 14px; cursor: pointer; transition: background .2s, color .2s; }
 .hm-map-tabs button + button { border-left: 1px solid var(--am-line); }
-.hm-map-tabs button[aria-pressed="true"] { background: var(--am-accent); color: #fff; }
+.hm-map-tabs button[aria-pressed="true"] { background: var(--am-accent); color: var(--on-accent); }
+.hm-map-tabs button:focus-visible { outline-offset: -2px; }
+.hm-map-tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }
 .hm-map iframe { display: block; width: 100%; height: 220px; border: 0; border-radius: 10px; background: #eef1f0; }
 .hm-map-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; }
 .hm-map-link .fa { font-size: 11px; margin-left: 2px; }
@@ -101,12 +103,9 @@
 	:where(html[data-theme="dark"]) .hm-photo img { box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .7), 0 0 0 6px var(--dk-raised); }
 	:where(html[data-theme="dark"]) .hm-students, :where(html[data-theme="dark"]) .hm-card, :where(html[data-theme="dark"]) .hm-paper { background: var(--dk-surface); }
 	:where(html[data-theme="dark"]) .hm-paper:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); }
-	:where(html[data-theme="dark"]) .hm-addr-tag { background: var(--dk-accent-soft); }
 	:where(html[data-theme="dark"]) .hm-map-tabs { border-color: var(--dk-line-2); }
 	:where(html[data-theme="dark"]) .hm-map-tabs button { background: var(--dk-surface); }
 	:where(html[data-theme="dark"]) .hm-map-tabs button + button { border-left-color: var(--dk-line-2); }
 	:where(html[data-theme="dark"]) .hm-map-tabs button[aria-pressed="true"] { color: var(--dk-on-accent); }
-	:where(html[data-theme="dark"]) .hm-map-tabs button:focus-visible { outline: 2px solid var(--dk-accent-ink); outline-offset: -2px; }
-	:where(html[data-theme="dark"]) .hm-map-tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--dk-on-accent); }
 	:where(html[data-theme="dark"]) .hm-map iframe { background: var(--dk-raised); }
 }

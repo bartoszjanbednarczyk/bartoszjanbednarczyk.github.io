@@ -37,7 +37,7 @@
 	content: ""; position: absolute; left: calc(var(--node) / 2 - 1px); top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
 	background: linear-gradient(180deg, var(--am-accent) 0%, #3a8fd9 100%); opacity: .45;
 }
-.es-day { position: relative; display: grid; grid-template-columns: var(--node) 1fr; gap: 26px; padding: 0 0 34px; }
+.es-day { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: 26px; padding: 0 0 34px; }
 .es-day:last-child { padding-bottom: 0; }
 .es-day-node {
 	position: relative; z-index: 1; width: var(--node); height: var(--node); border-radius: 50%;
@@ -47,21 +47,22 @@
 }
 .es-day-node b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .es-day-node span { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--am-muted); margin-top: 3px; transition: color .25s; }
-.es-day:hover .es-day-node { background: var(--am-accent); color: #fff; transform: scale(1.05); }
-.es-day:hover .es-day-node span { color: rgba(255, 255, 255, .9); }
+.es-day:hover .es-day-node { background: var(--am-accent); color: var(--on-accent); transform: scale(1.05); }
+.es-day:hover .es-day-node span { color: inherit; }
 .es-day-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 20px; font-weight: 700; color: var(--am-ink); margin: 18px 0 14px; }
 .es-day-title span { font-size: 13.5px; font-weight: 400; color: var(--am-muted); }
 .es-day-lectures { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .es-lecture {
-	--c: #3a8fd9;
+	--c: #3a8fd9; --num: #2476bd;
 	display: grid; grid-template-columns: 44px 1fr; grid-template-rows: 1fr auto; gap: 4px 16px;
 	background: var(--am-bg); border: 1px solid var(--am-line); border-top: 3px solid var(--c); border-radius: 12px; padding: 18px 18px 16px;
 	transition: box-shadow .25s, transform .25s;
 }
 .es-lecture:hover { box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .25); transform: translateY(-2px); background: #fff; }
-.es-bart { --c: var(--am-accent); }
-.es-num { grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 18px; font-weight: 700; }
-.es-body h4 { font-size: 17px; font-weight: 700; margin: 2px 0 4px; color: var(--am-ink); line-height: 1.35; text-wrap: balance; }
+.es-bart { --c: var(--am-accent); --num: var(--am-accent); }
+.es-num { grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--num); color: #fff; font-size: 18px; font-weight: 700; }
+.es-bart .es-num { color: var(--on-accent); }
+.es-body h4 { font-size: 17px; font-weight: 700; margin: 2px 0 4px; color: var(--am-ink); line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; }
 .es-who { font-size: 13.5px; color: var(--am-muted); margin: 0 0 6px; }
 .es-who .fa { color: var(--c); margin-right: 3px; }
 .es-desc { font-size: 14.5px; line-height: 1.55; color: var(--am-ink-2); margin: 0; text-wrap: pretty; }
@@ -76,7 +77,7 @@
 
 
 @media (max-width: 1150px) {
-	.es-day-lectures { grid-template-columns: 1fr; }
+	.es-day-lectures { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 991px) {
 	.es-hero { padding-top: 76px; }
@@ -88,7 +89,7 @@
 	.es-hero h1 { font-size: 30px; }
 	.es-sub { font-size: 18px; }
 	.es-hero-photos { padding-bottom: 50px; }
-	.es-lecture { grid-template-columns: 36px 1fr; padding: 16px 14px 14px; gap: 4px 12px; }
+	.es-lecture { grid-template-columns: 36px minmax(0, 1fr); padding: 16px 14px 14px; gap: 4px 12px; }
 	.es-num { width: 36px; height: 36px; font-size: 15px; }
 	.es-timeline { --node: 48px; }
 	.es-day { gap: 12px; }
@@ -106,9 +107,8 @@
 	:where(html[data-theme="dark"]) .es-timeline::before { background: linear-gradient(180deg, var(--am-accent) 0%, var(--dk-blue) 100%); }
 	:where(html[data-theme="dark"]) .es-day-node { background: var(--dk-surface); box-shadow: 0 0 0 6px var(--dk-band), 0 8px 18px -10px var(--dk-shadow); }
 	:where(html[data-theme="dark"]) .es-day:hover .es-day-node { color: var(--dk-on-accent); }
-	:where(html[data-theme="dark"]) .es-day:hover .es-day-node span { color: rgba(3, 41, 27, .85); }
-	:where(html[data-theme="dark"]) .es-lecture { --c: var(--dk-blue); }
-	:where(html[data-theme="dark"]) .es-bart { --c: var(--am-accent); }
+	:where(html[data-theme="dark"]) .es-lecture { --c: var(--dk-blue); --num: var(--dk-blue); }
+	:where(html[data-theme="dark"]) .es-bart { --c: var(--am-accent); --num: var(--am-accent); }
 	:where(html[data-theme="dark"]) .es-lecture:hover { box-shadow: 0 12px 28px -16px var(--dk-shadow); background: var(--dk-surface); }
 	:where(html[data-theme="dark"]) .es-num { color: var(--dk-on-hue); }
 	:where(html[data-theme="dark"]) .es-pdf { background: var(--dk-surface); border-color: var(--dk-line-2); }

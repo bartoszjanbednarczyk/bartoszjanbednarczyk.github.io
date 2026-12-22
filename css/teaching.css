@@ -70,7 +70,7 @@
 	font-size: 15px;
 	font-weight: 700;
 	background: var(--tm-accent);
-	color: #fff;
+	color: var(--on-accent);
 	transition: background .2s, transform .2s;
 }
 .tm-btn:hover {
@@ -170,7 +170,7 @@
 	box-shadow: 0 10px 24px -12px rgba(0,0,0,.25);
 }
 .tm-card:focus-visible {
-	outline: 2px solid var(--tm-accent);
+	outline: 2px solid var(--focus);
 	outline-offset: 2px;
 }
 .tm-tag {
@@ -269,7 +269,7 @@
 	transform: scale(1.02);
 }
 .tm-meme:focus-visible {
-	outline: 3px solid var(--tm-accent);
+	outline: 3px solid var(--focus);
 	outline-offset: 2px;
 }
 
@@ -327,8 +327,8 @@
 .tm-lb-btn:hover,
 .tm-lb-btn:focus-visible {
 	background: rgba(255,255,255,.28);
-	outline: 0;
 }
+.tm-lb-btn:focus-visible { outline: 2px solid #fff; }
 .tm-lb-close { top: 20px; right: 20px; }
 .tm-lb-prev  { left: 20px;  top: 50%; margin-top: -24px; }
 .tm-lb-next  { right: 20px; top: 50%; margin-top: -24px; }
@@ -438,6 +438,11 @@
 	.tm-lb-prev, .tm-lb-next { top: auto; bottom: 20px; margin-top: 0; }
 	.tm-lb-prev { left: calc(50% - 60px); }
 	.tm-lb-next { right: calc(50% - 60px); }
+}
+
+@media print {
+	.tm-jump, .tm-reviews-nav { display: none !important; }
+	.tm-card, .tm-meme { break-inside: avoid; }
 }
 
 /* dark mode (tokens from style.css) */

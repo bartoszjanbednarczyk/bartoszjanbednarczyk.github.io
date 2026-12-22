@@ -75,12 +75,12 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261213b">
-    <link id="theme-style" rel="stylesheet" href="css/styles/default.css">
+    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261213b"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
     <!--/Javascript files-->
 
 
@@ -88,8 +88,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/aboutme.css?v=20261213">
-    <link rel="stylesheet" href="css/home.css?v=20261213">
+    <link rel="stylesheet" href="css/aboutme.css?v=20261222">
+    <link rel="stylesheet" href="css/home.css?v=20261222">
 </head>
 <body>
 
@@ -206,7 +206,7 @@
         </div>
     </div>
 
-    <div id="main">
+    <main id="main">
 
         <div id="biography" class="page home am" data-pos="home">
 
@@ -241,12 +241,12 @@
                 <div class="am-wrap hm-grid">
                     <div>
                         <div class="am-head"><h2>Latest news</h2></div>
-                        <ul class="hm-news">
-                        <li><time datetime="2026-12-22">22 Dec 2026</time><p>Our paper with Daumantas Kojelis and Krzysztof Szymański, <a href="https://arxiv.org/abs/2610.20937" target="_blank" rel="noopener"><em>Two Variables and Two-Dimensional Structures</em></a>, was accepted to STACS&nbsp;2027.</p></li>
+                        <ul class="hm-news" id="hm-news">
+                        <li><time datetime="2026-12-22">22 Dec 2026</time><p>My paper with Daumantas Kojelis and Krzysztof Szymański, <a href="https://arxiv.org/abs/2610.20937" target="_blank" rel="noopener"><em>Two Variables and Two-Dimensional Structures</em></a>, was accepted to STACS&nbsp;2027.</p></li>
                         <li><time datetime="2026-12-13">13 Dec 2026</time><p>Honestly, I’m scared of how powerful AI has become. In under an hour, Astra&nbsp;6.3 produced an ingenious and correct proof that finite and unrestricted UCQ entailment over ALCOIQ are both Ackermann-complete, which I find quite unexpected (<a href="others/Bednarczyk-Complexity-of-Querying-ALCOIQ.pdf" target="_blank" rel="noopener">draft</a>). I’ll spend the next two days going through it carefully and rewriting it piece by piece. Human math is over&nbsp;:(</p></li>
                         <li><time datetime="2026-12-11">11 Dec 2026</time><p>This week I submitted a new paper from pre-&#8288;Astra-&#8288;6.3 times, <a href="others/Bednarczyk-XML-Streamability-Undecidable.pdf" target="_blank" rel="noopener"><em>XML-Streamability is Undecidable</em></a> (now on <a href="https://arxiv.org/abs/2612.19827" target="_blank" rel="noopener">arXiv</a>; Lean formalisation on <a href="https://laxarchive.org/lax-696206/" target="_blank" rel="noopener">Lax</a>). It settles an open question of Segoufin and Sirangelo (ICDT&nbsp;2007). The key idea of the proof came from AI models, but I believe I played an important role in creating the paper.</p></li>
-                        <li><time datetime="2026-12-08">8 Dec 2026</time><p>Our paper with Mikołaj Swoboda, <a href="https://arxiv.org/abs/2610.15632" target="_blank" rel="noopener"><em>Towards Finite Satisfiability of PDL with Loops</em></a>, was accepted to ICALP&nbsp;2027.</p></li>
-                        <li><time datetime="2026-12-01">1 Dec 2026</time><p>Our paper with Janos Arpasi and Magdalena Ortiz, <a href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><em>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite</em></a>, was accepted to AAAI&nbsp;2027.</p></li>
+                        <li><time datetime="2026-12-08">8 Dec 2026</time><p>My paper with Mikołaj Swoboda, <a href="https://arxiv.org/abs/2610.15632" target="_blank" rel="noopener"><em>Towards Finite Satisfiability of PDL with Loops</em></a>, was accepted to ICALP&nbsp;2027.</p></li>
+                        <li><time datetime="2026-12-01">1 Dec 2026</time><p>My paper with Janos Arpasi and Magdalena Ortiz, <a href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><em>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite</em></a>, was accepted to AAAI&nbsp;2027.</p></li>
                         <li><time datetime="2026-10-16">16 Oct 2026</time><p>New paper with Daumantas Kojelis and Krzysztof Szymański, <a href="https://arxiv.org/abs/2610.20937" target="_blank" rel="noopener"><em>Two Variables and Two-Dimensional Structures</em></a>, is now on arXiv (under submission). We settle the three remaining open cases of finite satisfiability for FO<sup>2</sup> over two-dimensional structures. Part of the results come from Krzysztof’s bachelor’s thesis, written under my supervision in&nbsp;Wrocław.</p></li>
                         <li><time datetime="2026-10-14">14 Oct 2026</time><p>New paper with Mikołaj Swoboda, <a href="https://arxiv.org/abs/2610.15632" target="_blank" rel="noopener"><em>Towards Finite Satisfiability of PDL with Loops</em></a>, is now on arXiv (under submission). We show that finite satisfiability is ExpTime-complete for a fragment of LoopPDL. The result for full LoopPDL will be submitted to LICS&nbsp;2027.</p></li>
                         <li><time datetime="2026-10-06">6 Oct 2026</time><p>The new version of this page is finally&nbsp;out.</p></li>
@@ -254,8 +254,9 @@
                         <li><time datetime="2026-10-01">1 Oct 2026</time><p>Mikołaj Swoboda is now officially my PhD student. One of my biggest achievements so far&nbsp;:)</p></li>
                         <li><time datetime="2025-12-11">11 Dec 2025</time><p>I am happy to announce that Ian Pratt-Hartmann and I will give a five-day course on decidable fragments of first-order logic at ESSLLI 2026, the 37th European Summer School in Logic, Language and&nbsp;Information. <a href="esslli2026.html">Course page and slides</a>.</p></li>
                         <li><time datetime="2025-12-01">1 Dec 2025</time><p>I was awarded a three-year FWF ESPRIT grant in Vienna for my project <a href="https://www.fwf.ac.at/en/research-radar/10.55776/ESP2407425">FINGO: Finite Graph Operating Automata Meet Dynamic Logics</a>, expected to start on 1 April 2026. The project investigates the finite satisfiability problem for extensions of dynamic logics, such as PDL and the μ-calculus. A short project summary is available <a href="others/Esprit.pdf">here</a>. Feel free to contact me if you are interested in&nbsp;collaborating!</p></li>
-                        <li><time datetime="2025-09-11">11 Sep 2025</time><p>I successfully co-organized DL Workshop 2025 in Opole and was elected to the DL Workshop Steering&nbsp;Committee.</p></li>
+                        <li><time datetime="2025-09-11">11 Sep 2025</time><p>I successfully co-organised DL Workshop 2025 in Opole and was elected to the DL Workshop Steering&nbsp;Committee.</p></li>
                         </ul>
+                        <button type="button" class="am-more" id="hm-more" aria-expanded="false" aria-controls="hm-news" hidden><span>Show older news</span> <i class="fa fa-angle-down"></i></button>
                     </div>
                     <div>
                         <div class="am-head"><h2>Contact</h2></div>
@@ -300,7 +301,7 @@
                         <li class="hm-paper am-reveal">
                             <div class="hm-venue">AI-generated note</div>
                             <h3>The Complexity of Querying ALCOIQ</h3>
-                            <p class="hm-authors"><strong>Bartosz Bednarczyk</strong></p>
+                            <p class="hm-authors">Prompted by <strong>Bartosz Bednarczyk</strong>. I do not consider myself to be the author of this&nbsp;result.</p>
                             <div class="hm-links"><a href="others/Bednarczyk-Complexity-of-Querying-ALCOIQ.pdf" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o"></i>PDF</a></div>
                         </li>
                         <li class="hm-paper am-reveal">
@@ -331,15 +332,15 @@
                             <div class="hm-venue">KR 2025</div>
                             <h3>Guarded Fragments Meet Dynamic Logic: The Story of Regular Guards</h3>
                             <p class="hm-authors"><strong>Bartosz Bednarczyk</strong>, Emanuel Kieroński</p>
-                            <div class="hm-links"><a href="https://doi.org/10.48550/arXiv.2509.09218" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o"></i>PDF</a><a href="https://doi.org/10.24963/kr.2025/9" target="_blank" rel="noopener"><i class="fa fa-external-link"></i>DOI</a></div>
+                            <div class="hm-links"><a href="https://arxiv.org/pdf/2509.09218" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o"></i>PDF</a><a href="https://doi.org/10.24963/kr.2025/9" target="_blank" rel="noopener"><i class="fa fa-external-link"></i>DOI</a></div>
                         </li>
                     </ul>
-                    <p class="hm-papers-note"><i class="fa fa-info-circle"></i> For the past two years I held a teaching-heavy position and spent much of my time reviewing papers. Since FINGO started in April 2026, I have been fully active in research&nbsp;again.</p>
+                    <p class="hm-papers-note"><i class="fa fa-info-circle"></i> From October 2024 to March 2026 I held a teaching-heavy position and spent much of my time reviewing papers. Since FINGO started in April 2026, I have been fully active in research&nbsp;again.</p>
                 </div>
             </section>
 
         </div>
-    </div>
+    </main>
 </div>
 
 <script>
@@ -359,6 +360,16 @@
         }
         btns.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
         show(btns[0]);
+    });
+
+    // News: the five newest items; the button shows the rest (without JavaScript the list is complete)
+    var news = document.getElementById('hm-news'), more = document.getElementById('hm-more');
+    news.classList.add('hm-short');
+    more.hidden = false;
+    more.addEventListener('click', function () {
+        var open = !news.classList.toggle('hm-short');
+        more.setAttribute('aria-expanded', open);
+        more.querySelector('span').textContent = open ? 'Show fewer news' : 'Show older news';
     });
 
     var els = Array.prototype.slice.call(document.querySelectorAll('.am-reveal'));

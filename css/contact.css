@@ -23,8 +23,6 @@
 .ct-dict li::marker { font-weight: 700; color: var(--am-accent-ink); }
 .ct-dict li i { color: var(--am-muted); }
 .ct-dict-tag { font-size: 12px; font-style: italic; color: var(--am-muted); margin-right: 4px; }
-.ct-dict-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--am-line); font-size: 15px; line-height: 1.6; color: var(--am-ink-2); }
-.ct-dict-note strong { color: var(--am-ink); }
 
 /* the sockets */
 .ct-photo { position: relative; margin: 0; padding: 24px 24px 0; }
@@ -56,8 +54,8 @@
 	flex: none; border: 1px solid var(--am-line); background: #fff; color: var(--am-ink-2); border-radius: 7px;
 	font-size: 12.5px; font-weight: 700; padding: 5px 10px; cursor: pointer; transition: border-color .2s, color .2s, background .2s;
 }
-.ct-copy:hover, .ct-copy:focus-visible { border-color: var(--am-accent); color: var(--am-accent-ink); outline: none; }
-.ct-copy.is-done { background: var(--am-accent); border-color: var(--am-accent); color: #fff; }
+.ct-copy:hover, .ct-copy:focus-visible { border-color: var(--am-accent); color: var(--am-accent-ink); }
+.ct-copy.is-done { background: var(--am-accent); border-color: var(--am-accent); color: var(--on-accent); }
 .ct-copy .fa { margin-right: 4px; }
 .ct-card-foot { margin: 14px 0 0; font-size: 14px; line-height: 1.55; color: var(--am-muted); }
 
