@@ -70,6 +70,7 @@
 
 /* ---------- recent papers ---------- */
 .hm-papers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hm-papers > :last-child:nth-child(odd) { grid-column: 1 / -1; } /* odd number of cards: the last one takes the whole row */
 .hm-paper { background: #fff; border: 1px solid var(--am-line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; }
 .hm-paper:hover { box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .25); transform: translateY(-2px); }
 .hm-venue { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--am-accent-ink); margin-bottom: 6px; }
@@ -78,6 +79,7 @@
 .hm-paper .hm-authors strong { color: var(--am-ink-2); }
 .hm-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 700; }
 .hm-links .fa { margin-right: 4px; }
+.am-head h2 small { display: inline-block; font-size: 18px; font-weight: 400; line-height: 1.4; color: var(--am-muted); }
 .hm-papers-note { margin: 18px 0 0; max-width: 78ch; font-size: 15px; line-height: 1.6; color: var(--am-muted); text-wrap: pretty; }
 .hm-papers-note .fa { color: var(--am-accent); margin-right: 4px; }
 .hm-all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
@@ -101,6 +103,7 @@
 	.hm-bio p { font-size: 16px; }
 	.hm-news li { grid-template-columns: 1fr; gap: 4px; }
 	.hm-papers { grid-template-columns: 1fr; }
+	.am-head h2 small { display: block; }
 }
 
 /* ---------- dark mode (tokens from style.css) ---------- */
