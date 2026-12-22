@@ -48,9 +48,10 @@
 
   /* ---------- działy: rachunek zdań, rachunek kwantyfikatorów, rezolucja, typowanie, unifikacja ---------- */
 
+  /** Nazwa działu (w tytule karty przeglądarki) i opis pod nazwą aplikacji. */
   const SYSTEM_TEXT = {
-    prop: ['Dedukcja naturalna', 'rachunek zdań · dowody z oknami, jak w rozdz. 2.9 skryptu'],
-    fo: ['Dedukcja naturalna', 'rachunek kwantyfikatorów · dowody z oknami, jak w rozdz. 3.3 skryptu'],
+    prop: ['Dedukcja naturalna', 'dedukcja naturalna · dowody z oknami, jak w rozdz. 2.9 skryptu'],
+    fo: ['Dedukcja naturalna', 'dedukcja naturalna · dowody z oknami, jak w rozdz. 3.3 skryptu'],
     res: ['Rezolucja', 'rachunek zdań · rezolucyjne dowody sprzeczności, jak w rozdz. 2.7 skryptu'],
     typ: ['Typowanie', 'funkcje · typy wyrażeń, jak w zadaniach z kolokwium nr 3 i egzaminów'],
     uni: ['Unifikacja', 'algebra termów · najogólniejszy unifikator, jak w rozdz. 12.2 skryptu'],
@@ -74,8 +75,7 @@
     const sys = S.system(), nd = S.isND(), v = view();
     markChoice('sysTabs', 'sys', sys, 'aria-selected');
     document.documentElement.dataset.system = sys;
-    document.title = SYSTEM_TEXT[sys][0];
-    $('appTitle').textContent = SYSTEM_TEXT[sys][0];
+    document.title = `${SYSTEM_TEXT[sys][0]} – Logika UWr`;
     $('appSub').textContent = SYSTEM_TEXT[sys][1];
     new Set(Object.values(PANELS)).forEach(id => { $(id).hidden = id !== PANELS[sys]; });
     $('modeSeg').hidden = !nd;

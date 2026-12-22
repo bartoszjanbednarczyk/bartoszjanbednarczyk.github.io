@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dedukcja naturalna</title>
-<meta name="description" content="Interaktywna dedukcja naturalna dla rachunku zdań i rachunku kwantyfikatorów (dowody z oknami, podpowiedzi, dowód w języku naturalnym, prezentacja, eksport do PNG/SVG/LaTeX-a), rezolucja dla rachunku zdań, typowanie wyrażeń z funkcjami i unifikacja termów (z drzewami).">
+<title>Logika UWr</title>
+<meta name="description" content="Logika UWr: interaktywna dedukcja naturalna dla rachunku zdań i rachunku kwantyfikatorów (dowody z oknami, podpowiedzi, dowód w języku naturalnym, prezentacja, eksport do PNG/SVG/LaTeX-a), rezolucja dla rachunku zdań, typowanie wyrażeń z funkcjami i unifikacja termów (z drzewami).">
 <link rel="canonical" href="https://bartoszjanbednarczyk.github.io/dedukcja.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261205b">
+<link rel="stylesheet" href="css/app.css?v=20261222b">
 <script>
   /* motyw przed pierwszym malowaniem (bez mignięcia): zapisany wybór, domyślnie białe tło */
   (function () {
@@ -26,7 +26,7 @@
   <p class="beta" role="note"><i data-ic="warn"></i><span>Wersja eksperymentalna, może zawierać błędy! Błędy zgłaszaj na <a class="js-mail" data-user="bartek" data-domain="cs.uni.wroc.pl">bartek (at) cs.uni.wroc.pl</a></span></p>
   <div class="brand">
     <div class="logo" aria-hidden="true">⊢</div>
-    <div><h1 id="appTitle">Dedukcja naturalna</h1><p id="appSub">rachunek zdań · dowody z oknami, jak w rozdz. 2.9 skryptu</p></div>
+    <div><h1>Logika UWr</h1><p id="appSub">dedukcja naturalna · dowody z oknami, jak w rozdz. 2.9 skryptu</p></div>
   </div>
   <div class="seg" id="modeSeg" role="radiogroup" aria-label="Tryb budowania">
     <button type="button" data-mode="back" role="radio"><b>↑ Od celu</b><small>reguła dopisuje przesłanki</small></button>
@@ -34,7 +34,7 @@
   </div>
   <span class="sp"></span>
   <div class="tools">
-    <a class="btn icon hide-sm" id="homeBtn" href="../dedukcja.html" title="Wróć na stronę Bartosza Bednarczyka" aria-label="Strona główna" hidden><i data-ic="home"></i></a>
+    <a class="btn icon hide-sm" id="homeBtn" href="../dedukcja.html" title="Wróć na stronę Bartosza Jana Bednarczyka" aria-label="Strona główna" hidden><i data-ic="home"></i></a>
     <a class="btn icon hide-sm" id="fullBtn" href="index.html" target="_blank" rel="noopener" title="Otwórz na pełnym ekranie (w nowej karcie)" aria-label="Pełny ekran" hidden><i data-ic="expand"></i></a>
     <button type="button" class="btn ghost" id="exportOpen" title="Eksport: obrazek PNG/SVG albo kod LaTeX"><i data-ic="download"></i><span class="hide-sm">Eksport</span></button>
     <button type="button" class="btn icon" id="share" title="Kopiuj link do bieżącego dowodu" aria-label="Udostępnij"><i data-ic="link"></i></button>
@@ -504,35 +504,35 @@
     a.href = 'mailto:' + a.textContent;
   });
 </script>
-<script src="js/formula.js?v=20261205b"></script>
-<script src="js/text.js?v=20261205b"></script>
-<script src="js/proof.js?v=20261205b"></script>
-<script src="js/rules.js?v=20261205b"></script>
-<script src="js/prover.js?v=20261205b"></script>
-<script src="js/prover-fo.js?v=20261205b"></script>
-<script src="js/explain.js?v=20261205b"></script>
-<script src="js/render.js?v=20261205b"></script>
-<script src="js/export.js?v=20261205b"></script>
-<script src="js/resolution.js?v=20261205b"></script>
-<script src="js/random.js?v=20261205b"></script>
-<script src="js/typing.js?v=20261205b"></script>
-<script src="js/unify.js?v=20261205b"></script>
-<script src="js/examples.js?v=20261205b"></script>
-<script src="js/ui/kit.js?v=20261205b"></script>
-<script src="js/ui/store.js?v=20261205b"></script>
-<script src="js/ui/ask.js?v=20261205b"></script>
-<script src="js/ui/hints.js?v=20261205b"></script>
-<script src="js/ui/actions.js?v=20261205b"></script>
-<script src="js/ui/workspace.js?v=20261205b"></script>
-<script src="js/ui/exporter.js?v=20261205b"></script>
-<script src="js/ui/present.js?v=20261205b"></script>
-<script src="js/ui/tutorial.js?v=20261205b"></script>
-<script src="js/ui/fireworks.js?v=20261205b"></script>
-<script src="js/ui/res.js?v=20261205b"></script>
-<script src="js/ui/quizwork.js?v=20261205b"></script>
-<script src="js/ui/quiz.js?v=20261205b"></script>
-<script src="js/ui/typ.js?v=20261205b"></script>
-<script src="js/ui/uni.js?v=20261205b"></script>
-<script src="js/ui/main.js?v=20261205b"></script>
+<script src="js/formula.js?v=20261222b"></script>
+<script src="js/text.js?v=20261222b"></script>
+<script src="js/proof.js?v=20261222b"></script>
+<script src="js/rules.js?v=20261222b"></script>
+<script src="js/prover.js?v=20261222b"></script>
+<script src="js/prover-fo.js?v=20261222b"></script>
+<script src="js/explain.js?v=20261222b"></script>
+<script src="js/render.js?v=20261222b"></script>
+<script src="js/export.js?v=20261222b"></script>
+<script src="js/resolution.js?v=20261222b"></script>
+<script src="js/random.js?v=20261222b"></script>
+<script src="js/typing.js?v=20261222b"></script>
+<script src="js/unify.js?v=20261222b"></script>
+<script src="js/examples.js?v=20261222b"></script>
+<script src="js/ui/kit.js?v=20261222b"></script>
+<script src="js/ui/store.js?v=20261222b"></script>
+<script src="js/ui/ask.js?v=20261222b"></script>
+<script src="js/ui/hints.js?v=20261222b"></script>
+<script src="js/ui/actions.js?v=20261222b"></script>
+<script src="js/ui/workspace.js?v=20261222b"></script>
+<script src="js/ui/exporter.js?v=20261222b"></script>
+<script src="js/ui/present.js?v=20261222b"></script>
+<script src="js/ui/tutorial.js?v=20261222b"></script>
+<script src="js/ui/fireworks.js?v=20261222b"></script>
+<script src="js/ui/res.js?v=20261222b"></script>
+<script src="js/ui/quizwork.js?v=20261222b"></script>
+<script src="js/ui/quiz.js?v=20261222b"></script>
+<script src="js/ui/typ.js?v=20261222b"></script>
+<script src="js/ui/uni.js?v=20261222b"></script>
+<script src="js/ui/main.js?v=20261222b"></script>
 </body>
 </html>

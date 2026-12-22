@@ -37,7 +37,12 @@
 .hm-news li:first-child { border-top: 0; padding-top: 4px; }
 .hm-news time { font-size: 14px; font-weight: 700; color: var(--am-accent-ink); line-height: 1.6; white-space: nowrap; }
 .hm-news p { font-size: 16px; line-height: 1.65; color: var(--am-ink-2); margin: 0; }
-@media screen { .hm-short > li:nth-child(n + 6) { display: none; } } /* the rest opens with the button under the list */
+/* seven news next to the right column, five when the columns stack; the button under the list opens the rest */
+@media screen and (min-width: 1101px) { .hm-short > li:nth-child(n + 8) { display: none; } }
+@media screen and (max-width: 1100px) { .hm-short > li:nth-child(n + 6) { display: none; } }
+
+.hm-ai { margin-bottom: 40px; }
+.hm-ai p { font-size: 15px; line-height: 1.65; color: var(--am-ink-2); margin: 0; text-wrap: pretty; }
 
 .hm-contact { display: flex; flex-direction: column; gap: 16px; }
 .hm-card { background: #fff; border: 1px solid var(--am-line); border-radius: 12px; padding: 20px 22px; }

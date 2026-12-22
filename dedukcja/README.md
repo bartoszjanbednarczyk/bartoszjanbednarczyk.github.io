@@ -1,4 +1,4 @@
-# Dedukcja naturalna — aplikacja
+# Logika UWr — aplikacja
 
 Statyczna aplikacja bez budowania: `index.html`, `css/app.css` i skrypty w `js/`.
 Na stronie jest osadzona w ramce w `../dedukcja.html`.

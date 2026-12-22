@@ -14,7 +14,7 @@
 %==============================================================================
 \newgeometry{left=73mm,right=15mm,top=14mm,bottom=13mm,footskip=6mm}
 \thispagestyle{cover}
-\setlength\labelcol{16mm}\setlength\labelgap{4mm}\setlength\bodyindent{20mm}\setlength\entrysep{5pt}
+\setlength\labelcol{16mm}\setlength\labelgap{4mm}\setlength\bodyindent{20mm}\setlength\entrysep{4.5pt}
 
 \begin{tikzpicture}[remember picture,overlay]
   \fill[ink] (current page.north west) rectangle ([xshift=60mm]current page.south west);
@@ -98,7 +98,7 @@
 {\FiraSemi\fontsize{38}{40}\selectfont\color{ink}\LastName}\par\vspace{2.5mm}
 {\color{accent}\rule{16mm}{1.6pt}}\par\vspace{3mm}
 {\FiraMedium\color{ink}Senior Postdoc \& PI of the FWF ESPRIT project FINGO}\,\muted{\textendash\ TU Wien}\par\vspace{0.6mm}
-{\FiraMedium\color{ink}Assistant Professor}\,\muted{\textendash\ University of Wrocław}\par\vspace{5mm}
+{\FiraMedium\color{ink}Assistant Professor}\,\muted{\textendash\ University of Wrocław}\par\vspace{3.8mm}
 
 %---------------------------------------------------------------------- profile
 {\linespread{1.18}\selectfont\raggedright
@@ -107,14 +107,19 @@ flowers for finite-model reasoning in dynamic logics (extensions of PDL, the mod
 More broadly, I study the decidability and complexity of fragments of first-order logic (guarded,
 fluted/ordered, forward and two-variable), description logics and temporal logics. I also work on finite
 model theory and the theory of computation.\par}
-\vspace{4.5mm}
+\vspace{2.2mm}
+% (the same text as "AI statement" on the home page)
+{\fontsize{8.8}{11}\selectfont\raggedright {\color{accent}\FiraSemi AI statement.}\ Since September~2026, I have happily used AI to review my papers, polish the text, draw figures in TikZ, test my ideas and help me
+\href{https://laxarchive.org/lax-696206/index.html}{autoformalise my results in~Lean}. But I want to be honest about authorship: if my name is on a paper,
+I have contributed to it significantly. I~pledge not to publish AI-generated results as my~own.\par}
+\vspace{3.6mm}
 
 %------------------------------------------------------------------- highlights
 \begin{tcolorbox}[enhanced,colback=tint,colframe=tint,arc=3pt,boxrule=0pt,
-    left=4.5mm,right=4mm,top=3.5mm,bottom=3.5mm,before skip=0pt,after skip=0pt,
+    left=4.5mm,right=4mm,top=3mm,bottom=3mm,before skip=0pt,after skip=0pt,
     borderline west={2.4pt}{0pt}{accent}]
   {\color{accent}\FiraSemi\scriptsize\addfontfeature{LetterSpace=12}HIGHLIGHTS}\par\vspace{2mm}
-  \small\renewcommand{\arraystretch}{1.28}%
+  \small\renewcommand{\arraystretch}{1.2}%
   \begin{tabular}{@{}c@{\hspace{3mm}}>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
     {\color{accent}\faCoins}          & PI of the \semi{FWF ESPRIT} project \semi{FINGO} at TU Wien (346\,505\,EUR)\\
     {\color{accent}\faGraduationCap}  & \semi{PhD with distinction}, TU Dresden (2024)\\
