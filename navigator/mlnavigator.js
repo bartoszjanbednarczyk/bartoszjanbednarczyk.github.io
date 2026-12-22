@@ -94,7 +94,7 @@ function fillTable(name) {
 var cubeKind = 'local';
 function paintCube() {
     var checked = document.querySelector('input[name=extension]:checked');
-    var frames = getFrames().toString();
+    var frames = getFrames().toString(), current = null;
     forAll('.nv-node', function (node) {
         var key = node.getAttribute('data-frames');
         var name = names[key][checked ? checked.value : 'ext1'];
@@ -103,6 +103,12 @@ function paintCube() {
         if (c) node.setAttribute('data-c', c); else node.removeAttribute('data-c');
         node.setAttribute('aria-label', name + (text ? ', ' + text : ''));
         node.setAttribute('aria-pressed', !!checked && key === frames);
+        if (checked && key === frames) current = c;
+    });
+    // arrows stop at the larger ring of the selected logic
+    forAll('.nv-edges path', function (el) { el.classList.toggle('in', !!checked && el.getAttribute('data-to') === frames); });
+    forAll('.nv-legend [data-c]', function (el) {
+        if (el.getAttribute('data-c') === current) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
     });
 }
 

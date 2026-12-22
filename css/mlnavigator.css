@@ -213,6 +213,9 @@
 
 .nv-frames-head span:nth-child(3) { white-space: nowrap; }
 
+/* the class of the selected logic in the legend */
+.nv-legend [data-c][aria-current] { box-shadow: 0 0 0 3px var(--nv-bg), 0 0 0 5.5px var(--nv-ink); }
+
 /* the modal cube next to the result */
 .nv-verdict { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .nv-verdict .nv-problems { grid-template-columns: 1fr; } .nv-verdict .nv-problem + .nv-problem { border-left: 0; border-top: 1px solid var(--nv-line); }
@@ -223,10 +226,11 @@
 .nv-cube-tabs button:first-child { border-radius: 8px 0 0 8px; } .nv-cube-tabs button:last-child { border-radius: 0 8px 8px 0; margin-left: -1px; }
 .nv-cube-tabs button[aria-pressed="true"] { position: relative; background: var(--nv-accent-soft); border-color: var(--nv-accent); color: var(--nv-accent-ink); }
 .nv-cube-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.nv-edges path { fill: none; stroke: var(--nv-graph, #8d9893); stroke-width: 1.7; marker-end: url(#nv-tip); } .nv-edges.back path { stroke-width: 1.3; stroke-dasharray: 7 6; } #nv-tip path { fill: var(--nv-graph, #8d9893); }
-.nv-node { cursor: pointer; outline: none; } .nv-node rect { fill: var(--cbg, var(--nv-card)); stroke: var(--nv-graph, #8d9893); stroke-width: 1.4; transition: fill .25s; }
+.nv-edges path { fill: none; stroke: var(--nv-graph, #8d9893); stroke-width: 1.7; marker-end: url(#nv-tip); } .nv-edges.back path { stroke-width: 1.3; stroke-dasharray: 7 6; } .nv-edges path.in { marker-end: url(#nv-tip-on); } .nv-edges.back path.in { marker-end: url(#nv-tip-back); } .nv-cube-svg marker path { fill: var(--nv-graph, #8d9893); }
+.nv-node { cursor: pointer; outline: none; } .nv-node rect { fill: var(--cbg, var(--nv-card)); stroke: var(--cbd, var(--nv-graph, #8d9893)); stroke-width: 1.4; transition: fill .25s; }
 .nv-node text { font-size: 16px; font-weight: 700; text-anchor: middle; fill: currentColor; }
-.nv-node:hover rect { stroke: var(--nv-accent); stroke-width: 3; } .nv-node[aria-pressed="true"] rect { stroke: var(--nv-accent); stroke-width: 4.5; } .nv-node:focus-visible rect { stroke: var(--focus); stroke-width: 4; }
+.nv-node .ring { fill: none; stroke: none; stroke-width: 2.6; }
+.nv-node:hover .ring { stroke: var(--nv-graph, #8d9893); } .nv-node[aria-pressed="true"] .ring { fill: var(--nv-card); stroke: var(--nv-ink); stroke-width: 3.4; } .nv-node[aria-pressed="true"] > * { transform: scale(1.2); } .nv-node:focus-visible .ring { stroke: var(--focus); }
 @media (max-width: 1100px) { .nv-verdict { grid-template-columns: 1fr; } .nv-cube-svg { max-width: 560px; margin: 0 auto; } }
 
 /* result panel */
@@ -337,18 +341,18 @@
 
 /* complexity colours (shared by badges and legend) */
 /* one scale: the harder, the darker (in the dark theme: the harder, the lighter) */
-[data-c="np"]    { --cbg: #e4f5ed; background: #e4f5ed !important; color: #04573a !important; }
-[data-c="ps"]    { --cbg: #c2e8d8; background: #c2e8d8 !important; color: #044a32 !important; }
-[data-c="exp"]   { --cbg: #95d5ba; background: #95d5ba !important; color: #033a27 !important; }
-[data-c="nexp"]  { --cbg: #5fbd97; background: #5fbd97 !important; color: #02291b !important; }
-[data-c="twoexp"] { --cbg: #1c7353; background: #1c7353 !important; color: #fff !important; }
-[data-c="undec"] { --cbg: #242827; background: #242827 !important; color: #fff !important; }
+[data-c="np"] { --cbg: #cdf0d9; --cbd: #5fb883; background: #cdf0d9 !important; color: #0b5130 !important; }
+[data-c="ps"] { --cbg: #cfe2fc; --cbd: #6d9fe0; background: #cfe2fc !important; color: #1a4480 !important; }
+[data-c="exp"] { --cbg: #fdeaa0; --cbd: #d3a91c; background: #fdeaa0 !important; color: #664800 !important; }
+[data-c="nexp"] { --cbg: #fcbf8a; --cbd: #e0802c; background: #fcbf8a !important; color: #632a00 !important; }
+[data-c="twoexp"] { --cbg: #cc3737; --cbd: #a02424; background: #cc3737 !important; color: #fff !important; }
+[data-c="undec"] { --cbg: #242827; --cbd: #242827; background: #242827 !important; color: #fff !important; }
 
 .nv-legend {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px;
+	gap: 14px 12px;
 	margin: 16px 0 0;
 	padding: 0;
 	list-style: none;
@@ -544,12 +548,12 @@
 	:where(html[data-theme="dark"]) .nv-reset, :where(html[data-theme="dark"]) .nv-reset:focus { border-color: var(--dk-control); }
 	:where(html[data-theme="dark"]) .nv-reset:hover { background: var(--dk-ink); color: var(--dk-on-hue); border-color: var(--dk-ink); }
 	:where(html[data-theme="dark"]) .nv-badge { background: var(--dk-raised); color: var(--dk-ink); }
-	:where(html[data-theme="dark"]) [data-c="np"]    { --cbg: #16302a; background: #16302a !important; color: #a5e6ca !important; }
-	:where(html[data-theme="dark"]) [data-c="ps"]    { --cbg: #1c4637; background: #1c4637 !important; color: #b9efd7 !important; }
-	:where(html[data-theme="dark"]) [data-c="exp"]   { --cbg: #265f4b; background: #265f4b !important; color: #d3f7e6 !important; }
-	:where(html[data-theme="dark"]) [data-c="nexp"]  { --cbg: #54b38e; background: #54b38e !important; color: #02251a !important; }
-	:where(html[data-theme="dark"]) [data-c="twoexp"] { --cbg: #93dcbd; background: #93dcbd !important; color: #02251a !important; }
-	:where(html[data-theme="dark"]) [data-c="undec"] { --cbg: #f0f2f1; background: #f0f2f1 !important; color: #141619 !important; }
+	:where(html[data-theme="dark"]) [data-c="np"] { --cbg: #17442f; --cbd: #3f9a6c; background: #17442f !important; color: #aef0cb !important; }
+	:where(html[data-theme="dark"]) [data-c="ps"] { --cbg: #1c4070; --cbd: #4f86c9; background: #1c4070 !important; color: #bcdafc !important; }
+	:where(html[data-theme="dark"]) [data-c="exp"] { --cbg: #5c4b0c; --cbd: #b3931f; background: #5c4b0c !important; color: #fce893 !important; }
+	:where(html[data-theme="dark"]) [data-c="nexp"] { --cbg: #8c4710; --cbd: #d9812f; background: #8c4710 !important; color: #ffe0c2 !important; }
+	:where(html[data-theme="dark"]) [data-c="twoexp"] { --cbg: #c43c3c; --cbd: #ee8080; background: #c43c3c !important; color: #fff !important; }
+	:where(html[data-theme="dark"]) [data-c="undec"] { --cbg: #f0f2f1; --cbd: #f0f2f1; background: #f0f2f1 !important; color: #141619 !important; }
 	:where(html[data-theme="dark"]) .nv-legend .sep { color: var(--dk-muted); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain:hover { box-shadow: 0 10px 24px -16px var(--dk-shadow); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubauthor { color: var(--dk-ink-2); }
