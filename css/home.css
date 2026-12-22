@@ -79,7 +79,9 @@
 .hm-paper .hm-authors strong { color: var(--am-ink-2); }
 .hm-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 700; }
 .hm-links .fa { margin-right: 4px; }
-.am-head h2 small { display: inline-block; font-size: 18px; font-weight: 400; line-height: 1.4; color: var(--am-muted); }
+.hm-ainote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; } /* same columns as .hm-papers */
+.hm-ainote-head h2 { font-size: 34px; font-weight: 300; margin: 0 0 8px; }
+.hm-ainote-head p { font-size: 15px; line-height: 1.6; color: var(--am-muted); margin: 0; }
 .hm-papers-note { margin: 18px 0 0; max-width: 78ch; font-size: 15px; line-height: 1.6; color: var(--am-muted); text-wrap: pretty; }
 .hm-papers-note .fa { color: var(--am-accent); margin-right: 4px; }
 .hm-all { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
@@ -103,7 +105,8 @@
 	.hm-bio p { font-size: 16px; }
 	.hm-news li { grid-template-columns: 1fr; gap: 4px; }
 	.hm-papers { grid-template-columns: 1fr; }
-	.am-head h2 small { display: block; }
+	.hm-ainote { grid-template-columns: 1fr; gap: 24px; }
+	.hm-ainote-head h2 { font-size: 28px; }
 }
 
 /* ---------- dark mode (tokens from style.css) ---------- */
