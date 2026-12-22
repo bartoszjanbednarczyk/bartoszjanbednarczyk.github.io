@@ -87,7 +87,47 @@ function fillTable(name) {
     setAttr(".js-local-complex", "data-c", found ? complexityClass(results[name]['local-complex']) : null);
     setAttr(".js-global-complex", "data-c", found ? complexityClass(results[name]['global-complex']) : null);
     forAll(".nv-result", function (el) { el.classList.toggle("is-empty", !found); });
+    paintCube();
 }
+
+// the modal cube: colours for the chosen language, a ring around the chosen logic
+var cubeKind = 'local';
+function paintCube() {
+    var checked = document.querySelector('input[name=extension]:checked');
+    var frames = getFrames().toString();
+    forAll('.nv-node', function (node) {
+        var key = node.getAttribute('data-frames');
+        var name = names[key][checked ? checked.value : 'ext1'];
+        var text = checked ? results[name][cubeKind + '-complex'] : '';
+        var c = text ? complexityClass(text) : null;
+        if (c) node.setAttribute('data-c', c); else node.removeAttribute('data-c');
+        node.setAttribute('aria-label', name + (text ? ', ' + text : ''));
+        node.setAttribute('aria-pressed', !!checked && key === frames);
+    });
+}
+
+function pickNode(node) {
+    var on = node.getAttribute('data-frames').split(',');
+    forAll('.js-frame-checkbox', function (el) { el.checked = on.includes(el.value); });
+    if (!document.querySelector('input[name=extension]:checked')) document.querySelector('input[name=extension][value=ext1]').checked = true;
+    var name = getName();
+    setName(name);
+    fillTable(name);
+}
+
+document.addEventListener('click', function (e) {
+    var node = closestTo(e, '.nv-node'), tab = closestTo(e, '.nv-cube-tabs button');
+    if (node) pickNode(node);
+    if (tab) {
+        cubeKind = tab.getAttribute('data-kind');
+        forAll('.nv-cube-tabs button', function (b) { b.setAttribute('aria-pressed', b === tab); });
+        paintCube();
+    }
+});
+document.addEventListener('keydown', function (e) {
+    var node = closestTo(e, '.nv-node');
+    if (node && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickNode(node); }
+});
 
 function complexityClass(text) {
     var s = String(text).toLowerCase();

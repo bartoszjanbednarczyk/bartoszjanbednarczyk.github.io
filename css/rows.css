@@ -23,7 +23,7 @@
 .pl-chip, .th-active { height: 36px; padding: 0 13px; border: 1px solid var(--n-line); border-radius: 8px; background: var(--n-box); box-shadow: none; font-size: 14px; color: var(--n-ink-2); }
 .pl-chip:hover { box-shadow: none; border-color: var(--n-graph); }
 .pl-chip[aria-pressed="true"], .th-active { background: var(--n-soft); border-color: var(--n-accent); color: var(--n-link); }
-.pl-chip[aria-pressed="true"] .pl-dot { background: var(--c, var(--n-link)); }
+.pl-chip[aria-pressed="true"] .pl-dot { background: var(--c); }
 .pl-search input { height: 36px; border: 1px solid var(--n-line); border-radius: 8px; box-shadow: none; }
 .pl-sort .btn { height: 36px; padding: 0 11px; border-color: var(--n-line); background: var(--n-box); }
 .pl-sort .btn:first-child { border-radius: 8px 0 0 8px; } .pl-sort .btn:last-child { border-radius: 0 8px 8px 0; }
@@ -44,8 +44,10 @@
 .pl-body { display: contents; }
 .pl-meta { grid-column: 1; grid-row: 1 / span 6; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 3px; margin: 0; padding-top: 2px; }
 .pl-venue-short { order: 1; font-size: 15px; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--n-ink); }
-.pl-type { order: 2; padding: 0; background: none; color: var(--n-muted); font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; }
-.pl-type::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--c); vertical-align: 1px; }
+.pl-type { order: 2; margin-top: 3px; padding: 3px 9px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: none; line-height: 1.35; }
+.pl-card { --c1: #e6f0fb; --c2: #1d4f91; } .pl-journal { --c1: #f1eafb; --c2: #5b2d91; } .pl-workshop { --c1: #fdf0d8; --c2: #855600; } .pl-thesis { --c1: #fce6e6; --c2: #a12f2f; }
+.pl-chip[data-f="conf"] { --c1: #e6f0fb; --c2: #1d4f91; } .pl-chip[data-f="journal"] { --c1: #f1eafb; --c2: #5b2d91; } .pl-chip[data-f="workshop"] { --c1: #fdf0d8; --c2: #855600; } .pl-chip[data-f="thesis"] { --c1: #fce6e6; --c2: #a12f2f; }
+.pl-chip[data-f][aria-pressed="true"] { background: var(--c1, var(--n-soft)); border-color: var(--c, var(--n-accent)); color: var(--c2, var(--n-link)); }
 .pl-award { order: 3; margin-top: 4px; padding: 0; background: none !important; font-size: 13px; line-height: 1.35; }
 .pl-title, .pl-authors, .pl-venue, .pl-note, .pl-assets, .pl-abstract { grid-column: 2; }
 .pl-title { margin: 0 0 4px; font-size: 19px; line-height: 1.35; color: var(--n-ink); }
@@ -109,6 +111,11 @@ button.pl-btn { color: var(--n-muted); }
 		--n-ink: var(--dk-ink); --n-ink-2: var(--dk-ink-2); --n-muted: #99a1a9; --n-line: var(--dk-line); --n-soft: #16251f; --n-soft-line: #24453a;
 		--n-link: var(--dk-accent-ink); --n-box: var(--dk-surface); --n-head: #1a1d21; --n-page: var(--dk-bg); --n-graph: #69736e;
 	}
+}
+
+@media screen {
+	html[data-theme="dark"] :is(.pl-card, .pl-chip[data-f="conf"]) { --c1: #1b2f47; --c2: #a3cbf6; } html[data-theme="dark"] :is(.pl-journal, .pl-chip[data-f="journal"]) { --c1: #2f2342; --c2: #d0b3f5; }
+	html[data-theme="dark"] :is(.pl-workshop, .pl-chip[data-f="workshop"]) { --c1: #3a2d12; --c2: #f3cb7a; } html[data-theme="dark"] :is(.pl-thesis, .pl-chip[data-f="thesis"]) { --c1: #42212a; --c2: #f6a9ae; }
 }
 
 /* ---------- print: a gap before the printed link address ---------- */
