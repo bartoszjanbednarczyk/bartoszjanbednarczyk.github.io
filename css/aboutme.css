@@ -50,7 +50,7 @@
 }
 .am-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .am-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--am-accent-ink); margin: 0 0 12px; }
-.am-hero h1 { font-size: 54px; font-weight: 300; line-height: 1.05; margin: 0 0 18px; color: var(--am-ink); letter-spacing: -.01em; }
+.am-hero h1 { font-size: 46px; font-weight: 300; line-height: 1.05; margin: 0 0 18px; color: var(--am-ink); letter-spacing: -.01em; }
 .am-wave { color: var(--am-accent); }
 .am-lead { font-size: 19px; line-height: 1.6; color: var(--am-ink-2); max-width: 56ch; margin: 0 0 30px; }
 .am-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -74,24 +74,24 @@
 }
 .am-float sub, .am-float sup { font-size: .65em; }
 .am-float.f1 { top: 0; left: 4%; color: var(--am-accent-ink); }
-.am-float.f2 { top: 14%; right: -2%; animation-delay: -1s; color: #3a8fd9; }
+.am-float.f2 { top: 14%; right: -2%; animation-delay: -1s; color: #2476bd; }
 .am-float.f3 { bottom: 4%; left: -2%; animation-delay: -2s; font-family: Georgia, serif; font-style: italic; }
 .am-float.f4 { bottom: -2%; right: 12%; animation-delay: -3s; color: #8e5bc0; }
-.am-float.f5 { top: 46%; left: -6%; animation-delay: -4s; font-family: Georgia, serif; font-style: italic; font-size: 22px; padding: 3px 12px; color: #e39a1c; }
-.am-float.f6 { top: 52%; right: -5%; animation-delay: -5s; color: #e05d5d; }
+.am-float.f5 { top: 46%; left: -6%; animation-delay: -4s; font-family: Georgia, serif; font-style: italic; font-size: 22px; padding: 3px 12px; color: #a36500; }
+.am-float.f6 { top: 52%; right: -5%; animation-delay: -5s; color: #c94444; }
 .am-float.f7 { top: -3%; left: 40%; animation-delay: -1.5s; color: var(--am-accent-ink); font-size: 14px; }
-.am-float.f8 { top: 26%; left: -7%; animation-delay: -2.5s; color: #3a8fd9; font-size: 14px; }
+.am-float.f8 { top: 26%; left: -7%; animation-delay: -2.5s; color: #2476bd; font-size: 14px; }
 .am-float.f9 { bottom: -4%; left: 30%; animation-delay: -3.5s; color: #8e5bc0; font-size: 14px; }
-.am-float.f10 { top: 33%; right: -7%; animation-delay: -4.5s; color: #e39a1c; font-size: 14px; }
+.am-float.f10 { top: 33%; right: -7%; animation-delay: -4.5s; color: #a36500; font-size: 14px; }
 .am-float.f11 { bottom: 18%; right: -7%; animation-delay: -0.5s; color: var(--am-accent-ink); font-size: 14px; }
-.am-float.f12 { top: 68%; left: -8%; animation-delay: -5.5s; color: #e05d5d; font-size: 14px; }
+.am-float.f12 { top: 68%; left: -8%; animation-delay: -5.5s; color: #c94444; font-size: 14px; }
 @keyframes am-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
 
 /* ---------- sections ---------- */
 .am-section { padding: 64px 0; }
 .am-section + .am-section { border-top: 1px solid var(--am-line); }
 .am-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 34px; }
-.am-head h2 { font-size: 34px; font-weight: 300; margin: 0; }
+.am-head h2 { font-size: 30px; font-weight: 300; margin: 0; }
 .am-head p { margin: 0; color: var(--am-muted); font-size: 15px; }
 
 /* ---------- journey ---------- */
@@ -170,7 +170,7 @@
 .am-tl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .am-tl-links a {
 	display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--am-ink-2);
-	border: 1px solid var(--am-line); border-radius: 999px; padding: 5px 12px; background: #fff;
+	height: 32px; line-height: 1; border: 1px solid var(--am-line); border-radius: 8px; padding: 0 10px; background: #fff;
 	transition: border-color .2s, color .2s, background .2s;
 }
 .am-tl-links a .fa { color: var(--am-accent); font-size: 14px; }
@@ -194,7 +194,7 @@
 .am-award h4 { font-size: 17px; font-weight: 700; margin: 0 0 6px; }
 .am-award p { font-size: 14.5px; line-height: 1.6; color: var(--am-ink-2); margin: 0 0 14px; flex: 1; }
 .am-award-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.am-cert { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--am-gold) !important; border: 1px solid #f1e6c6; border-radius: 999px; padding: 4px 11px; background: #fff; transition: background .2s, border-color .2s; }
+.am-cert { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--am-gold) !important; height: 32px; line-height: 1; border: 1px solid #f1e6c6; border-radius: 8px; padding: 0 10px; background: #fff; transition: background .2s, border-color .2s; }
 .am-cert:hover { background: #fbf0cf; border-color: #e8d59a; }
 .am-prize { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--am-gold); background: #fbf0cf; border-radius: 999px; padding: 5px 12px; }
 
@@ -221,7 +221,7 @@
 .am-svc-year:first-child { border-top: 0; padding-top: 0; }
 .am-svc-label { font-size: 24px; font-weight: 700; color: var(--am-ink); line-height: 1.1; }
 .am-svc-label span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--am-muted); margin-top: 4px; }
-.am-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.am-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .am-chip {
 	font-size: 14px; color: var(--am-ink); background: var(--bgc); border-left: 3px solid var(--c); border-radius: 6px;
 	padding: 6px 10px; transition: opacity .25s, transform .25s, box-shadow .25s;
@@ -272,7 +272,10 @@
 }
 @media (max-width: 640px) {
 	.am-wrap { padding: 0 16px; }
-	.am-hero h1 { font-size: 38px; }
+	.am-hero h1 { font-size: 34px; }
+	:is(.es-hero, .ct-hero) .am-actions { flex-wrap: nowrap; gap: 8px; }
+	:is(.es-hero, .ct-hero) .am-btn { flex: 1 1 auto; justify-content: center; padding: 11px 6px; font-size: 14.5px; white-space: nowrap; }
+	:is(.es-hero, .ct-hero) .am-btn .fa { display: none; }
 	.am-lead { font-size: 16.5px; }
 	.am-hero-photo { padding: 20px 12px; }
 	.am-float { font-size: 13px; padding: 5px 9px; }

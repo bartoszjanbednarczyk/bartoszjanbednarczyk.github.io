@@ -80,7 +80,7 @@
 .hm-links { display: flex; gap: 14px; font-size: 13.5px; font-weight: 700; }
 .hm-links .fa { margin-right: 4px; }
 .hm-ainote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; } /* same columns as .hm-papers */
-.hm-ainote-head h2 { font-size: 34px; font-weight: 300; margin: 0 0 8px; }
+.hm-ainote-head h2 { font-size: 30px; font-weight: 300; margin: 0 0 8px; }
 .hm-ainote-head p { font-size: 15px; line-height: 1.6; color: var(--am-muted); margin: 0; }
 .hm-papers-note { margin: 18px 0 0; max-width: 78ch; font-size: 15px; line-height: 1.6; color: var(--am-muted); text-wrap: pretty; }
 .hm-papers-note .fa { color: var(--am-accent); margin-right: 4px; }
@@ -118,5 +118,5 @@
 	:where(html[data-theme="dark"]) .hm-map-tabs button { background: var(--dk-surface); }
 	:where(html[data-theme="dark"]) .hm-map-tabs button + button { border-left-color: var(--dk-line-2); }
 	:where(html[data-theme="dark"]) .hm-map-tabs button[aria-pressed="true"] { color: var(--dk-on-accent); }
-	:where(html[data-theme="dark"]) .hm-map iframe { background: var(--dk-raised); }
+	:where(html[data-theme="dark"]) .hm-map iframe { background: var(--dk-raised); filter: invert(.9) hue-rotate(180deg) saturate(.6); } /* a dark map */
 }

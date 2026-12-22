@@ -56,6 +56,7 @@
 			var k = v.lastIndexOf(' ', end - 1);
 			if (k === -1) { tail += end; if (tail > MAX_TAIL) return; continue; }
 			tail += end - k - 1;
+			if (v.slice(k + 1).indexOf(NBSP) > -1) return; // the last two words are already joined in the HTML
 			if (tail === 0 || tail > MAX_TAIL) return;
 			// glue the last two words and keep hyphenated final words in one piece
 			var prev = v.lastIndexOf(' ', k - 1);

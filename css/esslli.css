@@ -70,7 +70,7 @@
 .es-pdf {
 	grid-column: 2; justify-self: start; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
 	font-size: 13.5px; font-weight: 700; color: var(--am-ink-2) !important; background: #fff; border: 1px solid var(--am-line);
-	border-radius: 999px; padding: 6px 14px; transition: border-color .2s, color .2s, background .2s;
+	border-radius: 8px; height: 32px; padding: 0 10px; transition: border-color .2s, color .2s, background .2s;
 }
 .es-pdf .fa { color: #d9534f; font-size: 15px; }
 .es-pdf:hover { border-color: var(--c); color: var(--am-ink) !important; }
@@ -87,6 +87,8 @@
 }
 @media (max-width: 640px) {
 	.es-hero h1 { font-size: 30px; }
+	.es-lecturers { line-height: 1.5; } .es-lecturers span { display: block; margin: 0 0 8px; } .es-lecturers br { display: none; }
+	.es-sep { display: none; } .es-dates { display: block; }
 	.es-sub { font-size: 18px; }
 	.es-hero-photos { padding-bottom: 50px; }
 	.es-lecture { grid-template-columns: 36px minmax(0, 1fr); padding: 16px 14px 14px; gap: 4px 12px; }

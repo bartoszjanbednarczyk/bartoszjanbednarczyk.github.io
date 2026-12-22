@@ -22,7 +22,7 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link rel="stylesheet" href="css/style.css?v=20261222b">
     <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
@@ -36,6 +36,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/publications.css?v=20261222">
 
+    <link rel="stylesheet" href="css/rows.css?v=20261222e">
 </head>
 <body>
 
@@ -72,6 +73,13 @@
                             </a>
                         </li>
 
+                        <li class="currentmenu">
+                            <a href="publications.html">
+                                <i class="fa fa-edit"></i>
+                                <div class="text">Publications</div>
+                            </a>
+                        </li>
+
                         <li>
                             <a href="students.html">
                                 <i class="fa fa-graduation-cap"></i>
@@ -86,31 +94,10 @@
                             </a>
                         </li>
 
-                        <li class="currentmenu">
-                            <a href="publications.html">
-                                <i class="fa fa-edit"></i>
-                                <div class="text">Publications</div>
-                            </a>
-                        </li>
-
-                        <li>
+                        <li class="nav-gap">
                             <a href="mlnavigator.html">
                                 <i class="fa fa-compass"></i>
                                 <div class="text">GML Navigator</div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="teaching.html">
-                                <i class="fa fa-book"></i>
-                                <div class="text">Teaching &amp; Memes [PL]</div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="dedukcja.html">
-                                <i class="fa fa-nd" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 6.5v11M8.2 12h8.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i>
-                                <div class="text">Logika UWr [PL]</div>
                             </a>
                         </li>
 
@@ -121,7 +108,21 @@
                             </a>
                         </li>
 
+                        <li class="nav-gap">
+                            <a href="teaching.html">
+                                <i class="fa fa-book"></i>
+                                <div class="text">Teaching &amp; Memes <span class="nav-lang">PL</span></div>
+                            </a>
+                        </li>
+
                         <li>
+                            <a href="dedukcja.html">
+                                <i class="fa fa-nd" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 6.5v11M8.2 12h8.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i>
+                                <div class="text">Logika UWr <span class="nav-lang">PL</span></div>
+                            </a>
+                        </li>
+
+                        <li class="nav-gap">
                             <a href="contact.html">
                                 <i class="fa fa-socket" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.2" cy="12.6" r="1.3" fill="currentColor"/><circle cx="14.8" cy="12.6" r="1.3" fill="currentColor"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/></svg></i>
                                 <div class="text">Contact</div>
@@ -193,7 +194,7 @@
                                 </div>
                                 <div class="th-card" data-theme="count" role="button" tabindex="0" aria-pressed="false" aria-label="Show papers on Two-variable logic and counting">
                                     <div class="th-icon"><svg viewBox="0 0 72 56" aria-hidden="true">
-   <text x="20" y="27" class="th-big">∃</text><text x="31" y="17" class="th-sup">≥k</text>
+   <text x="14" y="27" class="th-big">∃</text><text x="31" y="15" class="th-sup">≥k</text>
    <path class="th-line" d="M44 12v18M50 12v18M56 12v18M62 12v18"/><path class="th-acc" d="M41 27l24-12"/>
    <path class="th-soft-line" d="M8 44h56"/><g class="th-node"><circle cx="14" cy="44" r="3.5"/><circle cx="26" cy="44" r="3.5"/><circle cx="38" cy="44" r="3.5"/></g><g class="th-soft"><circle cx="50" cy="44" r="3.5"/><circle cx="62" cy="44" r="3.5"/></g></svg></div>
                                     <h3>Two-variable logic and counting</h3>
@@ -224,6 +225,7 @@
                                     <span class="th-show"><i class="fa fa-filter"></i> <span>Show these papers</span></span>
                                 </div>
                             </div>
+                            <div class="th-panel" id="th-panel" hidden></div>
 
                         </div>
                     </div>
@@ -300,12 +302,12 @@
                     <article class="pl-card pl-conf" id="pub-aaai27" data-type="conf" data-themes="dl">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">Conference</span><span class="pl-venue-short">AAAI 2027</span></div>
-                        <h4 class="pl-title">Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite</h4>
+                        <h4 class="pl-title">Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-&#8288;Lite</h4>
                         <div class="pl-authors">Janos Arpasi, <strong>Bartosz Jan Bednarczyk</strong>, Magdalena Ortiz</div>
                         <div class="pl-venue">Proceedings of the 41st AAAI Conference on Artificial Intelligence (AAAI 2027), to appear</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>OpenReview</span></a><button class="pl-btn pl-bib" type="button" data-i="aaai27"><i class="fa fa-quote-right"></i><span>BibTeX</span></button><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="abs-aaai27"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="abs-aaai27"><h4>Abstract</h4><p>Ontology-mediated queries (OMQs) enrich incomplete data with background knowledge, provide high-level vocabularies, and unify access to heterogeneous sources. Query rewriting makes OMQ answering practical by compiling the ontology and query into a standard query that can be executed by off-the-shelf database engines. For two decades, however, query rewriting has been limited to languages ill-suited to graphs. Navigational queries cannot in general be rewritten into the traditional cores of SPARQL or Cypher, while description logics that propagate information through graphs typically have P-hard data complexity, exceeding the NL data complexity of graph query languages. The GQL and SQL/PGQ standards partially overcome this impasse, providing the nested navigation needed to capture ontology-mediated reasoning. To move beyond DL-Lite at last, we propose a stratified fragment of ELIH<sub>⊥</sub> that has NL data complexity and is rewritable into nested two-way regular path queries (N2RPQs). We prove that conjunctive nested two-way regular path queries (NC2RPQs) can be rewritten under these ontologies as equivalent unions of NC2RPQs that GQL engines can evaluate.</p></div>
+                      <div class="pl-abstract" id="abs-aaai27"><h4>Abstract</h4><p>Ontology-mediated queries (OMQs) enrich incomplete data with background knowledge, provide high-level vocabularies, and unify access to heterogeneous sources. Query rewriting makes OMQ answering practical by compiling the ontology and query into a standard query that can be executed by off-the-shelf database engines. For two decades, however, query rewriting has been limited to languages ill-suited to graphs. Navigational queries cannot in general be rewritten into the traditional cores of SPARQL or Cypher, while description logics that propagate information through graphs typically have P-hard data complexity, exceeding the NL data complexity of graph query languages. The GQL and SQL/PGQ standards partially overcome this impasse, providing the nested navigation needed to capture ontology-mediated reasoning. To move beyond DL-&#8288;Lite at last, we propose a stratified fragment of ELIH<sub>⊥</sub> that has NL data complexity and is rewritable into nested two-way regular path queries (N2RPQs). We prove that conjunctive nested two-way regular path queries (NC2RPQs) can be rewritten under these ontologies as equivalent unions of NC2RPQs that GQL engines can evaluate.</p></div>
                       <textarea class="pl-bibtex" id="bib-aaai27" readonly hidden>@inproceedings{Arpasi2027OMQ,
   author    = {Janos Arpasi and Bartosz Jan Bednarczyk and Magdalena Ortiz},
   title     = {{Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite}},
@@ -342,12 +344,12 @@
                     <article class="pl-card pl-workshop" id="pub-2" data-type="workshop" data-themes="dl">
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">Workshop</span><span class="pl-venue-short">DL 2026</span></div>
-                        <h4 class="pl-title">A Horn Extension of DL-Lite with NL Data Complexity</h4>
+                        <h4 class="pl-title">A Horn Extension of DL-&#8288;Lite with NL Data Complexity</h4>
                         <div class="pl-authors">Janos Arpasi, <strong>Bartosz Jan Bednarczyk</strong>, Magdalena Ortiz</div>
                         <div class="pl-venue">Proceedings of the 39th International Workshop on Description Logics (DL 2026)</div>
                       </div>
                       <div class="pl-assets"><a class="pl-btn" href="https://ceur-ws.org/Vol-4230/dl-paper35.pdf" target="_blank" rel="noopener"><i class="fa fa-file-pdf-o"></i><span>PDF</span></a><a class="pl-btn" href="https://ceur-ws.org/Vol-4230/" target="_blank" rel="noopener"><i class="fa fa-external-link"></i><span>Publisher</span></a><button class="pl-btn pl-bib" type="button" data-i="1"><i class="fa fa-quote-right"></i><span>BibTeX</span></button><button class="pl-btn pl-abs-btn" type="button" aria-expanded="false" aria-controls="abs-1"><span>Abstract</span><i class="fa fa-angle-down"></i></button></div>
-                      <div class="pl-abstract" id="abs-1"><h4>Abstract</h4><p>The literature on ontology-mediated query answering (OMQA) has been shaped by two key results: first-order rewritability for DL-Lite, and PTime-hardness of data complexity for essentially every description logic beyond it. This has effectively positioned DL-Lite as the only practical choice for query rewriting, restricting OMQA solutions to first-order queries and ontologies that can be rewritten into them. This AC<sup>0</sup> vs. PTime dichotomy is especially limiting if we consider that OMQA targets graph-structured data, and that standard graph query languages (including the recent ISO standards GQL and SQL/PGQ) are typically NL-complete. Towards identifying a rich Horn DL that can be rewritten into graph query languages and that can still express many ELI and DL-Lite ontologies, we introduce a stratification mechanism for ELI that controls the interaction between conjunction and recursion. In this way, we obtain ELHI<sup>⊥</sup><sub>⪯</sub>, a description logic that strictly extends the core DL-Lite, supports reachability axioms and restricted conjunction, and allows for reasoning in NL. We establish the NL upper bound via a rewriting into nested two-way regular path queries, a fragment of GQL, providing initial evidence that our ontology language is a promising candidate for extending OMQA to graph query languages.</p></div>
+                      <div class="pl-abstract" id="abs-1"><h4>Abstract</h4><p>The literature on ontology-mediated query answering (OMQA) has been shaped by two key results: first-order rewritability for DL-&#8288;Lite, and PTime-hardness of data complexity for essentially every description logic beyond it. This has effectively positioned DL-Lite as the only practical choice for query rewriting, restricting OMQA solutions to first-order queries and ontologies that can be rewritten into them. This AC<sup>0</sup> vs. PTime dichotomy is especially limiting if we consider that OMQA targets graph-structured data, and that standard graph query languages (including the recent ISO standards GQL and SQL/PGQ) are typically NL-complete. Towards identifying a rich Horn DL that can be rewritten into graph query languages and that can still express many ELI and DL-&#8288;Lite ontologies, we introduce a stratification mechanism for ELI that controls the interaction between conjunction and recursion. In this way, we obtain ELHI<sup>⊥</sup><sub>⪯</sub>, a description logic that strictly extends the core DL-&#8288;Lite, supports reachability axioms and restricted conjunction, and allows for reasoning in NL. We establish the NL upper bound via a rewriting into nested two-way regular path queries, a fragment of GQL, providing initial evidence that our ontology language is a promising candidate for extending OMQA to graph query languages.</p></div>
                       <textarea class="pl-bibtex" id="bib-1" readonly hidden>@inproceedings{Arpasi2026Horn,
   author    = {Janos Arpasi and Bartosz Jan Bednarczyk and Magdalena Ortiz},
   title     = {{A Horn Extension of DL-Lite with NL Data Complexity}},
@@ -1251,7 +1253,7 @@
     var q = document.getElementById('pl-q'), list = document.getElementById('pl-years');
     var empty = document.getElementById('pl-empty');
     var filter = 'all';
-    var theme = '', themeCards = $$('.th-card'), themePill = document.getElementById('th-active');
+    var theme = '', themeCards = $$('.th-card'), themePill = document.getElementById('th-active'), panel = document.getElementById('th-panel');
     var h = location.hash.replace('#', '');
     if (['conf', 'journal', 'workshop', 'thesis'].indexOf(h) > -1) filter = h;
 
@@ -1290,6 +1292,9 @@
         });
         if (theme) { themePill.hidden = false; themePill.querySelector('span').textContent = document.querySelector('.th-card[data-theme="' + theme + '"] h3').textContent; }
         else themePill.hidden = true;
+        var on = theme && document.querySelector('.th-card[data-theme="' + theme + '"]');
+        panel.hidden = !on;
+        if (on) panel.replaceChildren(on.querySelector('p').cloneNode(true), on.querySelector('.th-key').cloneNode(true));
     }
     function setFilter(f) { // the address keeps the chosen type, e.g. publications.html#journal
         filter = f;
@@ -1302,21 +1307,19 @@
     document.getElementById('pl-reset').addEventListener('click', function () { q.value = ''; setFilter('all'); theme = ''; apply(); });
     function pickTheme(k) {
         theme = theme === k ? '' : k; apply();
-        if (theme) document.getElementById('pl-toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     themeCards.forEach(function (c) {
         c.addEventListener('click', function (e) { if (e.target.closest('.th-key-link')) return; pickTheme(c.getAttribute('data-theme')); });
         c.addEventListener('keydown', function (e) { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickTheme(c.getAttribute('data-theme')); } });
     });
     themePill.addEventListener('click', function () { theme = ''; apply(); });
-    $$('.th-key-link').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-            e.preventDefault();
-            var card = document.querySelector(a.getAttribute('href'));
-            q.value = ''; setFilter('all'); theme = ''; apply();
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            card.classList.remove('th-flash'); void card.offsetWidth; card.classList.add('th-flash');
-        });
+    panel.addEventListener('click', function (e) {
+        var a = e.target.closest('.th-key-link'); if (!a) return;
+        e.preventDefault();
+        var card = document.querySelector(a.getAttribute('href'));
+        q.value = ''; setFilter('all'); theme = ''; apply();
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('th-flash'); void card.offsetWidth; card.classList.add('th-flash');
     });
     document.addEventListener('keydown', function (e) {
         var t = document.activeElement && document.activeElement.tagName;
@@ -1402,6 +1405,6 @@
     apply();
 })();
 </script>
-<script src="js/typography.js?v=20261006"></script>
+<script src="js/typography.js?v=20261222"></script>
 </body>
 </html>

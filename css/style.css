@@ -644,3 +644,44 @@ html[data-theme="dark"] .sb-theme .sb-theme-sun { display: block; }
 	:where(html[data-theme="dark"]) .tooltip.left .tooltip-arrow { border-left-color: var(--dk-ink); }
 	:where(html[data-theme="dark"]) .tooltip.right .tooltip-arrow { border-right-color: var(--dk-ink); }
 }
+
+/* Menu (22 December 2026): compact and grouped, fits a 13-inch laptop; a bar on phones and tablets
+ **************************************************/
+:root { --side: #272a29; }
+#sidebar { background: var(--side); }
+#profile { padding: 24px 16px 12px; }
+#profile .portrate { width: 88px; height: 88px; }
+#profile .title h2 { margin: 14px 0 5px; font-size: 21px; font-weight: 400; line-height: 1.25; }
+#profile .title h3 { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.45; color: #a6aba9; }
+ul#navigation { padding: 6px 12px 12px; }
+ul#navigation > li, ul#navigation li.currentmenu { background: none; border: 0; border-radius: 8px; transition: background .15s; }
+ul#navigation > li + li { margin-top: 1px; }
+ul#navigation > li.nav-gap { margin-top: 15px; }
+ul#navigation > li > a { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 14.5px; color: #cfd3d1; }
+ul#navigation li .fa { float: none; flex: none; width: 20px; font-size: 16px; line-height: 1; color: #929896; }
+ul#navigation li .fa-graduation-cap { font-size: 15px; } ul#navigation li .fa-university { font-size: 14px; }
+ul#navigation li .fa-home, ul#navigation li .fa-compass { font-size: 18px; }
+ul#navigation li .fa-socket svg, ul#navigation li .fa-nd svg { display: block; width: 18px; height: 18px; margin: 0 auto; }
+ul#navigation li .text { margin: 0; padding: 0; line-height: 1.2; box-shadow: none; -webkit-box-shadow: none; }
+ul#navigation li:hover, ul#navigation li:focus { background: rgba(255, 255, 255, .05); }
+ul#navigation li.currentmenu { background: rgba(255, 255, 255, .09); }
+.nav-lang { margin-left: 6px; padding: 1px 5px; border: 1px solid #565c59; border-radius: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #a6aba9; }
+#copyright { color: #a0a6a3; }
+#sidebar-footer { background: none; border-top: 1px solid rgba(255, 255, 255, .08); }
+.sb-fold { background: var(--side); }
+@media (max-width: 991px) {
+	.mobilemenu { display: flex; align-items: center; gap: 14px; top: 0; left: 0; right: 0; width: auto; height: 52px; padding: 0 16px; background: var(--side); font-size: 20px; line-height: 1; text-align: left; }
+	.mobilemenu::after { content: "Bartosz Jan Bednarczyk"; font-size: 16px; }
+	body:has(.hm-hero) .mobilemenu::after { content: "Menu"; } /* the name is the heading right below */
+	body:has(.nd-page) .mobilemenu { right: auto; width: 56px; height: 60px; background: none; } /* this page has its own bar */
+	body:has(.nd-page) .mobilemenu::after { content: none; }
+	.page:not(.nd-page), #sidebar { top: 52px; }
+	body:has(.nd-page) #sidebar { top: 0; }
+	#main :is(.am-hero, .hm-hero, .es-hero, .ct-hero, .tm-hero, .nv-hero, .pageheader) { padding-top: 32px; } /* no room needed for a floating button */
+	#main #pl-toolbar.pl-stuck .section-container { padding-left: 28px; }
+}
+@media (max-width: 640px) { #main #pl-toolbar .section-container, #main #pl-toolbar.pl-stuck .section-container { padding-left: 16px; } }
+@media screen {
+	html[data-theme="dark"] { --side: #0e1012; }
+	html[data-theme="dark"] #sidebar { box-shadow: 1px 0 0 var(--dk-line); }
+}

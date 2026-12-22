@@ -75,7 +75,7 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261222">
+    <link rel="stylesheet" href="css/style.css?v=20261222b">
     <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
@@ -88,8 +88,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/aboutme.css?v=20261222">
-    <link rel="stylesheet" href="css/home.css?v=20261222d">
+    <link rel="stylesheet" href="css/aboutme.css?v=20261222c">
+    <link rel="stylesheet" href="css/home.css?v=20261222c">
+    <link rel="stylesheet" href="css/rows.css?v=20261222e">
 </head>
 <body>
 
@@ -127,6 +128,13 @@
                         </li>
 
                         <li>
+                            <a href="publications.html">
+                                <i class="fa fa-edit"></i>
+                                <div class="text">Publications</div>
+                            </a>
+                        </li>
+
+                        <li>
                             <a href="students.html">
                                 <i class="fa fa-graduation-cap"></i>
                                 <div class="text">Students</div>
@@ -140,31 +148,10 @@
                             </a>
                         </li>
 
-                        <li>
-                            <a href="publications.html">
-                                <i class="fa fa-edit"></i>
-                                <div class="text">Publications</div>
-                            </a>
-                        </li>
-
-                        <li>
+                        <li class="nav-gap">
                             <a href="mlnavigator.html">
                                 <i class="fa fa-compass"></i>
                                 <div class="text">GML Navigator</div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="teaching.html">
-                                <i class="fa fa-book"></i>
-                                <div class="text">Teaching &amp; Memes [PL]</div>
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="dedukcja.html">
-                                <i class="fa fa-nd" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 6.5v11M8.2 12h8.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i>
-                                <div class="text">Logika UWr [PL]</div>
                             </a>
                         </li>
 
@@ -175,7 +162,21 @@
                             </a>
                         </li>
 
+                        <li class="nav-gap">
+                            <a href="teaching.html">
+                                <i class="fa fa-book"></i>
+                                <div class="text">Teaching &amp; Memes <span class="nav-lang">PL</span></div>
+                            </a>
+                        </li>
+
                         <li>
+                            <a href="dedukcja.html">
+                                <i class="fa fa-nd" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 6.5v11M8.2 12h8.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i>
+                                <div class="text">Logika UWr <span class="nav-lang">PL</span></div>
+                            </a>
+                        </li>
+
+                        <li class="nav-gap">
                             <a href="contact.html">
                                 <i class="fa fa-socket" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" focusable="false"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9.2" cy="12.6" r="1.3" fill="currentColor"/><circle cx="14.8" cy="12.6" r="1.3" fill="currentColor"/><circle cx="12" cy="8.3" r="1" fill="currentColor"/></svg></i>
                                 <div class="text">Contact</div>
@@ -230,12 +231,13 @@
                             <a class="am-btn ghost" href="aboutme.html"><i class="fa fa-user"></i> About me</a>
                         </nav>
                     </div>
-                    <aside class="hm-students">
+                </div>
+                <div class="am-wrap hm-garden"><svg class="pg" viewBox="0 -104 1084 104" width="1084" height="104" role="img" aria-label="Trees, cacti and flowers drawn as graphs" focusable="false"><g transform="translate(0 -.8)"><path class="pg-e" d="M52 -2.9L52 -19.9M52 -19.9L38 -36.9M38 -36.9L31 -53.9M38 -36.9L45 -53.9M52 -19.9L66 -36.9M66 -36.9L59 -53.9M66 -36.9L73 -53.9"/><g class="pg-n"><circle cx="38" cy="-36.9" r="2.9"/><circle cx="66" cy="-36.9" r="2.9"/><circle cx="52" cy="-19.9" r="2.9"/><circle cx="52" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="31" cy="-53.9" r="2.9"/><circle cx="45" cy="-53.9" r="2.9"/><circle cx="59" cy="-53.9" r="2.9"/><circle cx="73" cy="-53.9" r="2.9"/></g><path class="pg-e" d="M118 -2.9L118 -22.4M118 -22.4L118 -42M118 -42C103.8 -62.7 132.2 -62.7 118 -42M118 -42C133.3 -61.9 142.1 -34.9 118 -42M118 -42C141.6 -33.6 118.7 -16.9 118 -42M118 -42C117.3 -16.9 94.4 -33.6 118 -42M118 -42C93.9 -34.9 102.7 -61.9 118 -42"/><g class="pg-n"><circle cx="118" cy="-2.9" r="2.9"/><circle cx="118" cy="-22.4" r="2.9"/><circle cx="118" cy="-57.5" r="2.9"/><circle cx="132.8" cy="-46.8" r="2.9"/><circle cx="127.1" cy="-29.4" r="2.9"/><circle cx="108.9" cy="-29.4" r="2.9"/><circle cx="103.2" cy="-46.8" r="2.9"/></g><g class="pg-a"><circle cx="118" cy="-42" r="3.8"/></g><path class="pg-e" d="M177.5 -15.4A8.5 12.5 0 1 1 194.5 -15.4A8.5 12.5 0 1 1 177.5 -15.4ZM176.5 -41.4A9.5 13.5 0 1 1 195.5 -41.4A9.5 13.5 0 1 1 176.5 -41.4ZM178 -66.4A8 11.5 0 1 1 194 -66.4A8 11.5 0 1 1 178 -66.4ZM195.5 -41.4A8 5.6 -24 1 1 210.1 -47.9A8 5.6 -24 1 1 195.5 -41.4ZM204.7 -56.4A5.4 8.5 0 1 1 215.5 -56.4A5.4 8.5 0 1 1 204.7 -56.4ZM161.9 -47.9A8 5.6 24 1 1 176.5 -41.4A8 5.6 24 1 1 161.9 -47.9ZM156.7 -54.4A5.2 6.5 0 1 1 167.1 -54.4A5.2 6.5 0 1 1 156.7 -54.4Z"/><g class="pg-n"><circle cx="177.5" cy="-15.4" r="2.9"/><circle cx="194.5" cy="-15.4" r="2.9"/><circle cx="178" cy="-66.4" r="2.9"/><circle cx="194" cy="-66.4" r="2.9"/><circle cx="186" cy="-77.9" r="2.9"/><circle cx="210.1" cy="-64.9" r="2.9"/><circle cx="161.9" cy="-60.9" r="2.9"/></g><g class="pg-a"><circle cx="186" cy="-2.9" r="2.9"/><circle cx="186" cy="-27.9" r="2.9"/><circle cx="176.5" cy="-41.4" r="2.9"/><circle cx="195.5" cy="-41.4" r="2.9"/><circle cx="186" cy="-54.9" r="2.9"/><circle cx="210.1" cy="-47.9" r="2.9"/><circle cx="161.9" cy="-47.9" r="2.9"/></g><path class="pg-e" d="M290 -2.9L290 -20.9M290 -20.9L270 -38.9M270 -38.9L258 -56.9M258 -56.9L250 -74.9M258 -56.9L266 -74.9M270 -38.9L282 -56.9M290 -20.9L310 -38.9M310 -38.9L298 -56.9M310 -38.9L322 -56.9M322 -56.9L314 -74.9M322 -56.9L330 -74.9"/><g class="pg-n"><circle cx="258" cy="-56.9" r="2.9"/><circle cx="270" cy="-38.9" r="2.9"/><circle cx="322" cy="-56.9" r="2.9"/><circle cx="310" cy="-38.9" r="2.9"/><circle cx="290" cy="-20.9" r="2.9"/><circle cx="290" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="250" cy="-74.9" r="2.9"/><circle cx="266" cy="-74.9" r="2.9"/><circle cx="282" cy="-56.9" r="2.9"/><circle cx="298" cy="-56.9" r="2.9"/><circle cx="314" cy="-74.9" r="2.9"/><circle cx="330" cy="-74.9" r="2.9"/></g><path class="pg-e" d="M364 -2.9L357 -17.9M364 -2.9L371 -17.9"/><g class="pg-n"><circle cx="364" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="357" cy="-17.9" r="2.9"/><circle cx="371" cy="-17.9" r="2.9"/></g><path class="pg-e" d="M411 -2.9L410 -18.4M410 -18.4L408 -34M408 -34C395.7 -51.2 420.3 -51.2 408 -34M408 -34C420.6 -51 428.1 -27.6 408 -34M408 -34C428 -27.3 408.2 -12.9 408 -34M408 -34C407.8 -12.9 388 -27.3 408 -34M408 -34C387.9 -27.6 395.4 -51 408 -34"/><g class="pg-n"><circle cx="411" cy="-2.9" r="2.9"/><circle cx="410" cy="-18.4" r="2.9"/><circle cx="408" cy="-46.9" r="2.9"/><circle cx="420.3" cy="-38" r="2.9"/><circle cx="415.6" cy="-23.6" r="2.9"/><circle cx="400.4" cy="-23.6" r="2.9"/><circle cx="395.7" cy="-38" r="2.9"/></g><g class="pg-a"><circle cx="408" cy="-34" r="3.8"/></g><path class="pg-e" d="M456 -2.9L456.5 -19.9M456.5 -19.9L457.6 -37M457.6 -37L459 -54M459 -54C459.6 -80.4 481.5 -67.7 459 -54M459 -54C482.2 -66.7 482.2 -41.3 459 -54M459 -54C481.5 -40.3 459.6 -27.6 459 -54M459 -54C458.4 -27.6 436.5 -40.3 459 -54M459 -54C435.8 -41.3 435.8 -66.7 459 -54M459 -54C436.5 -67.7 458.4 -80.4 459 -54"/><g class="pg-n"><circle cx="456" cy="-2.9" r="2.9"/><circle cx="456.5" cy="-19.9" r="2.9"/><circle cx="457.6" cy="-37" r="2.9"/><circle cx="467.7" cy="-69" r="2.9"/><circle cx="476.4" cy="-54" r="2.9"/><circle cx="467.7" cy="-39" r="2.9"/><circle cx="450.3" cy="-39" r="2.9"/><circle cx="441.6" cy="-54" r="2.9"/><circle cx="450.3" cy="-69" r="2.9"/></g><g class="pg-a"><circle cx="459" cy="-54" r="3.8"/></g><path class="pg-e" d="M520 -14.4A8 11.5 0 1 1 536 -14.4A8 11.5 0 1 1 520 -14.4ZM519.5 -37.9A8.5 12 0 1 1 536.5 -37.9A8.5 12 0 1 1 519.5 -37.9ZM506.3 -20.5A7.5 5.2 24 1 1 520 -14.4A7.5 5.2 24 1 1 506.3 -20.5ZM501.3 -28.5A5 8 0 1 1 511.3 -28.5A5 8 0 1 1 501.3 -28.5Z"/><g class="pg-n"><circle cx="536" cy="-14.4" r="2.9"/><circle cx="519.5" cy="-37.9" r="2.9"/><circle cx="536.5" cy="-37.9" r="2.9"/><circle cx="528" cy="-49.9" r="2.9"/><circle cx="506.3" cy="-36.5" r="2.9"/></g><g class="pg-a"><circle cx="528" cy="-2.9" r="2.9"/><circle cx="520" cy="-14.4" r="2.9"/><circle cx="528" cy="-25.9" r="2.9"/><circle cx="506.3" cy="-20.5" r="2.9"/></g><path class="pg-e" d="M632 -2.9L632 -21.9M632 -21.9L603.9 -40.9M603.9 -40.9L588.9 -59.9M588.9 -59.9L581.4 -78.9M588.9 -59.9L596.4 -78.9M603.9 -40.9L618.9 -59.9M618.9 -59.9L611.4 -78.9M618.9 -59.9L626.4 -78.9M632 -21.9L660.1 -40.9M660.1 -40.9L648.9 -59.9M648.9 -59.9L641.4 -78.9M648.9 -59.9L656.4 -78.9M660.1 -40.9L671.4 -59.9"/><g class="pg-n"><circle cx="588.9" cy="-59.9" r="2.9"/><circle cx="618.9" cy="-59.9" r="2.9"/><circle cx="603.9" cy="-40.9" r="2.9"/><circle cx="648.9" cy="-59.9" r="2.9"/><circle cx="660.1" cy="-40.9" r="2.9"/><circle cx="632" cy="-21.9" r="2.9"/><circle cx="632" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="581.4" cy="-78.9" r="2.9"/><circle cx="596.4" cy="-78.9" r="2.9"/><circle cx="611.4" cy="-78.9" r="2.9"/><circle cx="626.4" cy="-78.9" r="2.9"/><circle cx="641.4" cy="-78.9" r="2.9"/><circle cx="656.4" cy="-78.9" r="2.9"/><circle cx="671.4" cy="-59.9" r="2.9"/></g><path class="pg-e" d="M722 -14.9A8 12 0 1 1 738 -14.9A8 12 0 1 1 722 -14.9ZM721 -39.9A9 13 0 1 1 739 -39.9A9 13 0 1 1 721 -39.9ZM721.5 -64.9A8.5 12 0 1 1 738.5 -64.9A8.5 12 0 1 1 721.5 -64.9ZM723 -86.9A7 10 0 1 1 737 -86.9A7 10 0 1 1 723 -86.9ZM739 -39.9A8 5.6 -24 1 1 753.6 -46.4A8 5.6 -24 1 1 739 -39.9ZM748.2 -55.4A5.4 9 0 1 1 759 -55.4A5.4 9 0 1 1 748.2 -55.4ZM707.8 -71A7.5 5.2 24 1 1 721.5 -64.9A7.5 5.2 24 1 1 707.8 -71ZM702.8 -77.5A5 6.5 0 1 1 712.8 -77.5A5 6.5 0 1 1 702.8 -77.5Z"/><g class="pg-n"><circle cx="722" cy="-14.9" r="2.9"/><circle cx="738" cy="-14.9" r="2.9"/><circle cx="721" cy="-39.9" r="2.9"/><circle cx="738.5" cy="-64.9" r="2.9"/><circle cx="723" cy="-86.9" r="2.9"/><circle cx="737" cy="-86.9" r="2.9"/><circle cx="730" cy="-96.9" r="2.9"/><circle cx="753.6" cy="-64.4" r="2.9"/><circle cx="707.8" cy="-84" r="2.9"/></g><g class="pg-a"><circle cx="730" cy="-2.9" r="2.9"/><circle cx="730" cy="-26.9" r="2.9"/><circle cx="739" cy="-39.9" r="2.9"/><circle cx="730" cy="-52.9" r="2.9"/><circle cx="721.5" cy="-64.9" r="2.9"/><circle cx="730" cy="-76.9" r="2.9"/><circle cx="753.6" cy="-46.4" r="2.9"/><circle cx="707.8" cy="-71" r="2.9"/></g><path class="pg-e" d="M796 -2.9L797.3 -21.4M797.3 -21.4L800 -40M800 -40C786.6 -59.6 813.4 -59.6 800 -40M800 -40C814.5 -58.8 822.8 -33.3 800 -40M800 -40C822.4 -32 800.7 -16.2 800 -40M800 -40C799.3 -16.2 777.6 -32 800 -40M800 -40C777.2 -33.3 785.5 -58.8 800 -40"/><g class="pg-n"><circle cx="796" cy="-2.9" r="2.9"/><circle cx="797.3" cy="-21.4" r="2.9"/><circle cx="800" cy="-54.7" r="2.9"/><circle cx="814" cy="-44.5" r="2.9"/><circle cx="808.6" cy="-28.1" r="2.9"/><circle cx="791.4" cy="-28.1" r="2.9"/><circle cx="786" cy="-44.5" r="2.9"/></g><g class="pg-a"><circle cx="800" cy="-40" r="3.8"/></g><path class="pg-e" d="M858 -2.9L858 -18.9M858 -18.9L846.8 -34.9M858 -18.9L869.2 -34.9M869.2 -34.9L861.8 -50.9M869.2 -34.9L876.8 -50.9"/><g class="pg-n"><circle cx="869.2" cy="-34.9" r="2.9"/><circle cx="858" cy="-18.9" r="2.9"/><circle cx="858" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="846.8" cy="-34.9" r="2.9"/><circle cx="861.8" cy="-50.9" r="2.9"/><circle cx="876.8" cy="-50.9" r="2.9"/></g><path class="pg-e" d="M928 -2.9L927.3 -18.6M927.3 -18.6L925.9 -34.3M925.9 -34.3L924 -50M924 -50C924.6 -75.1 945.4 -63 924 -50M924 -50C946 -62 946 -38 924 -50M924 -50C945.4 -37 924.6 -24.9 924 -50M924 -50C923.4 -24.9 902.6 -37 924 -50M924 -50C902 -38 902 -62 924 -50M924 -50C902.6 -63 923.4 -75.1 924 -50"/><g class="pg-n"><circle cx="928" cy="-2.9" r="2.9"/><circle cx="927.3" cy="-18.6" r="2.9"/><circle cx="925.9" cy="-34.3" r="2.9"/><circle cx="932.3" cy="-64.3" r="2.9"/><circle cx="940.5" cy="-50" r="2.9"/><circle cx="932.3" cy="-35.7" r="2.9"/><circle cx="915.7" cy="-35.7" r="2.9"/><circle cx="907.5" cy="-50" r="2.9"/><circle cx="915.7" cy="-64.3" r="2.9"/></g><g class="pg-a"><circle cx="924" cy="-50" r="3.8"/></g><path class="pg-e" d="M1018 -2.9L1018 -21.8M1018 -21.8L999.2 -39.8M999.2 -39.8L991.8 -57.8M999.2 -39.8L1006.8 -57.8M1018 -21.8L1036.8 -39.8M1036.8 -39.8L1021.8 -57.8M1036.8 -39.8L1036.8 -57.8M1036.8 -39.8L1051.8 -57.8"/><g class="pg-n"><circle cx="999.2" cy="-39.8" r="2.9"/><circle cx="1036.8" cy="-39.8" r="2.9"/><circle cx="1018" cy="-21.8" r="2.9"/><circle cx="1018" cy="-2.9" r="2.9"/></g><g class="pg-a"><circle cx="991.8" cy="-57.8" r="2.9"/><circle cx="1006.8" cy="-57.8" r="2.9"/><circle cx="1021.8" cy="-57.8" r="2.9"/><circle cx="1036.8" cy="-57.8" r="2.9"/><circle cx="1051.8" cy="-57.8" r="2.9"/></g></g></svg></div>
+            </header>
+            <div class="hm-band"><div class="am-wrap"><aside class="hm-students">
                         <h2>Prospective students</h2>
                         <p>I am actively looking for prospective Master’s and PhD students interested in joint research on the complexity and decidability of logics. Drop me a line if you are interested (some modest scholarships are available). <a href="students.html">Past theses&nbsp;→</a></p>
-                    </aside>
-                </div>
-            </header>
+                    </aside></div></div>
 
             <section class="am-section" aria-label="News and contact">
                 <div class="am-wrap hm-grid">
@@ -246,7 +248,7 @@
                         <li><time datetime="2026-12-13">13 Dec 2026</time><p>Honestly, I’m scared of how powerful AI has become. In under an hour, Astra&nbsp;6.3 produced an ingenious and correct proof that finite and unrestricted UCQ entailment over ALCOIQ are both Ackermann-complete, which I find quite unexpected (<a href="others/Bednarczyk-Complexity-of-Querying-ALCOIQ.pdf" target="_blank" rel="noopener">draft</a>).</p></li>
                         <li><time datetime="2026-12-11">11 Dec 2026</time><p>This week I submitted a new paper from pre-&#8288;Astra-&#8288;6.3 times, <a href="others/Bednarczyk-XML-Streamability-Undecidable.pdf" target="_blank" rel="noopener"><em>XML-Streamability is Undecidable</em></a> (now on <a href="https://arxiv.org/abs/2612.19827" target="_blank" rel="noopener">arXiv</a>; Lean formalisation on <a href="https://laxarchive.org/lax-696206/" target="_blank" rel="noopener">Lax</a>). It settles an open question of Segoufin and Sirangelo (ICDT&nbsp;2007). The key idea of the proof came from AI models, but I believe I played an important role in creating the paper.</p></li>
                         <li><time datetime="2026-12-08">8 Dec 2026</time><p>My paper with Mikołaj Swoboda, <a href="https://arxiv.org/abs/2610.15632" target="_blank" rel="noopener"><em>Towards Finite Satisfiability of PDL with Loops</em></a>, was accepted to ICALP&nbsp;2027.</p></li>
-                        <li><time datetime="2026-12-01">1 Dec 2026</time><p>My paper with Janos Arpasi and Magdalena Ortiz, <a href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><em>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite</em></a>, was accepted to AAAI&nbsp;2027.</p></li>
+                        <li><time datetime="2026-12-01">1 Dec 2026</time><p>My paper with Janos Arpasi and Magdalena Ortiz, <a href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><em>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-&#8288;Lite</em></a>, was accepted to AAAI&nbsp;2027.</p></li>
                         <li><time datetime="2026-10-16">16 Oct 2026</time><p>New paper with Daumantas Kojelis and Krzysztof Szymański, <a href="https://arxiv.org/abs/2610.20937" target="_blank" rel="noopener"><em>Two Variables and Two-Dimensional Structures</em></a>, is now on arXiv (under submission). We settle the three remaining open cases of finite satisfiability for FO<sup>2</sup> over two-dimensional structures. Part of the results come from Krzysztof’s bachelor’s thesis, written under my supervision in&nbsp;Wrocław.</p></li>
                         <li><time datetime="2026-10-14">14 Oct 2026</time><p>New paper with Mikołaj Swoboda, <a href="https://arxiv.org/abs/2610.15632" target="_blank" rel="noopener"><em>Towards Finite Satisfiability of PDL with Loops</em></a>, is now on arXiv (under submission). We show that finite satisfiability is ExpTime-complete for a fragment of LoopPDL. The result for full LoopPDL will be submitted to LICS&nbsp;2027.</p></li>
                         <li><time datetime="2026-10-06">6 Oct 2026</time><p>The new version of this page is finally&nbsp;out.</p></li>
@@ -324,7 +326,7 @@
                         </li>
                         <li class="hm-paper am-reveal">
                             <div class="hm-venue">AAAI 2027</div>
-                            <h3>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-Lite</h3>
+                            <h3>Ontology Mediated Queries for Property Graphs: Rewritability Beyond DL-&#8288;Lite</h3>
                             <p class="hm-authors">Janos Arpasi, <strong>Bartosz Jan Bednarczyk</strong>, Magdalena Ortiz</p>
                             <div class="hm-links"><a href="https://openreview.net/forum?id=mDf3Yr7E7V" target="_blank" rel="noopener"><i class="fa fa-external-link"></i>OpenReview</a></div>
                         </li>
@@ -396,6 +398,6 @@
     els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="js/typography.js?v=20261006"></script>
+<script src="js/typography.js?v=20261222"></script>
 </body>
 </html>

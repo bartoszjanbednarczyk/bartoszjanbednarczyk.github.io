@@ -312,12 +312,13 @@
 .nv-comment a:hover { text-decoration: underline; }
 
 /* complexity colours (shared by badges and legend) */
-[data-c="np"]    { background: #e7f8f1 !important; color: #027a50 !important; }
-[data-c="ps"]    { background: #e8f0fb !important; color: #1d4f91 !important; }
-[data-c="exp"]   { background: #fdf2dc !important; color: #8a5a00 !important; }
-[data-c="nexp"]  { background: #fde8dc !important; color: #9a3b0a !important; }
-[data-c="twoexp"] { background: #fbe6f1 !important; color: #9b1f63 !important; }
-[data-c="undec"] { background: #fbe4e6 !important; color: #a1182a !important; }
+/* one scale: the harder, the darker (in the dark theme: the harder, the lighter) */
+[data-c="np"]    { background: #e4f5ed !important; color: #04573a !important; }
+[data-c="ps"]    { background: #c2e8d8 !important; color: #044a32 !important; }
+[data-c="exp"]   { background: #95d5ba !important; color: #033a27 !important; }
+[data-c="nexp"]  { background: #5fbd97 !important; color: #02291b !important; }
+[data-c="twoexp"] { background: #1c7353 !important; color: #fff !important; }
+[data-c="undec"] { background: #242827 !important; color: #fff !important; }
 
 .nv-legend {
 	display: flex;
@@ -348,7 +349,7 @@
 	margin-bottom: 24px;
 }
 .nv-refs-head h2 {
-	font-size: 32px;
+	font-size: 30px;
 	font-weight: 300;
 	margin: 0;
 }
@@ -517,12 +518,12 @@
 	:where(html[data-theme="dark"]) .nv-reset, :where(html[data-theme="dark"]) .nv-reset:focus { border-color: var(--dk-control); }
 	:where(html[data-theme="dark"]) .nv-reset:hover { background: var(--dk-ink); color: var(--dk-on-hue); border-color: var(--dk-ink); }
 	:where(html[data-theme="dark"]) .nv-badge { background: var(--dk-raised); color: var(--dk-ink); }
-	:where(html[data-theme="dark"]) [data-c="np"]    { background: #15332a !important; color: #5fe3b0 !important; }
-	:where(html[data-theme="dark"]) [data-c="ps"]    { background: #172a40 !important; color: #8cc0f5 !important; }
-	:where(html[data-theme="dark"]) [data-c="exp"]   { background: #33280f !important; color: #f2c467 !important; }
-	:where(html[data-theme="dark"]) [data-c="nexp"]  { background: #3a2216 !important; color: #f7a77a !important; }
-	:where(html[data-theme="dark"]) [data-c="twoexp"] { background: #3a1a2c !important; color: #f29bc8 !important; }
-	:where(html[data-theme="dark"]) [data-c="undec"] { background: #3d1a1f !important; color: #f7949f !important; }
+	:where(html[data-theme="dark"]) [data-c="np"]    { background: #16302a !important; color: #a5e6ca !important; }
+	:where(html[data-theme="dark"]) [data-c="ps"]    { background: #1c4637 !important; color: #b9efd7 !important; }
+	:where(html[data-theme="dark"]) [data-c="exp"]   { background: #265f4b !important; color: #d3f7e6 !important; }
+	:where(html[data-theme="dark"]) [data-c="nexp"]  { background: #54b38e !important; color: #02251a !important; }
+	:where(html[data-theme="dark"]) [data-c="twoexp"] { background: #93dcbd !important; color: #02251a !important; }
+	:where(html[data-theme="dark"]) [data-c="undec"] { background: #f0f2f1 !important; color: #141619 !important; }
 	:where(html[data-theme="dark"]) .nv-legend .sep { color: var(--dk-muted); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain:hover { box-shadow: 0 10px 24px -16px var(--dk-shadow); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubauthor { color: var(--dk-ink-2); }
