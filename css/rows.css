@@ -211,7 +211,7 @@ button.pl-btn { color: var(--n-muted); }
 .pl-abs-btn .fa { margin-left: 0; }
 @media (max-width: 640px) { .pl-assets { margin-top: 8px; } .pl-btn, .pl-abs-btn { padding: 0 10px; } }
 
-/* About me (aboutme.html): header, timeline and biography. The rest of the page keeps its cards and colours (aboutme.css).
+/* About me (aboutme.html): header and timeline. The biography and the rest of the page keep their cards and colours (aboutme.css).
  **************************************************/
 .am-hero:not(.hm-hero) { background: var(--n-head); border-bottom: 1px solid var(--n-line); }
 .am-hero:not(.hm-hero) h1 { font-size: var(--n-h1); line-height: 1.1; }
@@ -224,10 +224,6 @@ button.pl-btn { color: var(--n-muted); }
 .am-flag { position: absolute; right: -10px; bottom: -4px; border-radius: 2.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 0 0 3px var(--n-page); }
 .am-stop-year { letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--n-muted); }
 .am-stop-what { font-size: 14px; }
-.am-chapters { gap: 40px 56px; } .am-chapter { padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
-.am-chapter:hover { box-shadow: none; transform: none; } .am-chapter-num { display: none; }
-.am-chapter h3 { margin: 0 0 8px; font-size: 20px; } .am-chapter-body p:last-child, .am-chapter-body > p { font-size: 16px; line-height: 1.65; }
-.am-tags { gap: 4px 0; } .am-tags li, .am-tags li:hover { padding: 0; background: none; font-size: 15px; font-weight: 400; color: var(--n-muted); } .am-tags { overflow-x: clip; } .am-tags li { position: relative; margin: 0 20px 0 0; } .am-tags li::before { content: "·"; position: absolute; left: -12px; }
 @media (max-width: 640px) {
 	.am-hero .am-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
 	.am-hero .am-btn { flex: 1 1 auto; justify-content: center; padding: 11px 8px; font-size: 14.5px; white-space: nowrap; } .am-hero .am-btn .fa { display: none; }
