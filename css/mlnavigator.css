@@ -435,6 +435,9 @@
 	background: #f1f1f1;
 	color: #555;
 }
+/* the same colours as the types of papers on publications.html */
+.nv .pitems .pubcite .nv-conf { background: #e6f0fb; color: #1d4f91; }
+.nv .pitems .pubcite .nv-journal { background: #f1eafb; color: #5b2d91; }
 .nv .pitems .pubmain .pubassets {
 	top: 50%;
 	bottom: auto;
@@ -558,6 +561,8 @@
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain:hover { box-shadow: 0 10px 24px -16px var(--dk-shadow); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubauthor { color: var(--dk-ink-2); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubcite .label { background: var(--dk-raised); color: var(--dk-ink-2); }
+	:where(html[data-theme="dark"]) .nv .pitems .pubcite .nv-conf { background: #1b2f47; color: #a3cbf6; }
+	:where(html[data-theme="dark"]) .nv .pitems .pubcite .nv-journal { background: #2f2342; color: #d0b3f5; }
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain .pubassets a,
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain .pubassets a.pubcollapse { background: var(--dk-raised); color: var(--dk-ink-2); }
 	:where(html[data-theme="dark"]) .nv .pitems .pubmain .pubassets a:hover,
