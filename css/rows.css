@@ -42,7 +42,7 @@
 }
 .pl-card:hover { box-shadow: none; transform: none; }
 .pl-body { display: contents; }
-.pl-card > .pg { grid-column: 1; grid-row: 1 / span 6; margin-top: 3px; } /* a drawing for every paper */
+.pl-card > .pg { --n-accent: var(--c); --n-link: var(--c2); grid-column: 1; grid-row: 1 / span 6; margin-top: 3px; } /* a drawing for every paper, green replaced by the colour of its type */
 .pl-meta { grid-column: 2; grid-row: 1 / span 6; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 3px; margin: 0; padding-top: 2px; }
 .pl-venue-short { order: 1; font-size: 15px; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--n-ink); }
 .pl-type { order: 2; margin-top: 3px; padding: 3px 9px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: none; line-height: 1.35; }
@@ -122,6 +122,8 @@ button.pl-btn { color: var(--n-muted); }
 	html[data-theme="dark"] :is(.pl-card, .pl-chip[data-f="conf"]) { --c1: #1b2f47; --c2: #a3cbf6; } html[data-theme="dark"] :is(.pl-journal, .pl-chip[data-f="journal"]) { --c1: #2f2342; --c2: #d0b3f5; }
 	html[data-theme="dark"] :is(.pl-workshop, .pl-chip[data-f="workshop"]) { --c1: #3a2d12; --c2: #f3cb7a; } html[data-theme="dark"] :is(.pl-thesis, .pl-chip[data-f="thesis"]) { --c1: #42212a; --c2: #f6a9ae; }
 }
+
+@media screen { html[data-theme="dark"] .am-flag { box-shadow: 0 0 0 1px rgba(255, 255, 255, .28), 0 0 0 3px var(--n-page); } }
 
 /* ---------- print: a gap before the printed link address ---------- */
 @media print { .pl-btn[href]::after { margin-left: 5px; } }
@@ -219,6 +221,7 @@ button.pl-btn { color: var(--n-muted); }
 .am-journey-sec { background: none; }
 .am-journey::before { border-top: 1px solid var(--n-line); }
 .am-stop-dot { width: 44px; height: 44px; border: 1px solid var(--n-line); color: var(--n-muted); }
+.am-flag { position: absolute; right: -10px; bottom: -4px; border-radius: 2.5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 0 0 3px var(--n-page); }
 .am-stop-year { letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--n-muted); }
 .am-stop-what { font-size: 14px; }
 .am-chapters { gap: 40px 56px; } .am-chapter { padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }

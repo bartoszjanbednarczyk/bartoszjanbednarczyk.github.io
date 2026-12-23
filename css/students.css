@@ -26,8 +26,11 @@
 #students .st-join .st-topics { justify-self: start; max-width: 100%; margin-bottom: 26px; padding: 10px 14px; border-color: var(--s-join-line); border-radius: 8px; }
 #students .st-plants { grid-column: 2; grid-row: 1 / span 3; align-self: end; line-height: 0; }
 #students .st-plants svg { width: 236px; height: auto; overflow: visible; }
-.st-plants .pg-e { fill: none; stroke: var(--s-graph); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.st-plants .pg-n circle { fill: var(--s-card); stroke: var(--s-graph); stroke-width: 1.5; } .st-plants .pg-a circle { fill: var(--s-accent); }
+/* drawings, as in rows.css: grey lines, hollow nodes, green nodes and lines */
+.pg { display: block; overflow: visible; }
+.pg-e { fill: none; stroke: var(--s-graph); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pg-n circle { fill: var(--s-card); stroke: var(--s-graph); stroke-width: 1.5; } .pg-a circle { fill: var(--s-accent); }
+.pg-g { stroke: var(--s-accent); } .pg-d { stroke-width: 1; stroke-dasharray: 2 2.5; }
 /* current students */
 #students .st-now { margin-top: 34px; padding: 0; border: 0; background: none; box-shadow: none; }
 #students .st-now h3 { margin-bottom: 16px; font-size: 24px; font-weight: 300; }
@@ -60,7 +63,9 @@ html[data-theme="dark"] .s-msc { --a1: var(--dk-purple); --a2: #1c1230; } html[d
 #students .pl-card { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--s-line); border-top: 3px solid var(--c); border-radius: 12px; background: var(--s-card); box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
 #students .pl-card:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .3); }
 #students .pl-card:has(.pl-open) { grid-column: 1 / -1; transform: none; }
+#students .pl-card > .pg { --s-accent: var(--c); position: absolute; top: 18px; right: 18px; pointer-events: none; } /* a drawing for every thesis, green replaced by the colour of the degree */
 #students .pl-body { flex: 1; padding: 16px 20px 12px; }
+#students .pl-meta, #students .pl-title { padding-right: 74px; }
 #students .pl-meta { margin-bottom: 9px; gap: 6px 10px; }
 #students .pl-type { padding: 4px 10px; border-radius: 999px; background: var(--c1); color: var(--c2); font-size: 12px; letter-spacing: .03em; text-transform: none; line-height: 1.3; }
 #students .pl-venue-short { font-size: 13.5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
@@ -72,18 +77,23 @@ html[data-theme="dark"] .s-msc { --a1: var(--dk-purple); --a2: #1c1230; } html[d
 #students .pl-btn:hover, #students .pl-btn:focus-visible, #students .pl-abs-btn[aria-expanded="true"] { border-color: var(--s-accent); background: var(--phd); color: var(--phd-ink); }
 #students .pl-abstract { padding: 0 20px 18px; border: 0; } #students .pl-abstract h4 { display: none; } #students .pl-abstract p { color: var(--s-ink-2); text-align: left; max-width: 80ch; }
 #students .pl-supnote { max-width: none; margin: 4px 0 0 128px; border-top-color: var(--s-line); }
+@media (max-width: 1300px) { /* narrow cards: the degree and the date next to the drawing, the title under them */
+	#students .pl-meta { flex-direction: column; align-items: flex-start; gap: 6px; min-height: 48px; } #students .pl-title { padding-right: 0; }
+}
+@media (max-width: 1080px) { /* the year above the cards */
+	#students .pl-year { grid-template-columns: 1fr; } #students .pl-year-head { display: flex; align-items: baseline; gap: 12px; padding: 0 0 12px; } #students .pl-year-count { margin: 0; }
+	#students .pl-supnote { margin-left: 0; }
+}
 @media (max-width: 991px) {
 	#students .pageheader { padding: 32px 0 28px; } #students .section-container { padding: 0 28px; }
 	#students .st-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	#students .pl-year { grid-template-columns: 1fr; } #students .pl-year-head { display: flex; align-items: baseline; gap: 12px; padding: 0 0 12px; } #students .pl-year-count { margin: 0; }
-	#students .pl-supnote { margin-left: 0; }
 }
 @media (max-width: 700px) {
 	#students .section-container { padding: 0 16px; } #students .headercontent .title { font-size: 34px; }
 	#students .st-people, #students .pl-year-items { grid-template-columns: minmax(0, 1fr); } #students .st-people { gap: 10px; }
 	#students .st-join { grid-template-columns: 1fr; padding: 20px 18px 0; } #students .st-join .st-topics { margin-bottom: 18px; } #students .st-plants { grid-column: 1; grid-row: auto; justify-self: end; } #students .st-plants svg { width: 190px; }
 	#students #pl-toolbar { position: static; padding: 16px 0 8px !important; }
-	#students .pl-body { padding: 15px 16px 11px; } #students .pl-assets { padding: 0 16px 15px; } #students .pl-abs-btn { flex: none; } #students .pl-abstract { padding: 0 16px 16px; }
+	#students .pl-card > .pg { top: 16px; right: 16px; } #students .pl-body { padding: 15px 16px 11px; } #students .pl-assets { padding: 0 16px 15px; } #students .pl-abs-btn { flex: none; } #students .pl-abstract { padding: 0 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { #students .pl-card { transition: none; } #students .pl-card:hover { transform: none; } }
 @media screen {

@@ -89,7 +89,7 @@
         @media (max-width: 900px) { .st-cards { grid-template-columns: 1fr; } }
         .pl-student .fa { color: #bbb; margin-right: 4px; font-size: 13px; }
     </style>
-    <link rel="stylesheet" href="css/students.css?v=20261222">
+    <link rel="stylesheet" href="css/students.css?v=20261223">
 </head>
 <body>
 
@@ -311,12 +311,33 @@
                         </div>
                     </div>
 
+                    <!-- drawings of the theses (60 x 46), used by the cards through <use href="#pic-…">; a thesis that led to a paper has the drawing of that paper from publications.html -->
+                    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+                        <g id="pic-two-dim"><path class="pg-e" d="M8 42V5M4 38h50M5 8.5 8 5l3 3.5M50.5 35l3.5 3-3.5 3"/><path class="pg-e pg-d" d="M24 13v25M24 13H8M42 30v8M42 30H8"/><g class="pg-n"><circle cx="16" cy="25" r="2.6"/><circle cx="33" cy="20" r="2.6"/><circle cx="50" cy="8.5" r="2.6"/></g><g class="pg-a"><circle cx="24" cy="13" r="3.2"/><circle cx="42" cy="30" r="3.2"/></g></g>
+                        <g id="pic-forward"><rect class="pg-e pg-g" x="10.5" y="13" width="39" height="20" rx="10"/><path class="pg-e" d="M7.9 23L13.1 23M10.1 24.6L13.1 23L10.1 21.4M20.4 23L25.6 23M22.6 24.6L25.6 23L22.6 21.4M32.9 23L38.1 23M35.1 24.6L38.1 23L35.1 21.4M45.4 23L50.6 23M47.6 24.6L50.6 23L47.6 21.4"/><g class="pg-n"><circle cx="5" cy="23" r="2.9"/><circle cx="55" cy="23" r="2.9"/></g><g class="pg-a"><circle cx="17.5" cy="23" r="2.9"/><circle cx="30" cy="23" r="2.9"/><circle cx="42.5" cy="23" r="2.9"/></g></g>
+                        <g id="pic-game"><path class="pg-e" d="M13 9L5 36M13 9L20 36M47 9L36 36M47 9L46 36M47 9L56 36"/><path class="pg-e pg-d" d="M13 9h34M20 36h16"/><g class="pg-n"><circle cx="13" cy="9" r="2.9"/><circle cx="47" cy="9" r="2.9"/><circle cx="5" cy="36" r="2.9"/><circle cx="46" cy="36" r="2.9"/><circle cx="56" cy="36" r="2.9"/></g><g class="pg-a"><circle cx="20" cy="36" r="2.9"/><circle cx="36" cy="36" r="2.9"/></g></g>
+                        <g id="pic-loops"><path class="pg-e" d="M26.9 37.8L17 30.6M21.2 31.1L17 30.6L18.8 34.3M14.3 25.1L18.3 12.6M19.1 16.7L18.3 12.6L15.3 15.5M22.6 8.3L35.8 8.3M32.1 10.4L35.8 8.3L32.1 6.3M41.2 11.1L45.3 23.6M42.2 20.7L45.3 23.6L46 19.5M44.3 29.6L34.4 36.8M36.2 33L34.4 36.8L38.5 36.3"/><g class="pg-n"><circle cx="13.4" cy="27.9" r="2.9"/><circle cx="19.7" cy="8.3" r="2.9"/><circle cx="40.3" cy="8.3" r="2.9"/><circle cx="46.6" cy="27.9" r="2.9"/></g><g class="pg-a"><circle cx="30.0" cy="40.0" r="3.8"/></g></g>
+                        <g id="pic-up-down"><path class="pg-e pg-d" d="M6 38L54 38M14 28L46 28M22 18L38 18"/><path class="pg-e" d="M6 38L14 28L22 18L30 8L38 18L46 28L54 38"/><g class="pg-n"><circle cx="14" cy="28" r="2.9"/><circle cx="22" cy="18" r="2.9"/><circle cx="30" cy="8" r="2.9"/><circle cx="38" cy="18" r="2.9"/><circle cx="46" cy="28" r="2.9"/></g><g class="pg-a"><circle cx="6" cy="38" r="2.9"/><circle cx="54" cy="38" r="2.9"/></g></g>
+                        <g id="pic-two-derivations"><path class="pg-e" d="M30 4L14 13M30 4L46 13M14 13L9 23M14 13L19.5 23M46 13L30 23M46 13L40.5 23M46 13L51 23M30 42L20 33M30 42L46 33M20 33L9 23M20 33L19.5 23M20 33L30 23M46 33L40.5 23M46 33L51 23"/><g class="pg-n"><circle cx="30" cy="4" r="2.4"/><circle cx="30" cy="42" r="2.4"/><circle cx="14" cy="13" r="2.4"/><circle cx="46" cy="13" r="2.4"/><circle cx="20" cy="33" r="2.4"/><circle cx="46" cy="33" r="2.4"/></g><g class="pg-a"><circle cx="9" cy="23" r="2.9"/><circle cx="19.5" cy="23" r="2.9"/><circle cx="30" cy="23" r="2.9"/><circle cx="40.5" cy="23" r="2.9"/><circle cx="51" cy="23" r="2.9"/></g></g>
+                        <g id="pic-fold-back"><path class="pg-e" d="M8.9 32L14.6 32M10.9 34L14.6 32L10.9 30M21.9 32L27.6 32M23.9 34L27.6 32L23.9 30M34.9 32L40.6 32M36.9 34L40.6 32L36.9 30"/><path class="pg-e pg-g" d="M45 28.5C43 7 21 7 19.3 26.5M17.5 23.2L19.2 27L21.5 23.5"/><path class="pg-e pg-d" d="M50 32h9"/><g class="pg-n"><circle cx="6" cy="32" r="2.9"/><circle cx="32" cy="32" r="2.9"/><circle cx="45" cy="32" r="2.9"/></g><g class="pg-a"><circle cx="19" cy="32" r="2.9"/></g></g>
+                        <g id="pic-cached"><path class="pg-e" d="M30 5L17 18M30 5L43 18M17 18L6 31M17 18L30 31M43 18L54 31M3.7 38.2l4.6 4.6M8.3 38.2l-4.6 4.6M51.7 38.2l4.6 4.6M56.3 38.2l-4.6 4.6"/><path class="pg-e pg-g" d="M40.9 20.1L33.7 27.3M34.9 23.2L33.7 27.3L37.8 26.1"/><g class="pg-n"><circle cx="30" cy="5" r="2.9"/><circle cx="17" cy="18" r="2.9"/><circle cx="43" cy="18" r="2.9"/><circle cx="6" cy="31" r="2.9"/><circle cx="54" cy="31" r="2.9"/></g><g class="pg-a"><circle cx="30" cy="31" r="3.8"/></g></g>
+                        <g id="pic-parity-game"><path class="pg-e pg-g" d="M12.9 11L25.8 11M22.1 13L25.8 11L22.1 9M30 13.7L30 29.7M28 26L30 29.7L32 26M26.2 35L14.2 35M17.9 33L14.2 35L17.9 37M10 32.3L10 15.4M12 19.1L10 15.4L8 19.1"/><path class="pg-e" d="M32.7 11L45.6 11M41.9 13L45.6 11L41.9 9M50 13.9L50 30.8M48 27.1L50 30.8L52 27.1M47.3 35L35.3 35M39 33L35.3 35L39 37"/><rect class="pg-e" x="27.3" y="8.3" width="5.4" height="5.4" rx=".8"/><rect class="pg-e" x="7.3" y="32.3" width="5.4" height="5.4" rx=".8"/><rect class="pg-e" x="47.3" y="32.3" width="5.4" height="5.4" rx=".8"/><g class="pg-n"><circle cx="10" cy="11" r="2.9"/><circle cx="50" cy="11" r="2.9"/></g><g class="pg-a"><circle cx="30" cy="35" r="3.8"/></g></g>
+                        <g id="pic-unravel"><path class="pg-e pg-d" d="M30 18L6 38M30 18L20.5 38M30 18L35 38M30 18L49.5 38"/><path class="pg-e" d="M30 18C18 -5 42 -5 30 18M8.9 38L16.1 38M12.8 39.8L16.1 38L12.8 36.2M23.4 38L30.6 38M27.3 39.8L30.6 38L27.3 36.2M37.9 38L45.1 38M41.8 39.8L45.1 38L41.8 36.2"/><path class="pg-e pg-d" d="M54 38h7"/><g class="pg-n"><circle cx="6" cy="38" r="2.9"/><circle cx="20.5" cy="38" r="2.9"/><circle cx="35" cy="38" r="2.9"/><circle cx="49.5" cy="38" r="2.9"/></g><g class="pg-a"><circle cx="30" cy="18" r="3.8"/></g></g>
+                        <g id="pic-resolution"><path class="pg-e" d="M7 7L14.5 21M22 7L14.5 21M38 7L45.5 21M53 7L45.5 21M14.5 21L26 34M45.5 21L34 34"/><g class="pg-n"><circle cx="7" cy="7" r="2.9"/><circle cx="22" cy="7" r="2.9"/><circle cx="38" cy="7" r="2.9"/><circle cx="53" cy="7" r="2.9"/><circle cx="14.5" cy="21" r="2.9"/><circle cx="45.5" cy="21" r="2.9"/></g><rect class="pg-e pg-g" x="25.5" y="33.5" width="9" height="9" rx=".8"/></g>
+                        <g id="pic-platform"><rect class="pg-e" x="5" y="3" width="50" height="32" rx="4"/><path class="pg-e" d="M30 35v7M19 42h22M22 11.5h23M22 19h17M22 26.5h20"/><g class="pg-n"><circle cx="14.5" cy="26.5" r="2.4"/></g><g class="pg-a"><circle cx="14.5" cy="11.5" r="2.6"/><circle cx="14.5" cy="19" r="2.6"/></g></g>
+                        <g id="pic-interpolant"><circle class="pg-e" cx="21.5" cy="23" r="17"/><circle class="pg-e" cx="38.5" cy="23" r="17"/><path class="pg-e" d="M14.9 23L24.7 23M21 25L24.7 23L21 21M33.8 23L43.6 23M39.9 25L43.6 23L39.9 21"/><g class="pg-n"><circle cx="12" cy="23" r="2.9"/><circle cx="48" cy="23" r="2.9"/></g><g class="pg-a"><circle cx="30" cy="23" r="3.8"/></g></g>
+                        <g id="pic-tree-automaton"><path class="pg-e" d="M30 9L8 28M30 9L19 28M30 9L30 28M30 9L41 28M30 9L52 28"/><path class="pg-e pg-g" d="M16.5 18.5q13.5 9 27 0"/><path class="pg-e pg-d" d="M8 28L8 43M19 28L19 43M30 28L30 43M41 28L41 43M52 28L52 43"/><g class="pg-n"><circle cx="30" cy="9" r="6"/></g><g class="pg-n"><circle cx="30" cy="28" r="2.9"/><circle cx="41" cy="28" r="2.9"/><circle cx="52" cy="28" r="2.9"/></g><g class="pg-a"><circle cx="30" cy="9" r="2.9"/><circle cx="8" cy="28" r="2.9"/><circle cx="19" cy="28" r="2.9"/></g></g>
+                        <g id="pic-only-loops"><path class="pg-e" d="M9 32C-3 7 21 7 9 32M30 32C18 7 42 7 30 32M51 32C39 7 63 7 51 32M11.9 32L25.6 32M21.9 34L25.6 32L21.9 30M32.9 32L45.7 32M42 34L45.7 32L42 30"/><g class="pg-n"><circle cx="9" cy="32" r="2.9"/><circle cx="30" cy="32" r="2.9"/></g><g class="pg-a"><circle cx="51" cy="32" r="3.8"/></g></g>
+                        <g id="pic-percent"><path class="pg-e" d="M46 5 14 41"/><g class="pg-n"><circle cx="16" cy="13" r="7.5"/></g><g class="pg-a"><circle cx="44" cy="33" r="8"/></g></g>
+                        <g id="pic-heap"><path class="pg-e" d="M40.9 32.9L34.2 26.2M38.2 27.4L34.2 26.2L35.4 30.2M33.1 20.9L39.8 14.2M38.6 18.2L39.8 14.2L35.8 15.4M45.1 13.1L51.8 19.8M47.8 18.6L51.8 19.8L50.6 15.8M52.9 25.1L46.2 31.8M47.4 27.8L46.2 31.8L50.2 30.6M20.9 23L26.6 23M22.9 25L26.6 23L22.9 21M8.1 13.1L14.9 19.9M10.9 18.7L14.9 19.9L13.7 15.9M8.1 32.9L14.9 26.1M13.7 30.1L14.9 26.1L10.9 27.3"/><g class="pg-n"><circle cx="18" cy="23" r="2.9"/><circle cx="6" cy="11" r="2.9"/><circle cx="43" cy="35" r="2.9"/><circle cx="31" cy="23" r="2.9"/><circle cx="55" cy="23" r="2.9"/></g><g class="pg-a"><circle cx="6" cy="35" r="2.9"/><circle cx="43" cy="11" r="2.9"/></g></g>
+                    </defs></svg>
                     <div class="section color-2" id="pl-list">
                         <div class="section-container" id="pl-years">
                   <section class="pl-year" data-year="2026">
                     <div class="pl-year-head"><span class="pl-year-badge">2026</span><span class="pl-year-count"><span class="pl-yc">6</span> theses</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-two-dim"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-09-03">Defended 3 September 2026</time></span></div>
                         <h4 class="pl-title">Finite Satisfiability Problem for Two-Variable Logic with One Successor and One Linear Order</h4>
@@ -326,6 +347,7 @@
                       <div class="pl-abstract" id="sabs-0"><h4>Abstract</h4><p>We study the finite satisfiability problem for the two-variable fragment of first-order logic over two-dimensional structures. Beyond the standard vocabulary, we allow one predicate interpreted as a linear order and another predicate interpreted as a successor relation, not necessarily from the same linear order.</p><p>We prove that the problem is NExpTime-complete, resolving a question left open by Manuel and Zeume. The upper bound relies on the exponential-size model property of the logic, established via the circular witnessing scheme of Grädel, Kolaitis, and Vardi.</p><p>We also establish the computational complexity of deciding both order-invariance and order-successor-invariance for the two-variable fragment. The first result significantly simplifies the recent work of Bednarczyk and Grange, while the second one answers a question left open by Zeume and Harwath.</p></div>
                     </article>
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-forward"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-09-03">Defended 3 September 2026</time></span></div>
                         <h4 class="pl-title">On the Complexity of Forward Guarded Fragment with Constants</h4>
@@ -335,6 +357,7 @@
                       <div class="pl-abstract" id="sabs-1"><h4>Abstract</h4><p>We define and investigate the FGF<sub>c,≈</sub> fragment of first-order logic. We prove that its satisfiability problem is NExpTime-complete by establishing lower and upper bounds. For the first bound, we perform a polynomial reduction from the Torus Tiling Problem by constructing a way to interpret grids and tilings in a first-order structure using FGF<sub>c,≈</sub>-sentences. To achieve an upper bound, we define the notion of FGF<sub>c,≈</sub>-types and modify Bednarczyk and Jaakkola's construction of unravelling. We bound the number of FGF- and GF-types. We provide a sketch of the proof that we can bound the number of types in general. Then we use a theorem by Fiuk to find an exponentially big model of any given FGF<sub>c,≈</sub>-sentence.</p></div>
                     </article>
                     <article class="pl-card pl-beng" data-type="beng">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-game"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BEng thesis</span><span class="pl-venue-short"><time datetime="2026-09-01">Defended 1 September 2026</time></span></div>
                         <h4 class="pl-title">An application for visualizing games on finite graphs, with particular emphasis on Ehrenfeucht–Fraïssé games</h4>
@@ -344,6 +367,7 @@
                       <div class="pl-abstract" id="sabs-2"><h4>Abstract</h4><p>The goal of this thesis was to analyze and understand the Ehrenfeucht–Fraïssé game and its variation, the Pebble game. To achieve this goal, a web application was implemented. It allows users to visualize and play the aforementioned games. It is possible to choose the game and the opponent: a human or a simple AI. Three methods of data input are supported: graphs used in the games can be generated randomly, given in JSON format, or drawn manually.</p></div>
                     </article>
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-loops"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2026-06-30">Defended 30 June 2026</time></span></div>
                         <h4 class="pl-title">Finite Satisfiability Problem for Looping-PDL</h4>
@@ -353,6 +377,7 @@
                       <div class="pl-abstract" id="sabs-3"><h4>Abstract</h4><p>Propositional Dynamic Logic (PDL), known in the Description Logic community as ALC<sub>reg</sub>, is a well-established modal logic of programs. To increase its expressive power, several extensions have been proposed. One such extension is the loop operator, which expresses that an element can reach itself via a path defined by a regular expression. Although the satisfiability problem for LoopPDL is well understood, the decidability of its finite satisfiability problem has remained open for over 40 years. We present a solution for a simple fragment with loops restricted to atomic roles and their transitive closures.</p></div>
                     </article>
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-up-down"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2026-05-26">Defended 26 May 2026</time></span></div>
                         <h4 class="pl-title">Decidability of satisfiability for non-regular extensions of PDL</h4>
@@ -362,6 +387,7 @@
                       <div class="pl-abstract" id="sabs-4"><h4>Abstract</h4><p>Propositional dynamic logic (PDL) is an expressive logic for reasoning about program behaviour. It was first introduced by Fischer and Ladner (1979). Extensions of PDL were studied for example by Löding et al. (2007), who added modalities indexed by languages recognizable by visibly pushdown automata (VPA) moving the expressivity of logic beyond regular languages. We provide a deep analysis of their automata-based approach to satisfiability problem and apply it to multi-pushdown languages (i.e. recognizable via automata equipped with finitely many stacks) by extracting sufficient characteristics of a subclass of multi-pushdown languages that imply decidability of the resulting logic. We then prove that the class of n-ordered visibly pushdown languages (n-OVPL) possesses some of these characteristics, and discuss the others.</p></div>
                     </article>
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-two-derivations"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2026-02-09">Defended 9 February 2026</time></span></div>
                         <h4 class="pl-title">Temporal Reasoning Through the Lens of Conjunctive Grammars</h4>
@@ -376,6 +402,7 @@
                     <div class="pl-year-head"><span class="pl-year-badge">2025</span><span class="pl-year-count"><span class="pl-yc">1</span> thesis · <span class="pl-yc">1</span> internship</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-fold-back"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2025-09-02">Defended 2 September 2025</time></span></div>
                         <h4 class="pl-title">Towards Finite Controllability of Forward Sets of Existential Rules</h4>
@@ -385,6 +412,7 @@
                       <div class="pl-abstract" id="sabs-6"><h4>Abstract</h4><p>This thesis introduces a new class of existential rules, called forward TGDs, defined by the requirement that variables in the rules can be ordered so that every atom uses a contiguous subsequence of that order. We then prove that every knowledge-base consisting of forward TGDs over a binary schema is finitely controllable. This means that if some possibly infinite model of such knowledge-base does not satisfy a query, then there is a finite model which does not satisfy this query as well.</p></div>
                     </article>
                     <article class="pl-card pl-other" data-type="other" data-internship>
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-cached"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">M1 internship</span><span class="pl-venue-short">ENS Paris-Saclay</span></div>
                         <h4 class="pl-title">Tableaux with Global Caching for Extensions of Hybrid PDL</h4>
@@ -397,6 +425,7 @@
                     <div class="pl-year-head"><span class="pl-year-badge">2024</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-parity-game"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2024-09-09">Defended 9 September 2024</time></span></div>
                         <h4 class="pl-title">Finite Model Property for Hybrid Graded Mu-calculus</h4>
@@ -406,6 +435,7 @@
                       <div class="pl-abstract" id="sabs-7"><h4>Abstract</h4><p>Mu-calculus is a robust modal logic used in computer science for expressing and analyzing properties of transition systems. It extends basic modal logic by introducing fixed point operators, which allow for the expression of complex recursive properties in a compact and rigorous manner. The goal of this thesis is to explore the model-theoretic properties of mu-calculus extended with nominals (constants) and graded modalities (counting)—features commonly found in expressive ontology languages like OWL2 by W3C. We demonstrate that the resulting logic, known as hybrid graded mu-calculus, possesses the finite model property (FMP), meaning that every satisfiable formula in this logic can be satisfied in a finite Kripke structure. Our proof is based on a detailed examination of the existing FMP proof for hybrid mu-calculus by Tamura, highlighting how his construction can be adapted to accommodate graded modalities. Additionally, we provide a complete proof of the correspondence between (hybrid) graded mu-calculus and parity games, a result initially announced by Kupferman, Vardi, and Sattler in 2002 but never proven in full detail.</p></div>
                     </article>
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-unravel"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2024-06-24">Defended 24 June 2024</time></span></div>
                         <h4 class="pl-title">A Constructive Proof of a Van Benthem Theorem for the Forward Guarded Fragment of First-Order Logic</h4>
@@ -420,6 +450,7 @@
                     <div class="pl-year-head"><span class="pl-year-badge">2023</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-resolution"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2023-02-10">Defended 10 February 2023</time></span></div>
                         <h4 class="pl-title">Resolution for Forward Guarded Fragment</h4>
@@ -429,6 +460,7 @@
                       <div class="pl-abstract" id="sabs-9"><h4>Abstract</h4><p>The Guarded Fragment is a decidable fragment of first-order logic. We are concerned with a further restriction of the Guarded Fragment, called the Forward Guarded Fragment, in which variables appear in atoms only in the order of quantification. The Guarded Fragment can be decided with the resolution method in doubly exponential time. We show that the resolution method for the Guarded Fragment can be used to decide Forward Guarded Fragment in single exponential time and we provide the implementation.</p></div>
                     </article>
                     <article class="pl-card pl-beng" data-type="beng">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-platform"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BEng thesis</span><span class="pl-venue-short"><time datetime="2023-02-10">Defended 10 February 2023</time></span></div>
                         <h4 class="pl-title">E-learning platform supporting studying for the Matura exam in Computer Science</h4>
@@ -443,6 +475,7 @@
                     <div class="pl-year-head"><span class="pl-year-badge">2022</span><span class="pl-year-count"><span class="pl-yc">4</span> theses</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-game"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2022-10-26">Defended 26 October 2022</time></span></div>
                         <h4 class="pl-title">Categorical semantics for model comparison games for description logics</h4>
@@ -452,6 +485,7 @@
                       <div class="pl-abstract" id="sabs-11"><h4>Abstract</h4><p>A categorical approach to study model comparison games in terms of comonads was recently initiated by Abramsky et al. In this work, we analyse games that appear naturally in the context of description logics and supplement them with suitable game comonads. More precisely, we consider expressive sublogics of ALC<sup>Self</sup>IbO, namely, the logics that extend ALC with any combination of inverses, nominals, safe boolean roles combinations, and Self operator. Our construction augments and modifies the so-called modal comonad by Abramsky and Shah. The approach that we took heavily relies on the use of relative comonads, which we leverage to encapsulate additional capabilities within the bisimulation games in a compositional manner.</p></div>
                     </article>
                     <article class="pl-card pl-other" data-type="other">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-interpolant"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">Großer Beleg</span><span class="pl-venue-short"><time datetime="2022-10-19">Defended 19 October 2022</time></span></div>
                         <h4 class="pl-title">Interpolation for the Two-Variable Guarded Fragment with Counting</h4>
@@ -461,6 +495,7 @@
                       <div class="pl-abstract" id="sabs-12"><h4>Abstract</h4><p>The main theorem of the project is the proof that the two-variable guarded fragment with counting quantifiers enjoys the Craig Interpolation Property.</p></div>
                     </article>
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-tree-automaton"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2022-09-09">Defended 9 September 2022</time></span></div>
                         <h4 class="pl-title">Presburger Tree Automata With Applications to Logics With Expressive Counting</h4>
@@ -470,6 +505,7 @@
                       <div class="pl-abstract" id="sabs-13"><h4>Abstract</h4><p>We introduce two versions of Presburger Automata with the Büchi acceptance condition, working over infinite, finite-branching trees. These automata, in addition to the classical ones, allow nodes for checking linear inequalities over labels of their children. We establish tight NP and ExpTime bounds on the complexity of the non-emptiness problem for the presented machines. We demonstrate the usefulness of our automata models by polynomially encoding the two-variable guarded fragment extended with Presburger constraints, improving the existing triply-exponential upper bound to a single exponential. This bachelor's thesis is based on joint work with Bartosz Bednarczyk, published at WoLLIC 2022.</p></div>
                     </article>
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-only-loops"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2022-02-11">Defended 11 February 2022</time></span></div>
                         <h4 class="pl-title">On Several Equivalent Characterisations of the Variety R</h4>
@@ -484,6 +520,7 @@
                     <div class="pl-year-head"><span class="pl-year-badge">2021</span><span class="pl-year-count"><span class="pl-yc">2</span> theses</span></div>
                     <div class="pl-year-items">
                     <article class="pl-card pl-bsc" data-type="bsc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-percent"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">BSc thesis</span><span class="pl-venue-short"><time datetime="2021-06-28">Defended 28 June 2021</time></span></div>
                         <h4 class="pl-title">Statistical constructions in decidable fragments of First-Order Logic</h4>
@@ -493,6 +530,7 @@
                       <div class="pl-abstract" id="sabs-15"><h4>Abstract</h4><p>In this thesis we consider first order logic extended with percentage quantifiers, allowing us to express statistical properties. Such quantifiers are defined under two different semantics: global and local. We show undecidability of the satisfiability problem for the extended two-variable fragment FO<sup>2</sup> under both semantics, two-variable guarded fragment GF<sup>2</sup> under the global semantics, as well as the three-variable guarded fragment GF<sup>3</sup> (and hence the full GF) under the local semantics of percentage counting. We supplement our results with decidability status of the two-variable guarded fragment GF<sup>2</sup> with local percentage counting and monadic fragment with global percentage counting.</p></div>
                     </article>
                     <article class="pl-card pl-msc" data-type="msc">
+                      <svg class="pg" viewBox="0 0 60 46" width="60" height="46" aria-hidden="true"><use href="#pic-heap"/></svg>
                       <div class="pl-body">
                         <div class="pl-meta"><span class="pl-type">MSc thesis</span><span class="pl-venue-short"><time datetime="2021-03-17">Defended 17 March 2021</time></span></div>
                         <h4 class="pl-title">The complexity of the satisfiability problem for Modal Logics with Data over Heaps</h4>
