@@ -85,7 +85,6 @@ h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6 {
 	color: #fff;
 }
 
-
 /* layout
  **************************************************/
 #sidebar{
@@ -231,7 +230,6 @@ ul#navigation li.currentmenu {
 	border-bottom: 1px solid #252525;
 }
 
-
 ul#navigation li .text {
 	padding-left: 5%;
 	margin-left: 50px;
@@ -356,7 +354,6 @@ ul#navigation li .fa {
 	font-size: 26px;
 }
 
-
 /* publications
  **************************************************/
 #pub-grid {
@@ -451,7 +448,6 @@ ul#navigation li .fa {
 	}
 
 }
-
 
 /* fix for mobile view of pages */
 @media screen and (max-width: 770px) {
@@ -684,4 +680,36 @@ ul#navigation li.currentmenu { background: rgba(255, 255, 255, .09); }
 @media screen {
 	html[data-theme="dark"] { --side: #0e1012; }
 	html[data-theme="dark"] #sidebar { box-shadow: 1px 0 0 var(--dk-line); }
+}
+
+/* Lists and drawings: shared by Home, About me, Publications and Students
+ **************************************************/
+
+/* ---------- tokens ---------- */
+:root {
+	--n-ink: #222; --n-ink-2: #454545; --n-muted: #666; --n-line: #e2e6e4; --n-soft: #eef7f3; --n-soft-line: #d3eadf; --n-link: #027a50; --n-accent: #03cc85;
+	--n-box: #fff; --n-head: #fff; --n-page: #f7f7f7; --n-graph: #9aa5a0; --n-h1: 46px;
+	--n-col: 132px; /* fits "ESSLLI 2017 StuS"; "Best student paper award" takes two lines */
+}
+
+/* ---------- drawings (inline SVG): grey lines, hollow nodes, green nodes and lines ---------- */
+.pg-t { fill: var(--n-link); font-family: Georgia, "Times New Roman", serif; }
+.pg { display: block; }
+.pg-e { fill: none; stroke: var(--n-graph); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pg-n circle { fill: var(--n-head); stroke: var(--n-graph); stroke-width: 1.5; }
+.pg-a circle { fill: var(--n-accent); }
+.pg-g { stroke: var(--n-accent); }
+.pg-d { stroke-width: 1; stroke-dasharray: 2 2.5; }
+
+/* ---------- narrower windows, tablets and phones ---------- */
+@media (max-width: 640px) {
+	:root { --n-h1: 34px; }
+}
+
+/* ---------- dark mode (tokens from style.css) ---------- */
+@media screen {
+	html[data-theme="dark"] {
+		--n-ink: var(--dk-ink); --n-ink-2: var(--dk-ink-2); --n-muted: #99a1a9; --n-line: var(--dk-line); --n-soft: #16251f; --n-soft-line: #24453a;
+		--n-link: var(--dk-accent-ink); --n-box: var(--dk-surface); --n-head: #1a1d21; --n-page: var(--dk-bg); --n-graph: #69736e;
+	}
 }

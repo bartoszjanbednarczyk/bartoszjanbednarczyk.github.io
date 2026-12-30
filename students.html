@@ -22,12 +22,12 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261222b">
+    <link rel="stylesheet" href="css/style.css?v=20261230">
     <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261230"></script>
     <!--/Javascript files-->
 
 
@@ -35,61 +35,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/publications.css?v=20261222">
-    <style>
-        .pl-msc { --c: var(--pl-journal); --ct: var(--pl-journal-ink); }
-        .pl-bsc { --c: var(--pl-conf); --ct: var(--pl-conf-ink); }
-        .pl-beng { --c: var(--pl-workshop); --ct: var(--pl-workshop-ink); }
-        .pl-other { --c: var(--pl-thesis); --ct: var(--pl-thesis-ink); }
-        .pl-chip[data-f="msc"] { --c: var(--pl-journal); }
-        .pl-chip[data-f="bsc"] { --c: var(--pl-conf); }
-        .pl-chip[data-f="beng"] { --c: var(--pl-workshop); }
-        .pl-chip[data-f="other"] { --c: var(--pl-thesis); }
-        .pl-student { color: var(--pl-ink); font-weight: 700; }
-        .pl-supnote { max-width: 760px; margin: 10px 0 0; padding-top: 18px; border-top: 1px solid #e2e2e2; font-size: 14.5px; line-height: 1.6; color: var(--pl-muted); text-wrap: pretty; }
-        .pl-supnote .fa { color: var(--pl-accent); margin-right: 4px; }
-        .pl-page .pl-intro { margin-bottom: 16px; }
-        .st-published { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 26px; }
-        .st-published-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pl-muted); margin-right: 4px; }
-        .st-published a {
-            font-size: 14px; font-weight: 700; color: var(--pl-accent-ink); background: #fff; border: 1px solid #e3e3e3;
-            border-radius: 999px; padding: 6px 13px; transition: border-color .2s, background .2s, color .2s;
-        }
-        .st-published a:hover { border-color: var(--pl-accent); background: #f0fbf6; color: var(--pl-accent-ink); }
-        .st-cards { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; max-width: 1080px; }
-        .st-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
-        .st-card h3 { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pl-accent-ink); margin: 0 0 12px; }
-        .st-card h3 .fa { margin-right: 6px; }
-        .st-join { background: linear-gradient(135deg, #f1fbf6 0%, #ffffff 70%); border-color: #d7efe4; }
-        .st-join p { font-size: 16px; line-height: 1.65; color: #444; margin: 0 0 16px; text-wrap: pretty; }
-        .st-topics {
-            display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; background: #fff;
-            border: 1px solid #d7efe4; color: var(--pl-ink); font-size: 15px; font-weight: 700; transition: border-color .2s, box-shadow .2s;
-        }
-        .st-topics span { flex: 1; }
-        .st-topics .fa-lightbulb-o { color: var(--pl-accent); font-size: 17px; }
-        .st-topics .fa-angle-right { color: var(--pl-accent-ink); font-size: 18px; transition: transform .2s; }
-        .st-topics:hover { border-color: var(--pl-accent); box-shadow: 0 6px 16px -10px rgba(3, 150, 100, .6); color: var(--pl-ink); }
-        .st-topics:hover .fa-angle-right { transform: translateX(3px); }
-        .st-join, .st-now { grid-column: 1 / -1; }
-        .st-join p { max-width: 760px; }
-        .st-join .st-topics { max-width: 560px; }
-        .st-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
-        .st-person { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
-        .st-people .st-person { margin-top: 0; align-items: flex-start; }
-        @media (max-width: 700px) { .st-people { grid-template-columns: 1fr; } }
-        .st-avatar {
-            flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
-            background: linear-gradient(135deg, #03cc85, #02a46b); color: var(--on-accent); font-size: 18px; font-weight: 700; letter-spacing: .04em;
-            box-shadow: 0 6px 14px -6px rgba(3, 150, 100, .7);
-        }
-        .st-person > div strong { display: block; font-size: 18px; font-weight: 700; color: var(--pl-ink); }
-        .st-person > div span { display: block; font-size: 14.5px; color: var(--pl-muted); margin-top: 2px; }
-        .st-person > div em { display: block; font-size: 14.5px; line-height: 1.45; color: #555; margin-top: 2px; text-wrap: pretty; }
-        @media (max-width: 900px) { .st-cards { grid-template-columns: 1fr; } }
-        .pl-student .fa { color: #bbb; margin-right: 4px; font-size: 13px; }
-    </style>
-    <link rel="stylesheet" href="css/students.css?v=20261223">
+    <link rel="stylesheet" href="css/listing.css?v=20261230">
+    <link rel="stylesheet" href="css/students.css?v=20261230">
 </head>
 <body>
 
@@ -554,80 +501,18 @@
 
 </div>
 
+<script src="js/listing.js?v=20261230"></script>
 <script>
+// filters, search and abstracts: js/listing.js; an internship is counted apart from the theses
 (function () {
-    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var page = document.getElementById('students');
-    var cards = $$('.pl-card'), years = $$('.pl-year'), chips = $$('.pl-chip');
-    var q = document.getElementById('pl-q'), empty = document.getElementById('pl-empty');
-    var filter = 'all';
-    var h = location.hash.replace('#', '');
-    if (['msc', 'bsc', 'beng', 'other'].indexOf(h) > -1) filter = h;
-    // plain lower-case ASCII where possible: "Zięciak" = "zieciak", "FO²" = "fo2", any dash = "-"
-    function fold(s) {
-        return s.replace(/[\u00ad\u2060]/g, '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-            .replace(/ł/g, 'l').replace(/ß/g, 'ss').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
-    }
-    // the search looks through everything written on a card, its abstract and its year
-    var texts = cards.map(function (c) {
-        var parts = $$('.pl-body, .pl-abstract p', c).map(function (e) { return e.textContent; });
-        return fold(parts.concat(c.closest('.pl-year').getAttribute('data-year')).join(' '));
-    });
     function count(n, one, many) { return n ? '<span class="pl-yc">' + n + '</span>\u00a0' + (n === 1 ? one : many) : ''; }
-    function apply() {
-        var terms = fold(q.value.trim()).split(/\s+/).filter(Boolean), shown = 0;
-        cards.forEach(function (c, i) {
-            var ok = (filter === 'all' || c.getAttribute('data-type') === filter) &&
-                terms.every(function (t) { return texts[i].indexOf(t) > -1; });
-            c.classList.toggle('pl-hide', !ok);
-            if (ok) shown++;
-        });
-        years.forEach(function (y) {
-            var all = y.querySelectorAll('.pl-card:not(.pl-hide)').length;
-            var stays = y.querySelectorAll('.pl-card[data-internship]:not(.pl-hide)').length;
-            y.classList.toggle('pl-hide', !all);
-            y.querySelector('.pl-year-count').innerHTML = [count(all - stays, 'thesis', 'theses'),
+    initListing({
+        countYear: function (year, visible) {
+            var stays = visible.filter(function (card) { return card.hasAttribute('data-internship'); }).length;
+            year.querySelector('.pl-year-count').innerHTML = [count(visible.length - stays, 'thesis', 'theses'),
                 count(stays, 'internship', 'internships')].filter(Boolean).join(' · ');
-        });
-        empty.style.display = shown ? 'none' : 'block';
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-f') === filter); });
-    }
-    function setFilter(f) { // the address keeps the chosen degree, e.g. students.html#msc
-        filter = f;
-        if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-    }
-    chips.forEach(function (c) {
-        c.addEventListener('click', function () { setFilter(c.getAttribute('data-f')); apply(); });
-    });
-    q.addEventListener('input', apply);
-    document.getElementById('pl-reset').addEventListener('click', function () { q.value = ''; setFilter('all'); apply(); });
-    document.addEventListener('keydown', function (e) {
-        var t = document.activeElement && document.activeElement.tagName;
-        if (e.key === '/' && !/INPUT|TEXTAREA/.test(t)) { e.preventDefault(); q.focus(); }
-        if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
-    });
-    function toggle(card) {
-        var btn = card.querySelector('.pl-abs-btn');
-        if (!btn) return;
-        var open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', open);
-        btn.querySelector('span').textContent = open ? 'Hide' : 'Abstract';
-        document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('pl-open', open);
-    }
-    $$('.pl-abs-btn').forEach(function (b) { b.addEventListener('click', function () { toggle(b.closest('.pl-card')); }); });
-    $$('.pl-body').forEach(function (body) {
-        if (body.parentNode.querySelector('.pl-abs-btn')) body.style.cursor = 'pointer';
-        body.addEventListener('click', function () {
-            if (window.getSelection && String(window.getSelection())) return;
-            toggle(body.parentNode);
-        });
-    });
-    var bar = document.getElementById('pl-toolbar');
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (e) { bar.classList.toggle('pl-stuck', !e[0].isIntersecting); },
-            { root: page, threshold: 0 }).observe(document.getElementById('pl-sentinel'));
-    }
-    apply();
+        }
+    }).apply();
 })();
 </script>
 <script src="js/typography.js?v=20261222"></script>

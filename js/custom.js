@@ -159,7 +159,7 @@
 
 		document.querySelectorAll('.social-icons, #main-nav, #main').forEach(function (el) {
 			el.addEventListener('click', function () {
-				if (winWidth() < 960 && isIn()) sideOut();
+				if (winWidth() <= 991 && isIn()) sideOut(); // the slide-in menu: same width as in style.css
 			});
 		});
 

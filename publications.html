@@ -22,21 +22,21 @@
     <!--CSS styles-->
     <link rel="stylesheet" href="css/base.css?v=20261212">
     <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261222b">
+    <link rel="stylesheet" href="css/style.css?v=20261230">
     <link id="theme-style" rel="stylesheet" href="css/styles/default.css?v=20261222">
     <!--/CSS styles-->
 
     <!--Javascript files-->
-    <script type="text/javascript" src="js/custom.js?v=20261222"></script>
+    <script type="text/javascript" src="js/custom.js?v=20261230"></script>
     <!--/Javascript files-->
 
     <!-- Lato over HTTPS (the http:// @font-face URLs in style.css are blocked on GitHub Pages) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/publications.css?v=20261222">
+    <link rel="stylesheet" href="css/listing.css?v=20261230">
+    <link rel="stylesheet" href="css/publications.css?v=20261230">
 
-    <link rel="stylesheet" href="css/rows.css?v=20261223c">
 </head>
 <body>
 
@@ -1329,95 +1329,65 @@
 
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 
+<script src="js/listing.js?v=20261230"></script>
 <script>
 (function () {
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var page = document.getElementById('publications');
-    var cards = $$('.pl-card'), years = $$('.pl-year'), chips = $$('.pl-chip');
-    var q = document.getElementById('pl-q'), list = document.getElementById('pl-years');
-    var empty = document.getElementById('pl-empty');
-    var filter = 'all';
+
+    // Research themes: a tile filters the list; its description and key paper open under the tiles
     var theme = '', themeCards = $$('.th-card'), themePill = document.getElementById('th-active'), panel = document.getElementById('th-panel');
-    var h = location.hash.replace('#', '');
-    if (['conf', 'journal', 'workshop', 'thesis'].indexOf(h) > -1) filter = h;
 
-    // plain lower-case ASCII where possible: "Kieroński" = "kieronski", "FO²" = "fo2", any dash = "-"
-    function fold(s) {
-        return s.replace(/[\u00ad\u2060]/g, '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-            .replace(/ł/g, 'l').replace(/ß/g, 'ss').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
-    }
-    // the search looks through everything written on a card, its abstract and its year
-    var texts = cards.map(function (c) {
-        var parts = $$('.pl-body, .pl-abstract p', c).map(function (e) { return e.textContent; });
-        return fold(parts.concat(c.closest('.pl-year').getAttribute('data-year')).join(' '));
+    // filters, search and abstracts: js/listing.js
+    var listing = initListing({
+        countYear: function (year, visible) {
+            year.querySelector('.pl-yc').textContent = visible.length;
+            year.querySelector('.pl-year-count').lastChild.textContent = visible.length === 1 ? ' paper' : ' papers';
+        },
+        matches: function (card) { return !theme || card.getAttribute('data-themes').split(' ').indexOf(theme) > -1; },
+        onApply: showTheme,
+        onReset: function () { theme = ''; }
     });
 
-    function apply() {
-        var terms = fold(q.value.trim()).split(/\s+/).filter(Boolean), shown = 0;
-        cards.forEach(function (c, i) {
-            var ok = (filter === 'all' || c.getAttribute('data-type') === filter) &&
-                (!theme || (' ' + c.getAttribute('data-themes') + ' ').indexOf(' ' + theme + ' ') > -1) &&
-                terms.every(function (t) { return texts[i].indexOf(t) > -1; });
-            c.classList.toggle('pl-hide', !ok);
-            if (ok) shown++;
-        });
-        years.forEach(function (y) {
-            var n = y.querySelectorAll('.pl-card:not(.pl-hide)').length;
-            y.classList.toggle('pl-hide', !n);
-            y.querySelector('.pl-yc').textContent = n;
-            y.querySelector('.pl-year-count').lastChild.textContent = n === 1 ? ' paper' : ' papers';
-        });
-        empty.style.display = shown ? 'none' : 'block';
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-f') === filter); });
+    function showTheme() {
+        var on = null;
         themeCards.forEach(function (c) {
-            var on = c.getAttribute('data-theme') === theme;
-            c.setAttribute('aria-pressed', on);
-            c.querySelector('.th-show span').textContent = on ? 'Showing these papers' : 'Show these papers';
+            var pressed = c.getAttribute('data-theme') === theme;
+            if (pressed) on = c;
+            c.setAttribute('aria-pressed', pressed);
+            c.querySelector('.th-show span').textContent = pressed ? 'Showing these papers' : 'Show these papers';
         });
-        if (theme) { themePill.hidden = false; themePill.querySelector('span').textContent = document.querySelector('.th-card[data-theme="' + theme + '"] h3').textContent; }
-        else themePill.hidden = true;
-        var on = theme && document.querySelector('.th-card[data-theme="' + theme + '"]');
-        panel.hidden = !on;
-        if (on) panel.replaceChildren(on.querySelector('p').cloneNode(true), on.querySelector('.th-key').cloneNode(true));
+        themePill.hidden = panel.hidden = !on;
+        if (!on) return;
+        themePill.querySelector('span').textContent = on.querySelector('h3').textContent;
+        panel.replaceChildren(on.querySelector('p').cloneNode(true), on.querySelector('.th-key').cloneNode(true));
     }
-    function setFilter(f) { // the address keeps the chosen type, e.g. publications.html#journal
-        filter = f;
-        if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-    }
-    chips.forEach(function (c) {
-        c.addEventListener('click', function () { setFilter(c.getAttribute('data-f')); apply(); });
-    });
-    q.addEventListener('input', apply);
-    document.getElementById('pl-reset').addEventListener('click', function () { q.value = ''; setFilter('all'); theme = ''; apply(); });
-    function pickTheme(k) {
-        theme = theme === k ? '' : k; apply();
+    function pickTheme(c) {
+        var k = c.getAttribute('data-theme');
+        theme = theme === k ? '' : k;
+        listing.apply();
     }
     themeCards.forEach(function (c) {
-        c.addEventListener('click', function (e) { if (e.target.closest('.th-key-link')) return; pickTheme(c.getAttribute('data-theme')); });
-        c.addEventListener('keydown', function (e) { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickTheme(c.getAttribute('data-theme')); } });
+        c.addEventListener('click', function (e) { if (!e.target.closest('.th-key-link')) pickTheme(c); });
+        c.addEventListener('keydown', function (e) { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickTheme(c); } });
     });
-    themePill.addEventListener('click', function () { theme = ''; apply(); });
-    panel.addEventListener('click', function (e) {
+    themePill.addEventListener('click', function () { theme = ''; listing.apply(); });
+    panel.addEventListener('click', function (e) { // the key paper: show the whole list and scroll to it
         var a = e.target.closest('.th-key-link'); if (!a) return;
         e.preventDefault();
         var card = document.querySelector(a.getAttribute('href'));
-        q.value = ''; setFilter('all'); theme = ''; apply();
+        listing.clear(); listing.apply();
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.remove('th-flash'); void card.offsetWidth; card.classList.add('th-flash');
     });
-    document.addEventListener('keydown', function (e) {
-        var t = document.activeElement && document.activeElement.tagName;
-        if (e.key === '/' && !/INPUT|TEXTAREA/.test(t)) { e.preventDefault(); q.focus(); }
-        if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; apply(); q.blur(); }
-    });
 
     // Sort by year (and reverse the order within each year)
-    cards.forEach(function (c, i) { c.setAttribute('data-idx', i); });
+    var list = document.getElementById('pl-years'), empty = document.getElementById('pl-empty');
+    listing.cards.forEach(function (c, i) { c.setAttribute('data-idx', i); });
     $$('.pl-sort .btn').forEach(function (b) {
         b.addEventListener('click', function () {
             var asc = b.getAttribute('data-order') === 'asc';
             $$('.pl-sort .btn').forEach(function (x) { x.classList.toggle('active', x === b); });
-            years.slice().sort(function (a, c) {
+            listing.years.slice().sort(function (a, c) {
                 var d = a.getAttribute('data-year') - c.getAttribute('data-year');
                 return asc ? d : -d;
             }).forEach(function (y) {
@@ -1428,27 +1398,6 @@
                 }).forEach(function (c) { items.appendChild(c); });
                 list.insertBefore(y, empty);
             });
-        });
-    });
-
-    // Abstracts: the button or a click on the card text toggles them
-    function toggle(card, force) {
-        var btn = card.querySelector('.pl-abs-btn');
-        if (!btn) return;
-        var body = document.getElementById(btn.getAttribute('aria-controls'));
-        var open = typeof force === 'boolean' ? force : btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', open);
-        btn.querySelector('span').textContent = open ? 'Hide' : 'Abstract';
-        body.classList.toggle('pl-open', open);
-    }
-    $$('.pl-abs-btn').forEach(function (b) {
-        b.addEventListener('click', function () { toggle(b.closest('.pl-card')); });
-    });
-    $$('.pl-body').forEach(function (body) {
-        body.style.cursor = body.parentNode.querySelector('.pl-abs-btn') ? 'pointer' : '';
-        body.addEventListener('click', function () {
-            if (window.getSelection && String(window.getSelection())) return; // allow selecting text
-            toggle(body.parentNode);
         });
     });
 
@@ -1479,14 +1428,7 @@
         });
     });
 
-    // Shadow on the filter bar once it sticks (the .page element is the scroll container)
-    var bar = document.getElementById('pl-toolbar');
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (e) { bar.classList.toggle('pl-stuck', !e[0].isIntersecting); },
-            { root: page, threshold: 0 }).observe(document.getElementById('pl-sentinel'));
-    }
-
-    apply();
+    listing.apply();
 })();
 </script>
 <script src="js/typography.js?v=20261222"></script>

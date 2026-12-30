@@ -1,0 +1,92 @@
+/* The filtered lists on publications.html and students.html: only what the two pages have in common.
+ * Loaded before publications.css or students.css; js/listing.js is the script. Classes are prefixed pl-.
+ **************************************************/
+
+/* ---------- tokens ---------- */
+:root {
+	--pl-accent: #03cc85; --pl-accent-2: #015c3c; --pl-accent-ink: #027a50; --pl-ink: #333; --pl-ink-2: #666; --pl-muted: #6b6b6b; --pl-conf: #3a8fd9;
+	--pl-journal: #8e5bc0; --pl-workshop: #e39a1c; --pl-thesis: #e05d5d; --pl-gold: #806000;
+}
+
+/* ---------- header ---------- */
+body, h1, h2, h3, h4 { font-family: "Lato", Helvetica, Arial, sans-serif; }
+.pl-intro { line-height: 1.6; }
+.pl-page .pageheader { z-index: 21; }
+.pl-page p, .pl-authors { text-wrap: pretty; }
+.pl-page h4 { text-wrap: balance; }
+
+/* ---------- filters and search ---------- */
+.pl-sentinel { height: 1px; margin-bottom: -1px; }
+#pl-toolbar { position: sticky; top: 0; z-index: 20; transition: box-shadow .25s; }
+.pl-toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.pl-filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 1 auto; }
+.pl-chip {
+	display: inline-flex; align-items: center; gap: 8px; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s;
+}
+.pl-chip .pl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #999); }
+.pl-chip .pl-n { color: var(--pl-muted); font-weight: 400; }
+.pl-chip[aria-pressed="true"] .pl-n { color: inherit; }
+.pl-search { position: relative; flex: 1 1 200px; min-width: 200px; max-width: 340px; margin: 0; font-weight: 400; }
+.pl-search .fa { position: absolute; left: 14px; top: 50%; color: #8a8a8a; transform: translateY(-50%); }
+.pl-search input {
+	width: 100%; padding: 0 14px 0 38px; background: #fff; color: #555; font-size: 14px; outline: none; transition: box-shadow .2s; -webkit-appearance: none;
+}
+.pl-search input::placeholder { opacity: 1; color: var(--pl-muted); }
+
+/* ---------- years ---------- */
+.pl-year-badge { line-height: 1; }
+.pl-year-count { color: var(--pl-muted); }
+
+/* ---------- entries ---------- */
+.pl-card { position: relative; scroll-margin-top: 110px; }
+.pl-meta { display: flex; }
+.pl-title { font-weight: 400; }
+.pl-abstract sub, .pl-abstract sup { font-size: .65em; line-height: 0; }
+.pl-assets { display: flex; flex-wrap: wrap; }
+.pl-btn { display: inline-flex; align-items: center; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.pl-abs-btn { justify-content: center; }
+.pl-abs-btn .fa { transition: transform .25s; }
+.pl-abs-btn[aria-expanded="true"] .fa { transform: rotate(180deg); }
+.pl-abstract { display: none; }
+.pl-abstract.pl-open { display: block; animation: pl-fade .3s ease; }
+@keyframes pl-fade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.pl-abstract p { margin: 0 0 .7em; hyphens: auto; }
+.pl-abstract p:last-child { margin-bottom: 0; }
+.pl-empty { display: none; padding: 50px 0; color: var(--pl-muted); text-align: center; font-size: 18px; font-weight: 300; }
+.pl-empty button { padding: 0; border: 0; background: none; color: var(--pl-accent-ink); font-weight: 700; }
+.pl-hide { display: none !important; }
+
+/* ---------- narrower windows, tablets and phones ---------- */
+@media (max-width: 991px) {
+	.pl-search { max-width: none; }
+}
+@media (max-width: 770px) {
+	#pl-toolbar.pl-stuck .pl-filters { width: calc(100% + 16px); margin-left: 0; padding-left: 0; }
+	.pl-filters { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+	.pl-filters::-webkit-scrollbar { display: none; }
+	.pl-chip { flex: none; }
+	.pl-search { flex: 1 1 100%; }
+	.pl-abs-btn { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.pl-card { animation: none; }
+	.pl-btn, .pl-abstract.pl-open { transition: none; animation: none; }
+}
+@media print {
+	#pl-toolbar, .pl-abs-btn { display: none !important; }
+	.pl-card { break-inside: avoid; }
+}
+
+/* ---------- dark mode (tokens from style.css) ---------- */
+@media screen {
+	:root:where([data-theme="dark"]) {
+		--pl-accent-2: var(--dk-accent-2); --pl-accent-ink: var(--dk-accent-ink); --pl-ink: var(--dk-ink); --pl-ink-2: var(--dk-ink-2); --pl-muted: var(--dk-muted);
+		--pl-conf: var(--dk-blue); --pl-journal: var(--dk-purple); --pl-workshop: var(--dk-orange); --pl-thesis: var(--dk-red); --pl-gold: var(--dk-gold);
+	}
+	:where(html[data-theme="dark"]) .pl-chip .pl-n, :where(html[data-theme="dark"]) .pl-search .fa, :where(html[data-theme="dark"]) .pl-search input::placeholder {
+		color: var(--dk-muted);
+	}
+	:where(html[data-theme="dark"]) .pl-chip[aria-pressed="true"] .pl-n { color: inherit; }
+	:where(html[data-theme="dark"]) .pl-search input { background: var(--dk-surface); color: var(--dk-ink); }
+	:where(html[data-theme="dark"]) .pl-year-count, :where(html[data-theme="dark"]) .pl-empty { color: var(--dk-muted); }
+}
